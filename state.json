@@ -938,6 +938,24 @@
     "youtube": "failed",
     "telegram": "done"
    }
+  },
+  "rann-of-kutch": {
+   "at": "2026-11-28T21:19:45+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "2353249622194626",
+    "instagram": "18110890394258576",
+    "youtube": "rqxEuYKY4O8",
+    "threads": "17917786713559286"
+   },
+   "failures": [],
+   "fingerprint": "a218883cb2ed9327",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   }
   }
  }
 }
