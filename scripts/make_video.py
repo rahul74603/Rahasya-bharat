@@ -209,9 +209,80 @@ _TTS_LATIN_MAP = {
 }
 
 
+
+# ---------------------------------------------------------------------------
+# Ank (digits) -> Hindi shabd (29 Nov 2026, Eric ki shikayat):
+# Tech Shot Hindi wali video me "50,000" ko awaaz ne "pachas shunya shunya
+# shunya" padha - digit-by-digit. Hamari 51/75 scripts me bhi ank hain
+# (saal, unchai, doori), isiliye TTS ko dene se pehle har ank ko Bharatiya
+# paddhati (hazaar/lakh/crore) ke shabdon me badal dete hain. Sirf awaaz
+# ke liye hai - captions me asal script hi rahta hai.
+_HINDI_0_99 = [
+    "शून्य", "एक", "दो", "तीन", "चार", "पाँच", "छह", "सात", "आठ", "नौ",
+    "दस", "ग्यारह", "बारह", "तेरह", "चौदह", "पंद्रह", "सोलह", "सत्रह",
+    "अठारह", "उन्नीस", "बीस", "इक्कीस", "बाईस", "तेईस", "चौबीस", "पच्चीस",
+    "छब्बीस", "सत्ताईस", "अट्ठाईस", "उनतीस", "तीस", "इकतीस", "बत्तीस",
+    "तैंतीस", "चौंतीस", "पैंतीस", "छत्तीस", "सैंतीस", "अड़तीस", "उनतालीस",
+    "चालीस", "इकतालीस", "बयालीस", "तैंतालीस", "चौवालीस", "पैंतालीस",
+    "छियालीस", "सैंतालीस", "अड़तालीस", "उनचास", "पचास", "इक्यावन", "बावन",
+    "तिरपन", "चौवन", "पचपन", "छप्पन", "सत्तावन", "अट्ठावन", "उनसठ", "साठ",
+    "इकसठ", "बासठ", "तिरसठ", "चौंसठ", "पैंसठ", "छियासठ", "सड़सठ", "अड़सठ",
+    "उनहत्तर", "सत्तर", "इकहत्तर", "बहत्तर", "तिहत्तर", "चौहत्तर",
+    "पचहत्तर", "छिहत्तर", "सतहत्तर", "अठहत्तर", "उनासी", "अस्सी",
+    "इक्यासी", "बयासी", "तिरासी", "चौरासी", "पचासी", "छियासी", "सत्तासी",
+    "अट्ठासी", "नवासी", "नब्बे", "इक्यानवे", "बानवे", "तिरानवे", "चौरानवे",
+    "पचानवे", "छियानवे", "सत्तानवे", "अट्ठानवे", "निन्यानवे",
+]
+_DEV_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+
+
+def _num_to_hindi(n):
+    """Poora ank -> Hindi shabd (Bharatiya paddhati: sau/hazaar/lakh/crore)."""
+    if n < 100:
+        return _HINDI_0_99[n]
+    if n < 1000:
+        q, r = divmod(n, 100)
+        return _HINDI_0_99[q] + " सौ" + (" " + _num_to_hindi(r) if r else "")
+    if n < 100000:
+        q, r = divmod(n, 1000)
+        return _num_to_hindi(q) + " हज़ार" + (" " + _num_to_hindi(r) if r else "")
+    if n < 10000000:
+        q, r = divmod(n, 100000)
+        return _num_to_hindi(q) + " लाख" + (" " + _num_to_hindi(r) if r else "")
+    q, r = divmod(n, 10000000)
+    return _num_to_hindi(q) + " करोड़" + (" " + _num_to_hindi(r) if r else "")
+
+
+def _number_token_to_hindi(tok):
+    """'50000' / '50,000' / '105.6' jaisi token ko shabdon me badlo."""
+    tok = tok.replace(",", "")
+    if "." in tok:
+        ip, fp = tok.split(".", 1)
+        words = _num_to_hindi(int(ip)) if ip else "शून्य"
+        frac = " ".join(_HINDI_0_99[int(d)] for d in fp if d.isdigit())
+        return words + " दशमलव " + frac
+    return _num_to_hindi(int(tok))
+
+
+def _numbers_to_words(text):
+    """Text ke saare ank Hindi shabdon me. ₹ ke saath 'rupaye' judta hai.
+    Aksharon se chipke ank (jaise '1080p') nahi chhoote."""
+    text = text.translate(_DEV_DIGITS)
+    text = re.sub(r"₹\s*([0-9][0-9,]*(?:\.[0-9]+)?)",
+                  lambda m: _number_token_to_hindi(m.group(1)) + " रुपये",
+                  text)
+    text = re.sub(r"([0-9][0-9,]*(?:\.[0-9]+)?)\s*%",
+                  lambda m: _number_token_to_hindi(m.group(1)) + " प्रतिशत",
+                  text)
+    text = re.sub(r"(?<![0-9A-Za-z])([0-9][0-9,]*(?:\.[0-9]+)?)(?![0-9A-Za-z])",
+                  lambda m: _number_token_to_hindi(m.group(1)), text)
+    return text
+
+
 def _tts_normalize(text):
     """Latin (a-z) shabdon ko upar ki list se Devanagari me badlo - sirf
     awaaz ke liye. List me na ho to shabd waisa hi rahta hai."""
+    text = _numbers_to_words(text)
     def repl(m):
         w = m.group(0)
         return _TTS_LATIN_MAP.get(w.lower(), w)
