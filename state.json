@@ -974,6 +974,24 @@
     "youtube": "failed",
     "telegram": "done"
    }
+  },
+  "dudhsagar-falls": {
+   "at": "2026-11-29T21:20:02+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1803122135152416",
+    "instagram": "17914368024309150",
+    "youtube": "YV7pn-4UVRY",
+    "threads": "17925390312451136"
+   },
+   "failures": [],
+   "fingerprint": "dc3af86e0d674531",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   }
   }
  }
 }
