@@ -956,6 +956,24 @@
     "youtube": "failed",
     "telegram": "done"
    }
+  },
+  "sarnath": {
+   "at": "2026-11-29T06:22:07+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1522485449938455",
+    "instagram": "18105032213384801",
+    "youtube": "6akNSfsnOnw",
+    "threads": "18104838716542305"
+   },
+   "failures": [],
+   "fingerprint": "cc7398d761580c65",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   }
   }
  }
 }
