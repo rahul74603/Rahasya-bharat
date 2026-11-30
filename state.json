@@ -1010,6 +1010,24 @@
     "youtube": "failed",
     "telegram": "done"
    }
+  },
+  "dow-hill-kurseong": {
+   "at": "2026-12-01T01:13:49+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1454890980184443",
+    "instagram": "18107538194567721",
+    "youtube": "3_LeKZ4Ru7o",
+    "threads": "18101902064454208"
+   },
+   "failures": [],
+   "fingerprint": "8fe68755d05051e6",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   }
   }
  }
 }
