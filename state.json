@@ -1028,6 +1028,24 @@
     "youtube": "failed",
     "telegram": "done"
    }
+  },
+  "mehandipur-balaji": {
+   "at": "2026-12-01T08:30:15+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "2331714697672797",
+    "instagram": "18432933934159446",
+    "youtube": "idBkWS5sRzw",
+    "threads": "18122704052101908"
+   },
+   "failures": [],
+   "fingerprint": "619e1499051dcde2",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   }
   }
  }
 }
