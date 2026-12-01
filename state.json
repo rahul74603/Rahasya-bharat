@@ -1046,6 +1046,24 @@
     "youtube": "failed",
     "telegram": "done"
    }
+  },
+  "gwalior-fort": {
+   "at": "2026-12-01T14:38:07+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1198955192457949",
+    "instagram": "17937864891142143",
+    "youtube": "Fdrc0HI-YPE",
+    "threads": "17958607686321243"
+   },
+   "failures": [],
+   "fingerprint": "69572ba7fddf32df",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   }
   }
  }
 }
