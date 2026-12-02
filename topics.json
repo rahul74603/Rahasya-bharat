@@ -824,6 +824,51 @@
    "script": null,
    "slot": "morning",
    "title": "रानी अब्बक्का — पुर्तगालियों से दशकों तक लड़ी वह रानी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "कर्नाटक के कावेरी किनारे तालकाडु — 30 से ज़्यादा मंदिर रेत में दबे मिले, 1610 में रानी अलामेलम्मा के तीन-गुना शाप की लोककथा और 1991 में ASI की खुदाई।",
+   "hook": null,
+   "id": "talakadu",
+   "image_query": "Talakadu temples sand Karnataka",
+   "script": null,
+   "slot": "evening",
+   "title": "तालकाडु — रेत में दबा मंदिरों का शहर और अलामेलम्मा का शाप | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "उत्तराखंड के पिथौरागढ़ में 160 मीटर लंबी, 90 फुट गहरी चूना-पत्थर की गुफा — स्कंद पुराण में वर्णन, राजा ऋतुपर्ण की कथा, चार द्वार और बढ़ता हुआ शिवलिंग मान्यता।",
+   "hook": null,
+   "id": "patal-bhuvaneshwar",
+   "image_query": "Patal Bhuvaneshwar cave Uttarakhand",
+   "script": null,
+   "slot": "evening",
+   "title": "पाताल भुवनेश्वर — ज़मीन के नीचे छिपा देवताओं का शहर | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "पश्चिम बंगाल के सुंदरबन के दलदलों में दिखने वाली आलेया रोशनी — मछुआरे मानते हैं डूबे मछुआरों की आत्माएँ हैं, विज्ञान कहता है दलदली गैस (मीथेन) की लौ।",
+   "hook": null,
+   "id": "aleya-lights",
+   "image_query": "Sundarbans mangrove marsh night",
+   "script": null,
+   "slot": "evening",
+   "title": "आलेया — सुंदरबन के दलदल में तैरती भूतिया रोशनी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "भारत-चीन सीमा पर 16,970 फुट ऊँचा कोंगका ला दर्रा — स्थानीय लोगों और सैनिकों की अजीब रोशनी/UFO दिखने की खबरें, 2012 की लद्दाख रोशनी की जाँच में चीनी लालटेन/खगोलीय वजह बताई गई।",
+   "hook": null,
+   "id": "kongka-la",
+   "image_query": "Kongka La Ladakh mountains",
+   "script": null,
+   "slot": "evening",
+   "title": "कोंगका ला — लद्दाख का वह दर्रा जहाँ UFO दिखने की खबरें आती हैं | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "हिमालय में छिपा माना जाने वाला ज्ञानगंज (सिद्धाश्रम/शंभाला) — वेद-पुराण और कालचक्र तंत्र में वर्णन, मान्यता है सिर्फ़ सिद्ध योगी ही देख सकते हैं; कोई वैज्ञानिक प्रमाण नहीं।",
+   "hook": null,
+   "id": "gyanganj",
+   "image_query": "Himalaya mountains Kailash snow peaks",
+   "script": null,
+   "slot": "evening",
+   "title": "ज्ञानगंज — हिमालय में छिपा अमर योगियों का शहर | Rahasya Bharat"
   }
 
  ]
