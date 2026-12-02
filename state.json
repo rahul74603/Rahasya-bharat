@@ -1064,6 +1064,24 @@
     "youtube": "failed",
     "telegram": "done"
    }
+  },
+  "kiradu-temples": {
+   "at": "2026-12-02T09:05:17+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1622624356547732",
+    "instagram": "17914462170570754",
+    "youtube": "VOzqTEZRLMs",
+    "threads": "17983636689124905"
+   },
+   "failures": [],
+   "fingerprint": "4ad8c62dbb8d95ee",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   }
   }
  }
 }
