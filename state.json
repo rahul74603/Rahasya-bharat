@@ -1082,6 +1082,40 @@
     "youtube": "failed",
     "telegram": "done"
    }
+  },
+  "raigad-fort": {
+   "at": "2026-12-02T21:18:43+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1632717694602774",
+    "instagram": "18124922179978299",
+    "youtube": "fKa8TqyxVkQ",
+    "threads": "18100476002124998"
+   },
+   "failures": [],
+   "fingerprint": "e3f65965ab2edaf8",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#RaigadFort",
+    "#रायगढ़किला",
+    "#Shivaji",
+    "#राज्याभिषेक",
+    "#शिवाजी",
+    "#महाराज",
+    "#खड़ा"
+   ],
+   "main_keyword": "रायगढ़ किला",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
