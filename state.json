@@ -1116,6 +1116,41 @@
     "ok": true,
     "problems": []
    }
+  },
+  "ahilyabai-holkar": {
+   "at": "2026-12-03T04:54:38+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1499492615491731",
+    "instagram": "18401738818163848",
+    "youtube": null,
+    "threads": "18026645726928611"
+   },
+   "failures": [
+    "youtube deferred — channel account band hai, video backlog me park hai"
+   ],
+   "fingerprint": "085fcfda09169a9f",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "telegram": "done"
+   },
+   "youtube_deferred": true,
+   "hashtags": [
+    "#RahasyaBharat",
+    "#अहिल्याबाईहोलकर",
+    "#लोकमाता",
+    "#महेश्वर",
+    "#राजवाड़ा",
+    "#इतिहासकीकहानी",
+    "#भारतकीरानी"
+   ],
+   "main_keyword": "अहिल्याबाई होलकर",
+   "meta_source": "ai",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
