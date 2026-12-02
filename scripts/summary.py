@@ -51,6 +51,14 @@ def main():
             lines.append(f"- Facebook post id: {r['facebook']}")
         if r.get("instagram"):
             lines.append(f"- Instagram media id: {r['instagram']}")
+        if last.get("meta_source"):
+            kw = (f" (main keyword: {last['main_keyword']})"
+                  if last.get("main_keyword") else "")
+            lines.append(f"- Metadata: {last['meta_source']}{kw}")
+        sc = last.get("seo_check") or {}
+        if sc and not sc.get("ok", True):
+            lines.append("- ⚠️ **SEO CHECK FAILED:** "
+                         + "; ".join(sc.get("problems") or []))
     lines.append(f"**Total videos posted:** {len(posted)}")
 
     if pending:

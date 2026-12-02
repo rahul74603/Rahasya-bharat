@@ -16,14 +16,24 @@ Design rules: nothing fails silently (any failure -> exit 1 -> red run);
 a built video is never lost; the same script is never posted twice
 (topic id + script fingerprint are both checked).
 
-V2 additions: dynamic titles and rotating hashtag pools (per slot,
-rotated daily); topic-bank-low warning so the monthly refresh is visible.
+V2 additions: dynamic titles; topic-bank-low warning so the monthly
+refresh is visible.
+
+V2.1 (2026-12-02, owner's dynamic-SEO rule): metadata har video ke
+apne content se banta hai — Gemini per video (gen_meta.generate);
+AI na mile to gen_meta.fallback_meta (content-extractive). Fixed
+hashtag pools aur rotation wali fallback KHATAM — banned hai.
+Publish se pehle final SEO check (gen_meta.check_meta): fail ho to
+ek baar fallback se repair, aur outcome entry/state me record —
+kharab metadata chup-chaap kabhi nahi jata, aur check run ko
+kabhi girata bhi nahi.
 """
 import argparse
 import datetime as dt
 import hashlib
 import json
 import os
+import re
 import sys
 import tempfile
 
@@ -80,7 +90,23 @@ def entry_platforms(entry):
             "threads", {"status": "pending", "id": None, "error": None})
         plats.append("threads")
     return plats
-YT_TAGS = ["Rahasya Bharat", "Hindi Facts", "Itihaas", "Rahasya"]
+
+
+def _yt_tags_for(entry):
+    """YouTube tags is entry ke liye. Nayi entries me yt_tags pehle
+    se hota hai; purani vault entries (dynamic metadata se pehle ki)
+    ke liye unke APNE title se tags banao — fixed generic list
+    kabhi nahi (2026-12-02 ka dynamic-SEO niyam)."""
+    if entry.get("yt_tags"):
+        return entry["yt_tags"]
+    base = (entry.get("yt_title") or entry.get("title") or "")
+    base = base.replace("|", " ").replace("—", " ")
+    words = [w for w in re.split(r"\s+", base) if len(w) >= 3]
+    tags = []
+    if len(words) >= 2:
+        tags.append(" ".join(words[:2]))
+    tags += words[:4]
+    return tags or ["Rahasya Bharat"]
 
 
 def load(name):
@@ -121,34 +147,26 @@ def script_ready_left(topics, posted_ids, slot):
                if t["slot"] == slot and t["id"] not in posted_ids and t.get("script"))
 
 
-def texts(topics, topic, when=None):
-    """Dynamic caption/description/title: hashtag pools rotate daily,
-    the YouTube title alternates between the stored title and a
-    hook-led variant. No fake 'trending' claims — rotation is ours."""
-    when = when or ist_now()
-    day = when.timetuple().tm_yday
-    tags = list(topics["common_hashtags"])
-    pools = topics.get("hashtag_pools", {})
-    pool = pools.get("itihaas" if topic["slot"] == "morning" else "rahasya", [])
-    if pool:
-        start = (day + (0 if topic["slot"] == "morning" else 3)) % len(pool)
-        tags += [pool[(start + i) % len(pool)] for i in range(3)]
-    slot_tag = "#ItihaasKiKahani" if topic["slot"] == "morning" else "#Rahasya"
-    tags.append(slot_tag)
-    caption = (
-        f"{topic['hook']}\n\n{topic['desc_extra']}\n\n"
-        f"{topics['outro_line']}\n{' '.join(tags)}"
-    )
-    description = (
-        f"{topic['desc_extra']}\n\n{topic['script'][:240]}...\n\n"
-        f"{topics['outro_line']}\nचैनल: {topics['handle']} (YouTube / Instagram / Facebook)\n"
-        f"{' '.join(tags)}"
-    )
-    if day % 2 == 0:
-        yt_title = topic["title"]
-    else:
-        yt_title = topic["hook"].rstrip("।.!? ") + " | Rahasya Bharat"
-    return caption, description, yt_title
+def _prev_hashtags(state):
+    """Pichhli posted video ke hashtags (state.json se) — final SEO
+    check unse takraav (bilkul waisa hi set) pakadta hai. Purane
+    records me hashtags nahi hain — tab None (check woh hissa
+    chhod deta hai)."""
+    posted = state.get("posted", {})
+    if not posted:
+        return None
+    last_id = max(posted, key=lambda k: posted[k].get("at", ""))
+    return posted[last_id].get("hashtags")
+
+
+def _seo_check(meta, topics, topic, prev_hashtags):
+    """gen_meta.check_meta ka fail-safe wrapper — validator ki koi
+    bhi gadbad run ko kabhi nahi gira sakti; error khud ek problem
+    bankar record hoti hai."""
+    try:
+        return gen_meta.check_meta(meta, topics, topic, prev_hashtags)
+    except Exception as e:
+        return [f"seo validator error: {e}"]
 
 
 def attempt(entry, name, fn):
@@ -198,20 +216,24 @@ def publish_entry(manifest, topic_id, entry, video_path):
     def threads_flow():
         rid, tag, url = gh_release.create_public_copy(video_path)
         try:
-            return publish_threads.publish(url, entry["caption"])
+            return publish_threads.publish(url, social)
         finally:
             try:
                 gh_release.delete_public_copy(rid, tag)
             except Exception as e:
                 warnings.append(f"threads temp-release cleanup: {e}")
 
+    # Platform variants (spec point 6): Instagram ko entry['caption'],
+    # Facebook/Threads ko entry['fb_caption'] (purani entries me
+    # fb_caption nahi hai — wahan caption hi chalega).
+    social = entry.get("fb_caption") or entry["caption"]
     plats = entry_platforms(entry)
     jobs = {
-        "facebook": lambda: publish_fb.publish(video_path, entry["caption"]),
+        "facebook": lambda: publish_fb.publish(video_path, social),
         "instagram": ig_flow,
         "youtube": lambda: publish_yt.publish(
             video_path, entry["yt_title"], entry["description"],
-            entry.get("yt_tags") or YT_TAGS),
+            _yt_tags_for(entry)),
         "threads": threads_flow,
     }
     for name in plats:
@@ -238,7 +260,7 @@ QUESTION_FALLBACK = {
 
 def _tg_caption(entry):
     p = entry["platforms"]
-    lines = [entry["caption"], ""]
+    lines = [entry.get("fb_caption") or entry["caption"], ""]
     if p["youtube"].get("id"):
         lines.append(f"▶️ YouTube: https://youtu.be/{p['youtube']['id']}")
     lines.append("📸 Instagram: https://www.instagram.com/rahasyabharatt/")
@@ -311,6 +333,10 @@ def finish_entry(manifest, state, topic_id, entry):
         "failures": [],
         "fingerprint": entry["fingerprint"],
         "comments": {p: s.get("status") for p, s in entry.get("extras", {}).items()},
+        "hashtags": entry.get("hashtags"),
+        "main_keyword": entry.get("main_keyword"),
+        "meta_source": entry.get("meta_source"),
+        "seo_check": entry.get("seo_check"),
     }
     save("state.json", state)
 
@@ -333,6 +359,10 @@ def park_yt_backlog(manifest, state, topic_id, entry):
         "fingerprint": entry["fingerprint"],
         "comments": {p: s.get("status") for p, s in entry.get("extras", {}).items()},
         "youtube_deferred": True,
+        "hashtags": entry.get("hashtags"),
+        "main_keyword": entry.get("main_keyword"),
+        "meta_source": entry.get("meta_source"),
+        "seo_check": entry.get("seo_check"),
     }
     save("state.json", state)
     print(f"YT BACKLOG: {topic_id} — video vault me park hai; YouTube "
@@ -363,7 +393,7 @@ def drain_yt_backlog(manifest, state):
                                          os.path.join(td, f"{topic_id}.mp4"))
             ok = attempt(entry, "youtube", lambda: publish_yt.publish(
                 video_path, entry["yt_title"], entry["description"],
-                entry.get("yt_tags") or YT_TAGS))
+                _yt_tags_for(entry)))
             if not ok:
                 vault.save_manifest(manifest)
                 continue
@@ -518,26 +548,50 @@ def main():
     workdir = os.path.join(ROOT, "build", f"{ist_now():%Y%m%d}-{args.slot}-{topic['id']}")
     built = make_video.build(topic, workdir)
 
-    # Metadata: Gemini har video ke hisaab se banata hai (dynamic);
-    # na mile to purani rotation wali fallback — post kabhi nahi rukti.
+    # Metadata — dynamic SEO (2026-12-02): Gemini har video ke
+    # content se banata hai; AI na mile to gen_meta ka
+    # content-extractive fallback (usi topic ke shabdon se — fixed
+    # pools/rotation banned). Publish se pehle FINAL CHECK: fail ho
+    # to ek baar fallback se repair; outcome entry aur state me
+    # record hota hai — kharab metadata chup-chaap kabhi nahi jata,
+    # aur check kabhi run ko girata bhi nahi.
     meta = gen_meta.generate(topics, topic)
-    if meta:
-        caption, description = meta["caption"], meta["description"]
-        yt_title, yt_tags = meta["yt_title"], meta["yt_tags"]
-        question = meta.get("question")
-        print("metadata: Gemini dynamic (title/tags is video ke hisaab se)")
+    meta_source = "ai"
+    if not meta:
+        meta = gen_meta.fallback_meta(topics, topic)
+        meta_source = "extractive"
+    prev_hashtags = _prev_hashtags(state)
+    problems = _seo_check(meta, topics, topic, prev_hashtags)
+    if problems and meta_source == "ai":
+        print(f"SEO CHECK: AI metadata me khami — {problems}; "
+              "extractive fallback se repair ki koshish")
+        meta = gen_meta.fallback_meta(topics, topic)
+        meta_source = "extractive-repair"
+        problems = _seo_check(meta, topics, topic, prev_hashtags)
+    seo_check = {"ok": not problems, "problems": problems}
+    if problems:
+        print(f"SEO CHECK FAILED (post phir bhi hogi, par record ho "
+              f"gaya hai): {problems}")
     else:
-        caption, description, yt_title = texts(topics, topic)
-        yt_tags = YT_TAGS
-        question = None
-        print("metadata: fallback rotation")
+        print(f"SEO CHECK OK — source: {meta_source}, "
+              f"main keyword: {meta.get('main_keyword')}")
+    caption, description = meta["caption"], meta["description"]
+    yt_title, yt_tags = meta["yt_title"], meta["yt_tags"]
+    fb_caption = meta.get("fb_caption") or caption
+    hashtags = meta.get("hashtags") or []
+    main_keyword = meta.get("main_keyword")
+    question = meta.get("question")
+    print(f"metadata: {meta_source} (title/tags is video ke hisaab se)")
     if built.get("music"):
         description += f"\n\n🎵 Background music: {built['music']}"
 
     # 3) Vault BEFORE publishing — the built video can no longer be lost.
     entry = {
         "slot": args.slot, "title": topic["title"], "yt_title": yt_title,
-        "caption": caption, "description": description, "yt_tags": yt_tags,
+        "caption": caption, "fb_caption": fb_caption,
+        "description": description, "yt_tags": yt_tags,
+        "hashtags": hashtags, "main_keyword": main_keyword,
+        "meta_source": meta_source, "seo_check": seo_check,
         "question": question,
         "fingerprint": fingerprint(topic),
         "attempts": 0,
