@@ -14,6 +14,7 @@ import sys
 import tempfile
 import types
 import unittest
+from unittest import mock
 
 SCRIPTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                        "scripts")
@@ -59,7 +60,14 @@ _mkmod("publish_ig", publish=_pub("instagram", "ig-1"))
 _mkmod("publish_yt", publish=_pub("youtube", "yt-1"))
 _mkmod("preflight", check_all=lambda: [(p, True, "ok") for p in
                                         ("facebook", "instagram", "youtube")])
-_mkmod("gen_meta", generate=lambda *a, **k: None)
+_mkmod("gen_meta", generate=lambda *a, **k: None,
+       fallback_meta=lambda topics, topic: {
+           "main_keyword": "StubKW", "keywords": ["StubKW"],
+           "yt_title": "StubKW title", "caption": "stub caption",
+           "fb_caption": "stub fb caption", "description": "stub desc",
+           "yt_tags": ["StubKW"], "hashtags": ["#StubKW"],
+           "question": None},
+       check_meta=lambda *a, **k: [])
 
 
 def _cmt(platform):
@@ -171,26 +179,11 @@ class TestPickTopic(Base):
         self.assertIsNone(run.pick_topic(ts, {"a"}, set(), "morning"))
 
 
-class TestTexts(Base):
-    def test_morning_tags_and_title_parity(self):
-        t = topic("x")
-        when = run.dt.datetime(2026, 1, 4, tzinfo=run.dt.timezone.utc)  # yday 4 (even)
-        caption, desc, yt_title = run.texts(topics_of(t), t, when)
-        self.assertIn("#ItihaasKiKahani", caption)
-        self.assertIn("#C", caption)
-        pool_hits = sum(tag in caption for tag in ("#i1", "#i2", "#i3", "#i4"))
-        self.assertEqual(pool_hits, 3)
-        self.assertEqual(yt_title, "T-x")
-        when2 = run.dt.datetime(2026, 1, 5, tzinfo=run.dt.timezone.utc)  # yday 5 (odd)
-        _, _, yt_title2 = run.texts(topics_of(t), t, when2)
-        self.assertEqual(yt_title2, "H-x | Rahasya Bharat")
-
-    def test_evening_uses_rahasya_pool(self):
-        t = topic("y", slot="evening")
-        when = run.dt.datetime(2026, 1, 4, tzinfo=run.dt.timezone.utc)
-        caption, _, _ = run.texts(topics_of(t), t, when)
-        self.assertIn("#Rahasya", caption)
-        self.assertTrue(any(tag in caption for tag in ("#r1", "#r2", "#r3", "#r4")))
+# NOTE (2026-12-02): TestTexts hata diya gaya — woh run.texts() ki
+# purani rotation + fixed hashtag-pool fallback ko pin karta tha, jo
+# dynamic-SEO niyam se banned hai. Fallback ab gen_meta.fallback_meta
+# hai (content-extractive); uski jaanch tests/test_seo_dynamic.py me
+# hai, aur naye main-flow ki jaanch neeche TestMainSeoFlow me.
 
 
 class TestPublishEntry(Base):
@@ -273,6 +266,128 @@ class TestVaultFlow(Base):
         self.assertEqual(m["pending"], {})
         self.assertIn("t1", m["quarantined"])
         self.assertTrue(os.path.exists(os.path.join(_vault_dir, "t1.mp4")))
+
+
+class TestPlatformVariants(Base):
+    """Spec point 6: Facebook ko fb_caption mile, Instagram ko
+    caption; purani entry (fb_caption nahi) par Facebook ko bhi
+    caption hi mile — vault retry kabhi na tute."""
+
+    def setUp(self):
+        super().setUp()
+        self.seen = {}
+        self._fb = run.publish_fb.publish
+        self._ig = run.publish_ig.publish
+        run.publish_fb.publish = lambda p, text: \
+            self.seen.__setitem__("facebook", text) or "fb-1"
+        run.publish_ig.publish = lambda url, text: \
+            self.seen.__setitem__("instagram", text) or "ig-1"
+
+    def tearDown(self):
+        run.publish_fb.publish = self._fb
+        run.publish_ig.publish = self._ig
+
+    def test_fb_and_ig_get_different_texts(self):
+        m = {"pending": {}, "done": {}, "quarantined": {}}
+        e = entry("t1")
+        e["fb_caption"] = "FB-TEXT"
+        e["caption"] = "IG-TEXT"
+        ok = run.publish_entry(m, "t1", e, "/nonexistent.mp4")
+        self.assertTrue(ok)
+        self.assertEqual(self.seen["facebook"], "FB-TEXT")
+        self.assertEqual(self.seen["instagram"], "IG-TEXT")
+
+    def test_old_entry_without_fb_caption_uses_caption(self):
+        m = {"pending": {}, "done": {}, "quarantined": {}}
+        e = entry("t1")  # entry() helper me fb_caption nahi hai
+        ok = run.publish_entry(m, "t1", e, "/nonexistent.mp4")
+        self.assertTrue(ok)
+        self.assertEqual(self.seen["facebook"], "c")
+        self.assertEqual(self.seen["instagram"], "c")
+
+
+def _meta(kw, hashtags):
+    return {"main_keyword": kw, "keywords": [kw],
+            "yt_title": f"{kw} title", "caption": "cap",
+            "fb_caption": "fb cap", "description": "desc",
+            "yt_tags": [kw], "hashtags": hashtags, "question": None}
+
+
+class TestMainSeoFlow(Base):
+    """main() ka dynamic-SEO flow (2026-12-02): AI na mile to
+    extractive fallback; AI metadata final check me fail ho to ek
+    repair; validator crash ho jaye to bhi run nahi girta — outcome
+    state.json me record hota hai."""
+
+    def setUp(self):
+        super().setUp()
+        with open(os.path.join(self.root, "topics.json"), "w",
+                  encoding="utf-8") as f:
+            json.dump(topics_of(topic("a")), f, ensure_ascii=False)
+        with open(os.path.join(self.root, "state.json"), "w",
+                  encoding="utf-8") as f:
+            json.dump({"posted": {}}, f)
+        self._gen = run.gen_meta.generate
+        self._fbm = run.gen_meta.fallback_meta
+        self._chk = run.gen_meta.check_meta
+
+    def tearDown(self):
+        run.gen_meta.generate = self._gen
+        run.gen_meta.fallback_meta = self._fbm
+        run.gen_meta.check_meta = self._chk
+
+    def _main(self):
+        with mock.patch.object(sys, "argv",
+                               ["run.py", "--slot", "morning"]):
+            return run.main()
+
+    def _posted(self):
+        with open(os.path.join(self.root, "state.json"),
+                  encoding="utf-8") as f:
+            return json.load(f)["posted"]["a"]
+
+    def test_extractive_when_ai_unavailable(self):
+        run.gen_meta.generate = lambda *a, **k: None
+        run.gen_meta.fallback_meta = \
+            lambda topics, topic: _meta("ExtKW", ["#ExtKW"])
+        run.gen_meta.check_meta = lambda *a, **k: []
+        self.assertEqual(self._main(), 0)
+        posted = self._posted()
+        self.assertEqual(posted["meta_source"], "extractive")
+        self.assertEqual(posted["hashtags"], ["#ExtKW"])
+        self.assertTrue(posted["seo_check"]["ok"])
+
+    def test_repair_when_ai_meta_fails_check(self):
+        run.gen_meta.generate = \
+            lambda *a, **k: _meta("AiKW", ["#AiKW"])
+        run.gen_meta.fallback_meta = \
+            lambda topics, topic: _meta("ExtKW", ["#ExtKW"])
+        calls = {"n": 0}
+
+        def check(*a, **k):
+            calls["n"] += 1
+            return (["title main keyword se shuru nahi hota"]
+                    if calls["n"] == 1 else [])
+        run.gen_meta.check_meta = check
+        self.assertEqual(self._main(), 0)
+        posted = self._posted()
+        self.assertEqual(posted["meta_source"], "extractive-repair")
+        self.assertTrue(posted["seo_check"]["ok"])
+
+    def test_validator_crash_never_blocks_run(self):
+        run.gen_meta.generate = \
+            lambda *a, **k: _meta("AiKW", ["#AiKW"])
+        run.gen_meta.fallback_meta = \
+            lambda topics, topic: _meta("ExtKW", ["#ExtKW"])
+
+        def boom(*a, **k):
+            raise RuntimeError("validator down")
+        run.gen_meta.check_meta = boom
+        self.assertEqual(self._main(), 0)
+        posted = self._posted()
+        self.assertFalse(posted["seo_check"]["ok"])
+        self.assertIn("seo validator error",
+                      posted["seo_check"]["problems"][0])
 
 
 if __name__ == "__main__":
