@@ -1187,6 +1187,42 @@
     "ok": true,
     "problems": []
    }
+  },
+  "tipu-srirangapatna": {
+   "at": "2026-12-04T05:25:21+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1137047155748775",
+    "instagram": "18162100888518481",
+    "youtube": null,
+    "threads": "18140514334733910"
+   },
+   "failures": [
+    "youtube deferred — channel account band hai, video backlog me park hai"
+   ],
+   "fingerprint": "d71634aea3b5bcf9",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "telegram": "done"
+   },
+   "youtube_deferred": true,
+   "hashtags": [
+    "#RahasyaBharat",
+    "#SrirangapatnaTipu",
+    "#टीपूसुल्तान",
+    "#fort",
+    "#श्रीरंगपट्टणम",
+    "#शेर",
+    "#दहाड़",
+    "#उनकी"
+   ],
+   "main_keyword": "टीपू सुल्तान",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
