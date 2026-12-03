@@ -1151,6 +1151,42 @@
     "ok": true,
     "problems": []
    }
+  },
+  "malana-village": {
+   "at": "2026-12-03T13:33:36+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1148865590847097",
+    "instagram": "18468429622137978",
+    "youtube": null,
+    "threads": "18171965026471118"
+   },
+   "failures": [
+    "youtube deferred — channel account band hai, video backlog me park hai"
+   ],
+   "fingerprint": "a01b7ca13c3280f1",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "telegram": "done"
+   },
+   "youtube_deferred": true,
+   "hashtags": [
+    "#RahasyaBharat",
+    "#MalanaVillage",
+    "#मलानागाँव",
+    "#mountains",
+    "#सिकंदर",
+    "#वंशज",
+    "#सैनिकों",
+    "#बाहरी"
+   ],
+   "main_keyword": "मलाना गाँव",
+   "meta_source": "extractive",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
