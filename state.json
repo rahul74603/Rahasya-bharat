@@ -1249,6 +1249,40 @@
     "ok": true,
     "problems": []
    }
+  },
+  "chandipur-beach": {
+   "at": "2026-12-04T20:45:59+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "2033129597383925",
+    "instagram": "18121094680815785",
+    "youtube": "gR8p69qeeOU",
+    "threads": "18425781346159144"
+   },
+   "failures": [],
+   "fingerprint": "c2b6c01e13356a04",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#ChandipurBeach",
+    "#चाँदीपुरबीच",
+    "#receding",
+    "#समंदर",
+    "#पीछे",
+    "#जाता",
+    "#पाँच"
+   ],
+   "main_keyword": "चाँदीपुर बीच",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
