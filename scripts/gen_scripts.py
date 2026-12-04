@@ -117,7 +117,7 @@ def _qc(script, hook):
     score just tells the reviewer where to look first."""
     if not os.environ.get("GROQ_API_KEY"):
         return None
-    prompt = f"""Tum ek sakht Hindi video-script reviewer ho. Neeche ek 60-90 second ki Shorts narration script ka draft hai. Use jaancho: (1) kahani PURI hai ya adhuri kat gayi hai? (2) koi spasht gadbadi, dohraav ya ajeeb jumla? (3) shuruaat rokne wali hai aur ant me agli video ki jhalak hai? (4) sunne me interesting hai?
+    prompt = f"""Tum ek sakht Hindi video-script reviewer ho. Neeche ek 60-90 second ki Shorts narration script ka draft hai. Use jaancho: (1) kahani PURI hai ya adhuri kat gayi hai? (2) koi spasht gadbadi, dohraav ya ajeeb jumla? (3) shuruaat rokne wali hai aur ant me agli video ki jhalak hai? (4) sunne me interesting hai? Agar shuruaat sirf mahaul wali aam line hai (khaas naam, aankda ya sawal nahi), to use issue me lazmi likho.
 
 Hook: {hook}
 Script: {script}
@@ -141,6 +141,7 @@ SIRF ek JSON object do: {{"hook": "...", "desc_extra": "...", "script": "...", "
 
 SCRIPT KE NIYAM (lazmi):
 - script: Devanagari Hindi me 820-1000 characters ki boli jaane wali narration. SAKHT NIYAM: script ke andar English shabd SIRF Devanagari me likho (यूट्यूब, सब्सक्राइब, इंस्टाग्राम, फ़ेसबुक, फ़ॉलो, कमेंट, चैनल) - Latin (a-z) akshar script me kahin nahi aane chahiye, warna Hindi awaaz unhe galat padhti hai. (stock_query alag field hai, woh English me hi rahega.) Pehli line hook wali ho — wahi "hook" field me bhi do (ek chhoti si line jo 3 second me sunne wale ko rok de, "..." se shuru ho sakti hai jaise "एक गाँव... जहाँ...").
+- Hook ka aakaar (lazmi): pehli line in 6 aakaaron me se kisi ek me ho — (1) chaukane wala pakka aankda, naam ya tarikh; (2) woh sawal jiska jawab kahani ke ant me chhupa ho; (3) "kaha jata hai" wali andar ki baat, jo aage khulegi; (4) asambhav-sa lagne wala dawa, jise kahani aage sabit kare; (5) jagah se juda khatra ya chetavni; (6) aage dikhai/sunai dene wali khaas cheez ka vaada. Sirf mahaul wali aam shuruaat ("ye ek prachin jagah hai") bilkul nahi — pehli line me khaas naam, khaas sankhya ya khaas rahasya ho.
 - Lehja: katha-vachak jaisa, aasan shabdon me, har 2-3 line me nayi baat ya mod — bore hone ki jagah na ho.
 - IMAANDARI SABSE UPAR: sirf pakke, mashhoor tathya hi likho. Jo baat pakki na ho use "kaha jata hai" / "mana jata hai" karke likho. Kinwadanti ko kinwadanti hi kaho, use sach mat banao. Koi date, sankhya ya naam andaze se bilkul mat banao — shak ho to woh detail chhod do.
 - CTA (har script me lazmi): ant me, tease wali line se PEHLE, ek natural si appeal ho — pehle usi kahani ke rahasya par ek chhota sa sawal jiska jawab sunne wala comment me dena chahe (jaise "aapko kya lagta hai — ye sach hai ya kinwadanti? comment me bataiye"), phir ek pyari si line me YouTube par subscribe aur Instagram/Facebook par follow karne ki appeal. Lafz kahani ke hisaab se badalte raho — har video me ek-si ghisi-piti line bilkul nahi, aur kahani ke beech me CTA mat ghusedo.
