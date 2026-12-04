@@ -1123,19 +1123,17 @@
    "results": {
     "facebook": "1499492615491731",
     "instagram": "18401738818163848",
-    "youtube": null,
+    "youtube": "Ed-yYQYWLzg",
     "threads": "18026645726928611"
    },
-   "failures": [
-    "youtube deferred — channel account band hai, video backlog me park hai"
-   ],
+   "failures": [],
    "fingerprint": "085fcfda09169a9f",
    "comments": {
     "facebook": "failed",
     "instagram": "failed",
-    "telegram": "done"
+    "telegram": "done",
+    "youtube": "failed"
    },
-   "youtube_deferred": true,
    "hashtags": [
     "#RahasyaBharat",
     "#अहिल्याबाईहोलकर",
@@ -1158,19 +1156,17 @@
    "results": {
     "facebook": "1148865590847097",
     "instagram": "18468429622137978",
-    "youtube": null,
+    "youtube": "au1g1VJZt-8",
     "threads": "18171965026471118"
    },
-   "failures": [
-    "youtube deferred — channel account band hai, video backlog me park hai"
-   ],
+   "failures": [],
    "fingerprint": "a01b7ca13c3280f1",
    "comments": {
     "facebook": "failed",
     "instagram": "failed",
-    "telegram": "done"
+    "telegram": "done",
+    "youtube": "failed"
    },
-   "youtube_deferred": true,
    "hashtags": [
     "#RahasyaBharat",
     "#MalanaVillage",
@@ -1194,19 +1190,17 @@
    "results": {
     "facebook": "1137047155748775",
     "instagram": "18162100888518481",
-    "youtube": null,
+    "youtube": "dcLJ8Avb60E",
     "threads": "18140514334733910"
    },
-   "failures": [
-    "youtube deferred — channel account band hai, video backlog me park hai"
-   ],
+   "failures": [],
    "fingerprint": "d71634aea3b5bcf9",
    "comments": {
     "facebook": "failed",
     "instagram": "failed",
-    "telegram": "done"
+    "telegram": "done",
+    "youtube": "failed"
    },
-   "youtube_deferred": true,
    "hashtags": [
     "#RahasyaBharat",
     "#SrirangapatnaTipu",
@@ -1219,6 +1213,38 @@
    ],
    "main_keyword": "टीपू सुल्तान",
    "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "martand-sun-temple": {
+   "at": "2026-12-04T07:18:58+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1002484409123342",
+    "instagram": "18121137469804903",
+    "youtube": "M4aNaFduzZA",
+    "threads": "17884140645547510"
+   },
+   "failures": [],
+   "fingerprint": "9677a92f3cf379c2",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#मार्तंडसूर्यमंदिर",
+    "#कश्मीरइतिहास",
+    "#प्राचीनमंदिर",
+    "#सूर्यदेव",
+    "#इतिहासकीकहानी"
+   ],
+   "main_keyword": "मार्तंड सूर्य मंदिर",
+   "meta_source": "ai",
    "seo_check": {
     "ok": true,
     "problems": []
