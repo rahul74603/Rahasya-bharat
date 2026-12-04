@@ -876,6 +876,51 @@
    "script": null,
    "slot": "evening",
    "title": "ज्ञानगंज — हिमालय में छिपा अमर योगियों का शहर | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "तेलंगाना के वारंगल की काकतीय रानी रुद्रमा देवी — 1262 से 1289 तक राज किया, शिलालेखों में 'रुद्रदेव महाराजा' नाम से जानी गईं।",
+   "hook": null,
+   "id": "rudrama-devi",
+   "image_query": "Warangal Fort Telangana Kakatiya",
+   "script": null,
+   "slot": "morning",
+   "title": "रानी रुद्रमा देवी — पुरुष के नाम से राज करने वाली काकतीय रानी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "जयपुर के पास आमेर किला — 1592 में राजा मान सिंह ने बनवाया, शीश महल और मावठा झील के लिए मशहूर।",
+   "hook": null,
+   "id": "amber-fort",
+   "image_query": "Amber Fort Jaipur Sheesh Mahal",
+   "script": null,
+   "slot": "morning",
+   "title": "आमेर किला — शीश महल की हज़ारों आईनों वाली कहानी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "महाराष्ट्र के मालवण तट पर अरब सागर में बना सिंधुदुर्ग किला — 1664 में शिवाजी ने बनवाया, 2025 में यूनेस्को विश्व धरोहर।",
+   "hook": null,
+   "id": "sindhudurg-fort",
+   "image_query": "Sindhudurg sea fort Malvan Maharashtra",
+   "script": null,
+   "slot": "morning",
+   "title": "सिंधुदुर्ग — समंदर के बीच शिवाजी का किला | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "तमिलनाडु में राजेंद्र चोल की राजधानी गंगईकोंडा चोलपुरम — 1035 में बना बृहदीश्वर मंदिर, यूनेस्को विश्व धरोहर।",
+   "hook": null,
+   "id": "gangaikonda-cholapuram",
+   "image_query": "Gangaikonda Cholapuram temple Tamil Nadu",
+   "script": null,
+   "slot": "morning",
+   "title": "गंगईकोंडा चोलपुरम — गंगा का पानी लाकर बनी राजधानी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "1857 की क्रांति में लखनऊ रेज़िडेंसी की घेराबंदी — मई से नवंबर तक चला संघर्ष, बेगम हज़रत महल की अगुवाई।",
+   "hook": null,
+   "id": "lucknow-residency-1857",
+   "image_query": "Lucknow Residency 1857 ruins",
+   "script": null,
+   "slot": "morning",
+   "title": "लखनऊ रेज़िडेंसी — 1857 की वह घेराबंदी जो छह महीने चली | Rahasya Bharat"
   }
  ]
 }
