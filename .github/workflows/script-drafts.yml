@@ -5,6 +5,10 @@ name: Rahasya Bharat — Script Drafts (AI Chain)
 on:
   schedule:
     - cron: "30 23 * * *"
+    # Dusri koshish ~11:00 IST — pehli run fail ho ya kam drafts banein
+    # to dopahar wali run kami puri kar deti hai; stock full ho to ye
+    # run kuch nahi karti. Factory kabhi rukti nahi.
+    - cron: "30 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -37,6 +41,6 @@ jobs:
         run: |
           git config user.name "rahasya-bot"
           git config user.email "actions@github.com"
-          git add drafts.json
+          git add drafts.json topics.json
           git diff --cached --quiet || git commit -m "chore: script drafts update [skip ci]"
           git push
