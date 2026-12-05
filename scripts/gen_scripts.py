@@ -191,6 +191,94 @@ def _next_title(topics, topic):
     return nxt["title"].split("|")[0].strip()
 
 
+REFILL_TARGET = 6   # har slot me script-less + undrafted topics ka kam se kam stock
+REFILL_MAX = 4      # ek run me ek slot ke liye zyada se zyada naye topics
+
+
+def _topic_ideas_prompt(slot, existing_titles, n):
+    if slot == "morning":
+        kind = ("Itihaas ki Kahani (subah ki series): Bharat ke aitihasik "
+                "sthan, raja-rani, prachin mandir, kile aur unki dastaan")
+    else:
+        kind = ("Rahasya / Anokhi Jagah (shaam ki series): Bharat ki "
+                "unsuljhi jagahen, rahasya, kinwadantiyan, anokhi prakritik "
+                "ghatnayen")
+    already = "\n".join(f"- {t}" for t in existing_titles[-60:])
+    return f"""Tum Hindi channel "Rahasya Bharat" ke liye naye video vishay sujha rahe ho. Series: {kind}.
+
+Neeche diye vishay PEHLE SE bank me hain — inhe, ya inke bahut kareebi vishay, BILKUL mat do:
+{already}
+
+SIRF ek JSON object do: {{"topics": [{{"id": "...", "title": "...", "desc_extra": "...", "image_query": "...", "stock_query": "..."}}]}}
+Theek {n} naye vishay do. NIYAM:
+- title: Devanagari Hindi me, hook wala, ant me " | Rahasya Bharat" lazmi. Vishay ASAL aur mashhoor ho — bana hua ya jhootha vishay bilkul nahi.
+- desc_extra: ek line (Devanagari Hindi) me vishay ke pakke tathya — sthan, kaal, kyun mashhoor hai. Andaze wali baat nahi.
+- id: chhota angrezi kebab-case (jaise "ramappa-temple").
+- image_query: angrezi me asal jagah/vishay ka naam (tasveer khoj ke liye).
+- stock_query: 2-4 angrezi shabdon me sirf mahaul (asli naam nahi)."""
+
+
+def _refill_topics(topics, drafted_ids):
+    """Har slot ka script-less stock REFILL_TARGET tak rakho. Kam ho to
+    AI chain se naye vishay mangwa kar topics me jodo — factory kabhi
+    topic ki kami se na ruke (Eric ka order, 2026-12-05: stock unlimited,
+    roz 4 scripts banein, fail ho to agle run me fir ban jayein, ruke
+    nahi). Naye vishay bhi usi review gate se guzrenge — draft kabhi
+    seedha publish nahi hota."""
+    existing_ids = {t["id"] for t in topics}
+    existing_keys = {re.sub(r"\s+", " ",
+                            t["title"].split("|")[0].strip().lower())
+                     for t in topics}
+    changed = False
+    for slot in ("morning", "evening"):
+        have = sum(1 for t in topics
+                   if t["slot"] == slot and not t.get("script")
+                   and t["id"] not in drafted_ids)
+        want = min(REFILL_TARGET - have, REFILL_MAX)
+        if want <= 0:
+            continue
+        try:
+            raw = _draft_json(_topic_ideas_prompt(
+                slot, [t["title"] for t in topics if t["slot"] == slot],
+                want))
+        except Exception as e:
+            print(f"topic refill failed for {slot}: {e}")
+            continue
+        ideas = raw.get("topics") if isinstance(raw, dict) else None
+        if not isinstance(ideas, list):
+            print(f"topic refill: bad shape for {slot}")
+            continue
+        added = 0
+        for idea in ideas:
+            if added >= want:
+                break
+            if not isinstance(idea, dict):
+                continue
+            tid = str(idea.get("id") or "").strip().lower()
+            title = str(idea.get("title") or "").strip()
+            desc = str(idea.get("desc_extra") or "").strip()
+            img = str(idea.get("image_query") or "").strip()
+            stock = str(idea.get("stock_query") or "").strip()[:60]
+            key = re.sub(r"\s+", " ", title.split("|")[0].strip().lower())
+            if not re.fullmatch(r"[a-z0-9][a-z0-9\-]{2,60}", tid):
+                continue
+            if tid in existing_ids or key in existing_keys:
+                continue
+            if len(title) < 10 or len(desc) < 20 or len(img) < 3:
+                continue
+            title = title.split("|")[0].strip() + " | Rahasya Bharat"
+            topics.append({"desc_extra": desc, "hook": None, "id": tid,
+                           "image_query": img, "script": None, "slot": slot,
+                           "stock_query": stock or "india heritage",
+                           "title": title})
+            existing_ids.add(tid)
+            existing_keys.add(key)
+            added += 1
+            changed = True
+        print(f"topic refill: {slot} +{added} new topic(s)")
+    return changed
+
+
 def main():
     if not any(p["key"] and p["base"] for p in _providers()):
         print("ERROR: no AI provider key is set (chain: openrouter, "
@@ -198,12 +286,22 @@ def main():
         return 1
     topics_path = os.path.join(ROOT, "topics.json")
     drafts_path = os.path.join(ROOT, "drafts.json")
-    topics = json.load(open(topics_path, encoding="utf-8"))["topics"]
+    topics_doc = json.load(open(topics_path, encoding="utf-8"))
+    topics = topics_doc["topics"]
     try:
         drafts = json.load(open(drafts_path, encoding="utf-8"))
     except Exception:
         drafts = {"drafts": []}
     drafted_ids = {d["id"] for d in drafts["drafts"]}
+
+    # Stock kabhi khatam na ho: script-less topics kam hon to naye
+    # vishay pehle jodo, fir unpar drafts banao.
+    if _refill_topics(topics, drafted_ids):
+        topics_doc["topics"] = topics
+        with open(topics_path, "w", encoding="utf-8") as f:
+            json.dump(topics_doc, f, ensure_ascii=False, indent=1,
+                      sort_keys=True)
+        print("topics.json updated with refilled topics")
 
     picks = []
     for slot in ("morning", "evening"):
