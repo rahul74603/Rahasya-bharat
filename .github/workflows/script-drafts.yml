@@ -1,4 +1,4 @@
-name: Rahasya Bharat — Script Drafts (Gemini)
+name: Rahasya Bharat — Script Drafts (AI Chain)
 
 # Roz subah 05:00 IST = 23:30 UTC (pichhli raat) — video banne se pehle
 # agle topics ke script drafts taiyaar, taaki review ka time mil jaye.
@@ -23,10 +23,14 @@ jobs:
       - name: Install Python deps
         run: pip install -q -r requirements.txt
 
-      - name: Generate drafts (Gemini, Groq backup + QC)
+      - name: Generate drafts (OpenRouter → NVIDIA → Cloudflare → Groq)
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/gen_scripts.py
 
       - name: Save drafts
