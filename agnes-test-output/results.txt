@@ -1,6 +1,6 @@
 image model: agnes-image-2.1-flash
 video model: agnes-video-2.5-flash
 --- image response ---
-{"data":[{"url":"https://platform-outputs.agnes-ai.space/images/t2i/task_uPV7rw3zst1xjojlrGNfXEIZLWGZSgdt/output_c38fd314250b4364a7dc932fa85a4444.png","b64_json":"","revised_prompt":""}],"created":1796475437,"task_id":"task_uPV7rw3zst1xjojlrGNfXEIZLWGZSgdt"}
+{"data":[{"url":"https://platform-outputs.agnes-ai.space/images/t2i/task_qRcSQCUBsjh3MauCfLCdnRFRFdPZCWgV/output_1bf211defbc64c63b2af195745c4704b.png","b64_json":"","revised_prompt":""}],"created":1796476045,"task_id":"task_qRcSQCUBsjh3MauCfLCdnRFRFdPZCWgV"}
 --- video create ---
-{"code":"invalid_request","message":"mode is required (request id: 20261205125717306926623p5wvF9ZS)","data":{"param":"mode"}}
+{"code":"video_queue_full","message":"video queue is full, please retry later (request id: 202612051307263192173wvnCVhlG)","data":null}
