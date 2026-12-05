@@ -1317,6 +1317,40 @@
     "ok": true,
     "problems": []
    }
+  },
+  "agrasen-ki-baoli": {
+   "at": "2026-12-05T21:28:21+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "2026581048016752",
+    "instagram": "17999555801843410",
+    "youtube": "313KlqM3DHo",
+    "threads": "18123485998985752"
+   },
+   "failures": [],
+   "fingerprint": "ff2f266bf0db4fbe",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#AgrasenKi",
+    "#अग्रसेनकीबावली",
+    "#stepwell",
+    "#रात",
+    "#दिल्ली",
+    "#जहाँ",
+    "#आवाज़ें"
+   ],
+   "main_keyword": "अग्रसेन की बावली",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
