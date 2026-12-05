@@ -37,13 +37,16 @@ PER_SLOT = 2
 # errors in the log), and every model's failure is printed by name.
 OPENROUTER_MODELS = [m for m in dict.fromkeys([
     os.environ.get("OPENROUTER_MODEL"),
-    "deepseek/deepseek-chat-v3.1:free", "qwen/qwen3-235b-a22b:free",
-    "openai/gpt-oss-120b:free", "openrouter/free",
+    # 2026-12-05 shaam ko LIVE /api/v1/models se verify — pehle wale
+    # deepseek/qwen/gpt-oss :free IDs catalog se gayab the (har call 404).
+    "nvidia/nemotron-3-ultra-550b-a55b:free", "google/gemma-4-31b-it:free",
+    "nvidia/nemotron-3.5-lightning:free", "openrouter/free",
 ]) if m]
 NVIDIA_MODELS = [m for m in dict.fromkeys([
     os.environ.get("NVIDIA_MODEL"),
-    "deepseek-ai/deepseek-v3.1", "moonshotai/kimi-k2-instruct",
-    "meta/llama-3.3-70b-instruct",
+    # 2026-12-05 ko build.nvidia.com catalog se VERIFY kiye gaye free
+    # endpoint IDs — DeepSeek aur Llama-3.3-70B wahan hain hi nahi.
+    "moonshotai/kimi-k3.1-pro", "mistralai/mistral-large-4-1t-a52b",
 ]) if m]
 CLOUDFLARE_MODELS = [m for m in dict.fromkeys([
     os.environ.get("CLOUDFLARE_MODEL"),
