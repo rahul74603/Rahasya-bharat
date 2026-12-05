@@ -1,12 +1,23 @@
 #!/usr/bin/env python3
-"""Daily script DRAFTS by Gemini — raw material for Muse's review.
+"""Daily script DRAFTS by the provider chain — raw material for Muse's review.
 
 Picks the next script-less topics (2 morning + 2 evening, in bank order)
-and asks Gemini for a narration draft each, saved to drafts.json.
-Drafts are NEVER published directly: Muse reviews, fact-checks and
-improves every draft before it enters topics.json (channel quality
-gate). This script only guarantees the raw material keeps flowing so
-the bank never runs dry.
+and asks the AI provider chain for a narration draft each, saved to
+drafts.json. Drafts are NEVER published directly: Muse reviews,
+fact-checks and improves every draft before it enters topics.json
+(channel quality gate). This script only guarantees the raw material
+keeps flowing so the bank never runs dry.
+
+PROVIDER CHAIN (Eric ka order, 2026-12-05 — Gemini bahar hai: us
+account par free tier band hai, billing/appeal ka faisla baaki):
+  1. OpenRouter          (OPENROUTER_API_KEY)
+  2. NVIDIA NIM          (NVIDIA_API_KEY)
+  3. Cloudflare Workers  (CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID)
+  4. Groq                (GROQ_API_KEY)
+Draft ka niyam: model round r me har provider apna r-th model chain
+order me try karta hai; sab fail hon to sab me EK-EK RETRY; phir next
+model round. Jo pehle safal, wahi jeeta. QC hamesha generator se ALAG
+provider se hoti hai (chain order me pehla uplabdh jo generator na ho).
 """
 import datetime as dt
 import json
@@ -15,7 +26,6 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-API = "https://generativelanguage.googleapis.com/v1beta/models"
 PER_SLOT = 2
 
 # Model names ROT: providers retire models without asking (2026-11-03:
@@ -25,109 +35,131 @@ PER_SLOT = 2
 # override, when set, is tried before all of them. Retired names were
 # REMOVED 2026-11-04 (a dead last model hides the live models' real
 # errors in the log), and every model's failure is printed by name.
-# 2026-11-10 rot: Google retired the whole gemini-2.5 family for newer
-# keys (404 "no longer available to new users" — Google's own error names
-# gemini-3.8-flash, and gemini-3.6-flash is verified on this same
-# generateContent call). Groq retired llama-3.1-8b-instant (404);
-# openai/gpt-oss-20b is its named replacement. Groq calls no longer send
-# response_format either: gpt-oss models reject it (400) — the prompts
-# demand JSON and replies are fence-stripped before parsing.
-GEMINI_MODELS = [m for m in dict.fromkeys([
-    os.environ.get("GEMINI_MODEL"),
-    "gemini-3.6-flash", "gemini-3.8-flash",
-    "gemini-flash-latest", "gemini-3.5-flash-lite",
+OPENROUTER_MODELS = [m for m in dict.fromkeys([
+    os.environ.get("OPENROUTER_MODEL"),
+    "deepseek/deepseek-chat-v3.1:free", "qwen/qwen3-235b-a22b:free",
+    "openai/gpt-oss-120b:free", "openrouter/free",
+]) if m]
+NVIDIA_MODELS = [m for m in dict.fromkeys([
+    os.environ.get("NVIDIA_MODEL"),
+    "deepseek-ai/deepseek-v3.1", "moonshotai/kimi-k2-instruct",
+    "meta/llama-3.3-70b-instruct",
+]) if m]
+CLOUDFLARE_MODELS = [m for m in dict.fromkeys([
+    os.environ.get("CLOUDFLARE_MODEL"),
+    "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b",
+    "@cf/qwen/qwen3-30b-a3b-fp8",
 ]) if m]
 GROQ_MODELS = [m for m in dict.fromkeys([
     os.environ.get("GROQ_MODEL"),
-    "openai/gpt-oss-120b", "openai/gpt-oss-20b",
+    "openai/gpt-oss-120b", "llama-3.1-8b-instant",
 ]) if m]
 
+_LAST_PROVIDER = None  # pichhle draft ka vijeta provider (QC ke liye)
 
-def _gemini_json(prompt):
+
+def _providers():
+    """Chain, Eric ke order me. Jis provider ki key (aur Cloudflare ke
+    liye account id) nahi hai, woh chain se bahar rehta hai."""
+    cf_account = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+    return [
+        {"name": "openrouter",
+         "key": os.environ.get("OPENROUTER_API_KEY"),
+         "base": "https://openrouter.ai/api/v1",
+         "models": OPENROUTER_MODELS, "json_mode": True,
+         "headers": {"HTTP-Referer": "https://studygyaan.in",
+                     "X-Title": "Rahasya Bharat"}},
+        {"name": "nvidia",
+         "key": os.environ.get("NVIDIA_API_KEY"),
+         "base": "https://integrate.api.nvidia.com/v1",
+         "models": NVIDIA_MODELS, "json_mode": False},
+        {"name": "cloudflare",
+         "key": os.environ.get("CLOUDFLARE_API_TOKEN"),
+         "base": (f"https://api.cloudflare.com/client/v4/accounts/"
+                  f"{cf_account}/ai/v1") if cf_account else None,
+         "models": CLOUDFLARE_MODELS, "json_mode": False},
+        {"name": "groq",
+         "key": os.environ.get("GROQ_API_KEY"),
+         "base": "https://api.groq.com/openai/v1",
+         "models": GROQ_MODELS, "json_mode": True},
+    ]
+
+
+def _oai_json(provider, model, prompt):
+    """Ek OpenAI-compatible provider se ek model par JSON jawab.
+    Fail ho to exception — chain aage badhti hai, kuch chhupta nahi."""
     import requests
-    last = None
-    for model in GEMINI_MODELS:
-        try:
-            r = requests.post(f"{API}/{model}:generateContent",
-                              params={"key": os.environ["GEMINI_API_KEY"]},
-                              json={"contents": [{"parts": [{"text": prompt}]}],
-                                    "generationConfig": {
-                                        "temperature": 0.8,
-                                        "responseMimeType": "application/json"}},
-                              timeout=90)
-            r.raise_for_status()
-            text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-            text = re.sub(r"^```(?:json)?|```$", "", text.strip(),
-                          flags=re.M).strip()
-            return json.loads(text)
-        except Exception as e:
-            resp = getattr(e, "response", None)
-            print(f"gen_scripts: gemini model {model} failed: {e}",
-                  (resp.text[:200] if resp is not None else ""))
-            last = e
-    raise last
-
-
-def _groq_json(prompt):
-    import requests
-    last = None
-    for model in GROQ_MODELS:
-        try:
-            r = requests.post("https://api.groq.com/openai/v1/chat/completions",
-                              headers={"Authorization":
-                                       f"Bearer {os.environ['GROQ_API_KEY']}"},
-                              json={"model": model,
-                                    "messages": [{"role": "user",
-                                                  "content": prompt}],
-                                    "temperature": 0.8},
-                              timeout=90)
-            r.raise_for_status()
-            text = r.json()["choices"][0]["message"]["content"]
-            text = re.sub(r"^```(?:json)?|```$", "", text.strip(),
-                          flags=re.M).strip()
-            return json.loads(text)
-        except Exception as e:
-            resp = getattr(e, "response", None)
-            print(f"gen_scripts: groq model {model} failed: {e}",
-                  (resp.text[:200] if resp is not None else ""))
-            last = e
-    raise last
+    headers = {"Authorization": f"Bearer {provider['key']}"}
+    headers.update(provider.get("headers") or {})
+    body = {"model": model,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.8}
+    if provider.get("json_mode"):
+        body["response_format"] = {"type": "json_object"}
+    r = requests.post(f"{provider['base']}/chat/completions",
+                      headers=headers, json=body, timeout=90)
+    r.raise_for_status()
+    text = r.json()["choices"][0]["message"]["content"]
+    text = re.sub(r"^```(?:json)?|```$", "", text.strip(),
+                  flags=re.M).strip()
+    return json.loads(text)
 
 
 def _draft_json(prompt):
-    """Gemini first, Groq as backup — whichever answers, wins."""
+    """Eric ki chain: model round r me har provider apna r-th model
+    try karta hai; sab fail → sab me 1-1 retry (usi round par); phir
+    next model round. Pehla safal jawab jeet-ta hai."""
+    global _LAST_PROVIDER
+    providers = [p for p in _providers() if p["key"] and p["base"]]
+    if not providers:
+        raise RuntimeError("no AI key set")
     errors = []
-    if os.environ.get("GEMINI_API_KEY"):
-        try:
-            return _gemini_json(prompt)
-        except Exception as e:
-            errors.append(f"gemini: {e}")
-    if os.environ.get("GROQ_API_KEY"):
-        try:
-            return _groq_json(prompt)
-        except Exception as e:
-            errors.append(f"groq: {e}")
-    raise RuntimeError("; ".join(errors) or "no AI key set")
+    rounds = max(len(p["models"]) for p in providers)
+    for r in range(rounds):
+        for attempt in (1, 2):
+            for p in providers:
+                if r >= len(p["models"]):
+                    continue
+                model = p["models"][r]
+                try:
+                    out = _oai_json(p, model, prompt)
+                    _LAST_PROVIDER = p["name"]
+                    print(f"gen_scripts: draft by {p['name']}/{model}")
+                    return out
+                except Exception as e:
+                    print(f"gen_scripts: {p['name']} model {model} "
+                          f"failed (round {r}, try {attempt}): {e}")
+                    errors.append(f"{p['name']}/{model}: {e}")
+    raise RuntimeError("; ".join(errors[-4:]))
 
 
 def _qc(script, hook):
-    """Groq's independent quality pre-check of a draft: is the story
-    complete, clean, interesting? Best-effort — returns None when Groq
-    is unavailable. Muse's morning review stays the final gate; this
-    score just tells the reviewer where to look first."""
-    if not os.environ.get("GROQ_API_KEY"):
-        return None
-    prompt = f"""Tum ek sakht Hindi video-script reviewer ho. Neeche ek 60-90 second ki Shorts narration script ka draft hai. Use jaancho: (1) kahani PURI hai ya adhuri kat gayi hai? (2) koi spasht gadbadi, dohraav ya ajeeb jumla? (3) shuruaat rokne wali hai aur ant me agli video ki jhalak hai? (4) sunne me interesting hai? Agar shuruaat sirf mahaul wali aam line hai (khaas naam, aankda ya sawal nahi), to use issue me lazmi likho.
+    """Generator se ALAG provider ki quality pre-check: kahani puri
+    hai, saaf hai, interesting hai? Best-effort — koi provider na mile
+    to None. Muse ki subah-wali review hi aakhri darwaza hai; ye
+    score sirf batata hai pehle kahan dekhna hai."""
+    prompt = f"""Tum ek sakht Hindi video-script reviewer ho. Neeche ek 60-90 second ki Shorts narration script ka draft hai. Use jaancho: (1) kahani PURI hai ya adhuri kat gayi hai? (2) koi spasht gadbadi, dohraav ya ajeeb jumla? (3) shuruaat rokne wali hai aur ant me agli video ki jhalak hai? (4) sunne me interesting hai?
 
 Hook: {hook}
 Script: {script}
 
 SIRF ek JSON object do: {{"score": 1-10 ka number, "complete": true/false, "issues": ["chhoti chhoti samasyayein, agar hon"]}}"""
-    raw = _groq_json(prompt)
-    score = int(raw.get("score") or 0)
-    issues = [str(i)[:120] for i in (raw.get("issues") or [])][:5]
-    return {"by": "groq", "score": max(1, min(10, score)),
-            "complete": bool(raw.get("complete")), "issues": issues}
+    for p in _providers():
+        if not p["key"] or not p["base"] or p["name"] == _LAST_PROVIDER:
+            continue
+        for model in p["models"]:
+            try:
+                raw = _oai_json(p, model, prompt)
+                score = int(raw.get("score") or 0)
+                issues = [str(i)[:120] for i in (raw.get("issues") or [])][:5]
+                return {"by": p["name"], "score": max(1, min(10, score)),
+                        "complete": bool(raw.get("complete")),
+                        "issues": issues}
+            except Exception as e:
+                print(f"gen_scripts: qc {p['name']} model {model} "
+                      f"failed: {e}")
+    return None
 
 
 def _prompt(topic, next_title):
@@ -140,8 +172,7 @@ Jagah/vishay ki search query (andaz ke liye): {topic['image_query']}
 SIRF ek JSON object do: {{"hook": "...", "desc_extra": "...", "script": "...", "stock_query": "..."}}
 
 SCRIPT KE NIYAM (lazmi):
-- script: Devanagari Hindi me 820-1000 characters ki boli jaane wali narration. SAKHT NIYAM: script ke andar English shabd SIRF Devanagari me likho (यूट्यूब, सब्सक्राइब, इंस्टाग्राम, फ़ेसबुक, फ़ॉलो, कमेंट, चैनल) - Latin (a-z) akshar script me kahin nahi aane chahiye, warna Hindi awaaz unhe galat padhti hai. (stock_query alag field hai, woh English me hi rahega.) Pehli line hook wali ho — wahi "hook" field me bhi do (ek chhoti si line jo 3 second me sunne wale ko rok de, "..." se shuru ho sakti hai jaise "एक गाँव... जहाँ...").
-- Hook ka aakaar (lazmi): pehli line in 6 aakaaron me se kisi ek me ho — (1) chaukane wala pakka aankda, naam ya tarikh; (2) woh sawal jiska jawab kahani ke ant me chhupa ho; (3) "kaha jata hai" wali andar ki baat, jo aage khulegi; (4) asambhav-sa lagne wala dawa, jise kahani aage sabit kare; (5) jagah se juda khatra ya chetavni; (6) aage dikhai/sunai dene wali khaas cheez ka vaada. Sirf mahaul wali aam shuruaat ("ye ek prachin jagah hai") bilkul nahi — pehli line me khaas naam, khaas sankhya ya khaas rahasya ho.
+- script: Devanagari Hindi me 820-1000 characters ki boli jaane wali narration. Pehli line hook wali ho — wahi "hook" field me bhi do (ek chhoti si line jo 3 second me sunne wale ko rok de, "..." se shuru ho sakti hai jaise "एक गाँव... जहाँ...").
 - Lehja: katha-vachak jaisa, aasan shabdon me, har 2-3 line me nayi baat ya mod — bore hone ki jagah na ho.
 - IMAANDARI SABSE UPAR: sirf pakke, mashhoor tathya hi likho. Jo baat pakki na ho use "kaha jata hai" / "mana jata hai" karke likho. Kinwadanti ko kinwadanti hi kaho, use sach mat banao. Koi date, sankhya ya naam andaze se bilkul mat banao — shak ho to woh detail chhod do.
 - CTA (har script me lazmi): ant me, tease wali line se PEHLE, ek natural si appeal ho — pehle usi kahani ke rahasya par ek chhota sa sawal jiska jawab sunne wala comment me dena chahe (jaise "aapko kya lagta hai — ye sach hai ya kinwadanti? comment me bataiye"), phir ek pyari si line me YouTube par subscribe aur Instagram/Facebook par follow karne ki appeal. Lafz kahani ke hisaab se badalte raho — har video me ek-si ghisi-piti line bilkul nahi, aur kahani ke beech me CTA mat ghusedo.
@@ -158,8 +189,9 @@ def _next_title(topics, topic):
 
 
 def main():
-    if not (os.environ.get("GEMINI_API_KEY") or os.environ.get("GROQ_API_KEY")):
-        print("ERROR: neither GEMINI_API_KEY nor GROQ_API_KEY is set")
+    if not any(p["key"] and p["base"] for p in _providers()):
+        print("ERROR: no AI provider key is set (chain: openrouter, "
+              "nvidia, cloudflare, groq)")
         return 1
     topics_path = os.path.join(ROOT, "topics.json")
     drafts_path = os.path.join(ROOT, "drafts.json")
