@@ -1283,6 +1283,40 @@
     "ok": true,
     "problems": []
    }
+  },
+  "rani-durgavati": {
+   "at": "2026-12-05T07:34:04+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1195533410081060",
+    "instagram": "17924047935458492",
+    "youtube": "1M9E0EuE3R4",
+    "threads": "18029969567925836"
+   },
+   "failures": [],
+   "fingerprint": "c131ed35bf72c5e4",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#RaniDurgavati",
+    "#रानीदुर्गावती",
+    "#queen",
+    "#गोंडवाना",
+    "#मुग़लों",
+    "#राजकुमारी",
+    "#बनकर"
+   ],
+   "main_keyword": "रानी दुर्गावती",
+   "meta_source": "extractive",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
