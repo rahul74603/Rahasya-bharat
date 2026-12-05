@@ -1,0 +1,55 @@
+name: Agnes API Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test Agnes image + video
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+        run: |
+          BASE=https://apihub.agnes-ai.com/v1
+          mkdir -p agnes-test-output
+          curl -s -H "Authorization: Bearer $AGNES_API_KEY" $BASE/models -o agnes-test-output/models.json || true
+          IMG=$(jq -r '[.data[]?.id | select(test("image"))][0] // "agnes-image-2.0-flash"' agnes-test-output/models.json)
+          VID=$(jq -r '[.data[]?.id | select(test("video"))][0] // "agnes-video-2.5"' agnes-test-output/models.json)
+          echo "image model: $IMG" > agnes-test-output/results.txt
+          echo "video model: $VID" >> agnes-test-output/results.txt
+          curl -s -X POST $BASE/images/generations -H "Authorization: Bearer $AGNES_API_KEY" -H "Content-Type: application/json" -d "{\"model\":\"$IMG\",\"prompt\":\"Ancient Indian temple at sunrise, golden light, mist over stone carvings, cinematic, photorealistic\"}" -o agnes-test-output/image-response.json || true
+          echo "--- image response ---" >> agnes-test-output/results.txt
+          head -c 2000 agnes-test-output/image-response.json >> agnes-test-output/results.txt || true
+          curl -s -X POST $BASE/videos -H "Authorization: Bearer $AGNES_API_KEY" -H "Content-Type: application/json" -d "{\"model\":\"$VID\",\"prompt\":\"Slow cinematic drone shot over an ancient Indian fort at sunset\"}" -o agnes-test-output/video-create.json || true
+          echo "" >> agnes-test-output/results.txt
+          echo "--- video create ---" >> agnes-test-output/results.txt
+          cat agnes-test-output/video-create.json >> agnes-test-output/results.txt || true
+          TID=$(jq -r '.id // .data.id // empty' agnes-test-output/video-create.json)
+          if [ -n "$TID" ]; then
+            for i in $(seq 1 40); do
+              sleep 15
+              curl -s $BASE/videos/$TID -H "Authorization: Bearer $AGNES_API_KEY" -o agnes-test-output/video-status.json || true
+              ST=$(jq -r '.status // .data.status // "unknown"' agnes-test-output/video-status.json)
+              echo "poll $i: $ST" >> agnes-test-output/results.txt
+              if [ "$ST" = "completed" ] || [ "$ST" = "succeeded" ] || [ "$ST" = "failed" ]; then break; fi
+            done
+            echo "--- video final ---" >> agnes-test-output/results.txt
+            cat agnes-test-output/video-status.json >> agnes-test-output/results.txt || true
+            curl -s "https://apihub.agnes-ai.com/agnesapi?video_id=$TID" -H "Authorization: Bearer $AGNES_API_KEY" -o agnes-test-output/video-status2.json || true
+            echo "--- video final (alt endpoint) ---" >> agnes-test-output/results.txt
+            cat agnes-test-output/video-status2.json >> agnes-test-output/results.txt || true
+          fi
+
+      - name: Save results
+        run: |
+          git config user.name "agnes-test"
+          git config user.email "actions@github.com"
+          git add agnes-test-output
+          git commit -m "agnes api test results" || echo "nothing to commit"
+          git push || true
