@@ -47,18 +47,63 @@ def plan_media(images, clips):
     return plan[:6]
 
 
+AGNES_API = "https://apihub.agnes-ai.com/v1/images/generations"
+AGNES_MODEL = "agnes-image-2.1-flash"
+
+
+def _fetch_agnes_images(prompt, outdir, want, offset):
+    """Agnes AI (free image API; AGNES_API_KEY) — pehla pasandeeda
+    AI-image provider (2026-12-06: Eric ke order par Pollinations se
+    pehle joda gaya; 2026-12-05 ko free hona live-verify hua tha).
+    OpenAI-style jawab: data[0].url se asal image download hoti hai.
+    Koi bhi fail = jo mila wahi lautata hai, exception kabhi nahi."""
+    import requests
+    got = []
+    for _ in range(want):
+        try:
+            r = requests.post(
+                AGNES_API,
+                headers={"Authorization": "Bearer " + os.environ["AGNES_API_KEY"],
+                         "Content-Type": "application/json"},
+                json={"model": AGNES_MODEL, "prompt": prompt},
+                timeout=180)
+            r.raise_for_status()
+            data = r.json().get("data") or []
+            url = data[0].get("url") if data else None
+            if not url:
+                raise RuntimeError("agnes: response me url nahi")
+            img = requests.get(url, headers=UA, timeout=120)
+            img.raise_for_status()
+            if not img.headers.get("Content-Type", "").startswith("image"):
+                raise RuntimeError("agnes: not an image")
+            if len(img.content) < 25000:
+                raise RuntimeError("agnes: image too small")
+            ext = ".png" if url.split("?")[0].lower().endswith(".png") else ".jpg"
+            fp = os.path.join(outdir, f"ai{offset + len(got)}{ext}")
+            with open(fp, "wb") as f:
+                f.write(img.content)
+            got.append(fp)
+            print("ai image (agnes):", fp)
+        except Exception as e:
+            print("agnes image failed:", e)
+    return got
+
+
 def fetch_ai_images(query, outdir, want=2):
-    """Pollinations (free, no key) — generated atmosphere images, used
-    ONLY when Commons returned too few real photos. Same honesty rule
-    as the clips: atmosphere, never the place itself. Any failure
-    returns what it has (possibly []) and never blocks the build."""
+    """AI-generated atmosphere images — used ONLY when Commons returned
+    too few real photos. Same honesty rule as the clips: atmosphere,
+    never the place itself. Provider order: Agnes (free, AGNES_API_KEY
+    ho to) pehle, phir Pollinations (free, no key). Any failure returns
+    what it has (possibly []) and never blocks the build."""
     if not query:
         return []
     import requests
     prompt = (f"cinematic vertical scene, {query}, dramatic moody light, "
               "photorealistic, no text, no people closeup")
     got = []
-    for i in range(want):
+    if os.environ.get("AGNES_API_KEY"):
+        got += _fetch_agnes_images(prompt, outdir, want, len(got))
+    for i in range(want - len(got)):
         fp = os.path.join(outdir, f"ai{len(got)}.jpg")
         url = (POLLINATIONS + urllib.parse.quote(prompt)
                + f"?width=1080&height=1920&nologo=true&seed={17 + i * 7}")
