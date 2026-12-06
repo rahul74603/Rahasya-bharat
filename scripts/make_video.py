@@ -12,7 +12,6 @@ import asyncio
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 import urllib.parse
@@ -24,14 +23,9 @@ import stock_media
 W, H = 1080, 1920
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MUSIC_MANIFEST = os.path.join(ROOT, "assets", "music.json")
-# Music sunai hi nahi deta tha — DO wajah pakdi gayi (2026-11-05):
-# (1) amix ka default normalize=1 mix me har input ko aadha kar deta
-# tha, matlab 0.20 asal me 0.10 bajta tha; ab normalize=0 hai, isliye
-# ye number jo hai wahi bajega. (2) Track har build me Wikimedia se
-# download hota tha aur wahan 429 milne par video bina music banti
-# thi — ab tracks repo me hi bundled hain (assets/music/*.b64).
-# 0.25 = narration ke neeche saaf maujud, awaaz par haavi nahi.
-MUSIC_VOLUME = os.environ.get("MUSIC_VOLUME", "0.25")
+# 0.13 par music sunai hi nahi deta tha (Eric, 2026-11-04) — 0.20 par
+# narration ke neeche saaf mehsoos hota hai, awaaz par haavi nahi hota.
+MUSIC_VOLUME = os.environ.get("MUSIC_VOLUME", "0.20")
 VOICE = os.environ.get("TTS_VOICE", "hi-IN-MadhurNeural")
 # +6% Google Neural2 par thoda tez laga (Eric, 2026-11-04: "bilkul
 # thoda sa slow karo, zyada nahi") — +1% matlab ~5% slow, bas ek halka
@@ -168,56 +162,13 @@ async def _tts_edge(text, out_mp3):
     await edge_tts.Communicate(text, VOICE, rate=RATE, pitch=PITCH).save(out_mp3)
 
 
-# ---------------------------------------------------------------------------
-# Awaaz ke liye Latin shabd -> Devanagari (14 Nov 2026, Eric ki shikayat):
-# script me "Instagram"/"Facebook" jaise Latin shabd Hindi awaaz (Kokoro
-# lang=hi) se padhwane par awaaz unhe Hindi dhwaniyon se tod deti hai -
-# woh hissa bilkul kharab sunai deta hai (Sanchi video ke CTA me sabit).
-# Isiliye kisi bhi engine ko dene se pehle jane-pehchane English shabdon
-# ko Devanagari me badal dete hain. Ye badlav SIRF awaaz ke liye hai -
-# screen ke captions asal script hi rahte hain (woh tts() se nahi guzarte).
-_TTS_LATIN_MAP = {
-    "instagram": "इंस्टाग्राम",
-    "facebook": "फ़ेसबुक",
-    "youtube": "यूट्यूब",
-    "whatsapp": "व्हाट्सऐप",
-    "telegram": "टेलीग्राम",
-    "twitter": "ट्विटर",
-    "subscribe": "सब्सक्राइब",
-    "subscribed": "सब्सक्राइब किया",
-    "subscriber": "सब्सक्राइबर",
-    "subscribers": "सब्सक्राइबर्स",
-    "follow": "फ़ॉलो",
-    "followers": "फ़ॉलोवर्स",
-    "comment": "कमेंट",
-    "comments": "कमेंट्स",
-    "channel": "चैनल",
-    "like": "लाइक",
-    "share": "शेयर",
-    "shorts": "शॉर्ट्स",
-    "video": "वीडियो",
-    "videos": "वीडियो",
-    "reels": "रील्स",
-    "reel": "रील",
-    "post": "पोस्ट",
-    "online": "ऑनलाइन",
-    "link": "लिंक",
-    "page": "पेज",
-    "unesco": "यूनेस्को",
-    "dna": "डीएनए",
-    "ai": "एआई",
-}
-
-
-
-# ---------------------------------------------------------------------------
-# Ank (digits) -> Hindi shabd (29 Nov 2026, Eric ki shikayat):
-# Tech Shot Hindi wali video me "50,000" ko awaaz ne "pachas shunya shunya
-# shunya" padha - digit-by-digit. Hamari 51/75 scripts me bhi ank hain
-# (saal, unchai, doori), isiliye TTS ko dene se pehle har ank ko Bharatiya
-# paddhati (hazaar/lakh/crore) ke shabdon me badal dete hain. Sirf awaaz
-# ke liye hai - captions me asal script hi rahta hai.
-_HINDI_0_99 = [
+# --- Sankhya -> Hindi shabd (Eric ka niyam, 2026-12-06) -------------------
+# Awaaz ank ko "ek hazaar do sau terah" padhti thi; Eric ko saal/counting
+# ka desi lehja chahiye: 1213 -> "baarah sau terah". Isiliye TTS se pehle
+# saare ank (Devanagari + Latin, comma wale bhi) Hindi shabdon me badle
+# jate hain. Ye badlav sirf boli me hai — captions asal script (anko
+# samet) hi dikhate hain, kyunki timings asal jumlo par bante hain.
+_HINDI_NUM = [
     "शून्य", "एक", "दो", "तीन", "चार", "पाँच", "छह", "सात", "आठ", "नौ",
     "दस", "ग्यारह", "बारह", "तेरह", "चौदह", "पंद्रह", "सोलह", "सत्रह",
     "अठारह", "उन्नीस", "बीस", "इक्कीस", "बाईस", "तेईस", "चौबीस", "पच्चीस",
@@ -225,68 +176,66 @@ _HINDI_0_99 = [
     "तैंतीस", "चौंतीस", "पैंतीस", "छत्तीस", "सैंतीस", "अड़तीस", "उनतालीस",
     "चालीस", "इकतालीस", "बयालीस", "तैंतालीस", "चौवालीस", "पैंतालीस",
     "छियालीस", "सैंतालीस", "अड़तालीस", "उनचास", "पचास", "इक्यावन", "बावन",
-    "तिरपन", "चौवन", "पचपन", "छप्पन", "सत्तावन", "अट्ठावन", "उनसठ", "साठ",
-    "इकसठ", "बासठ", "तिरसठ", "चौंसठ", "पैंसठ", "छियासठ", "सड़सठ", "अड़सठ",
-    "उनहत्तर", "सत्तर", "इकहत्तर", "बहत्तर", "तिहत्तर", "चौहत्तर",
-    "पचहत्तर", "छिहत्तर", "सतहत्तर", "अठहत्तर", "उनासी", "अस्सी",
-    "इक्यासी", "बयासी", "तिरासी", "चौरासी", "पचासी", "छियासी", "सत्तासी",
-    "अट्ठासी", "नवासी", "नब्बे", "इक्यानवे", "बानवे", "तिरानवे", "चौरानवे",
-    "पचानवे", "छियानवे", "सत्तानवे", "अट्ठानवे", "निन्यानवे",
+    "तिरपन", "चौवन", "पचपन", "छप्पन", "सत्तावन", "अट्ठावन", "उनसठ",
+    "साठ", "इकसठ", "बासठ", "तिरसठ", "चौंसठ", "पैंसठ", "छियासठ", "सड़सठ",
+    "अड़सठ", "उनहत्तर", "सत्तर", "इकहत्तर", "बहत्तर", "तिहत्तर",
+    "चौहत्तर", "पचहत्तर", "छिहत्तर", "सतहत्तर", "अठहत्तर", "उनासी",
+    "अस्सी", "इक्यासी", "बयासी", "तिरासी", "चौरासी", "पचासी", "छियासी",
+    "सत्तासी", "अट्ठासी", "नवासी", "नब्बे", "इक्यानवे", "बानवे", "तिरानवे",
+    "चौरानवे", "पचानवे", "छियानवे", "सत्तानवे", "अट्ठानवे", "निन्यानवे",
 ]
 _DEV_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+_NUM_RE = re.compile(r"[0-9०-९]+(?:,[0-9०-९]+)*(?:\.[0-9०-९]+)?")
 
 
-def _num_to_hindi(n):
-    """Poora ank -> Hindi shabd (Bharatiya paddhati: sau/hazaar/lakh/crore)."""
+def _hindi_below_1000(n):
+    parts = []
+    if n >= 100:
+        parts.append(_HINDI_NUM[n // 100] + " सौ")
+        n %= 100
+    if n:
+        parts.append(_HINDI_NUM[n])
+    return " ".join(parts)
+
+
+def hindi_number_words(n):
+    """Poora ank Hindi shabdon me. 1100-1999 wale ank 'sau' wale desi
+    lehje me: 1213 -> 'baarah sau terah' (Eric ka niyam, 2026-12-06).
+    2000+ hazaar wale lehje me: 2012 -> 'do hazaar baarah' (Eric ne
+    2026-12-06 ko 'bees sau baarah' ko galat kaha tha). Usse bade ank
+    hazaar/laakh/karod ki aam boli me."""
     if n < 100:
-        return _HINDI_0_99[n]
+        return _HINDI_NUM[n]
     if n < 1000:
-        q, r = divmod(n, 100)
-        return _HINDI_0_99[q] + " सौ" + (" " + _num_to_hindi(r) if r else "")
-    if n < 100000:
-        q, r = divmod(n, 1000)
-        return _num_to_hindi(q) + " हज़ार" + (" " + _num_to_hindi(r) if r else "")
-    if n < 10000000:
-        q, r = divmod(n, 100000)
-        return _num_to_hindi(q) + " लाख" + (" " + _num_to_hindi(r) if r else "")
-    q, r = divmod(n, 10000000)
-    return _num_to_hindi(q) + " करोड़" + (" " + _num_to_hindi(r) if r else "")
+        return _hindi_below_1000(n)
+    if 1100 <= n <= 1999:
+        parts = [_HINDI_NUM[n // 100] + " सौ"]
+        if n % 100:
+            parts.append(_HINDI_NUM[n % 100])
+        return " ".join(parts)
+    parts = []
+    for scale, name in ((10 ** 7, "करोड़"), (10 ** 5, "लाख"), (10 ** 3, "हज़ार")):
+        if n >= scale:
+            parts.append(hindi_number_words(n // scale) + " " + name)
+            n %= scale
+    if n:
+        parts.append(_hindi_below_1000(n))
+    return " ".join(parts)
 
 
-def _number_token_to_hindi(tok):
-    """'50000' / '50,000' / '105.6' jaisi token ko shabdon me badlo."""
-    tok = tok.replace(",", "")
-    if "." in tok:
-        ip, fp = tok.split(".", 1)
-        words = _num_to_hindi(int(ip)) if ip else "शून्य"
-        frac = " ".join(_HINDI_0_99[int(d)] for d in fp if d.isdigit())
-        return words + " दशमलव " + frac
-    return _num_to_hindi(int(tok))
-
-
-def _numbers_to_words(text):
-    """Text ke saare ank Hindi shabdon me. ₹ ke saath 'rupaye' judta hai.
-    Aksharon se chipke ank (jaise '1080p') nahi chhoote."""
-    text = text.translate(_DEV_DIGITS)
-    text = re.sub(r"₹\s*([0-9][0-9,]*(?:\.[0-9]+)?)",
-                  lambda m: _number_token_to_hindi(m.group(1)) + " रुपये",
-                  text)
-    text = re.sub(r"([0-9][0-9,]*(?:\.[0-9]+)?)\s*%",
-                  lambda m: _number_token_to_hindi(m.group(1)) + " प्रतिशत",
-                  text)
-    text = re.sub(r"(?<![0-9A-Za-z])([0-9][0-9,]*(?:\.[0-9]+)?)(?![0-9A-Za-z])",
-                  lambda m: _number_token_to_hindi(m.group(1)), text)
-    return text
-
-
-def _tts_normalize(text):
-    """Latin (a-z) shabdon ko upar ki list se Devanagari me badlo - sirf
-    awaaz ke liye. List me na ho to shabd waisa hi rahta hai."""
-    text = _numbers_to_words(text)
-    def repl(m):
-        w = m.group(0)
-        return _TTS_LATIN_MAP.get(w.lower(), w)
-    return re.sub(r"[A-Za-z]+", repl, text)
+def spoken_numbers(text):
+    """Narration ke ank Hindi shabdon me badlo taaki awaaz unhe desi
+    lehje me bole. Sirf tts() ke andar lagta hai — captions asal ank
+    wali script hi dikhate hain."""
+    def _rep(m):
+        tok = m.group(0).translate(_DEV_DIGITS)
+        if "." in tok:
+            ip, fp = tok.split(".", 1)
+            whole = hindi_number_words(int(ip.replace(",", "") or 0))
+            frac = " ".join(_HINDI_NUM[int(ch)] for ch in fp if ch.isdigit())
+            return whole + " दशमलव " + frac
+        return hindi_number_words(int(tok.replace(",", "")))
+    return _NUM_RE.sub(_rep, text)
 
 
 def tts(text, out_mp3):
@@ -296,7 +245,7 @@ def tts(text, out_mp3):
     edge-tts (the always-available default). Narration can never be
     blocked by one provider being down. KOKORO_TTS=off se Kokoro band
     ho jata hai (purani chain par wapas)."""
-    text = _tts_normalize(text)
+    text = spoken_numbers(text)
     errors = []
     if os.environ.get("KOKORO_TTS", "on").lower() != "off":
         try:
@@ -330,60 +279,10 @@ def tts(text, out_mp3):
         raise RuntimeError("all TTS providers failed: " + "; ".join(errors))
 
 
-def _music_ok(path):
-    """Track asal me chalegi ya nahi — size aur ffprobe duration se
-    jaanch. Kharab/chhoti file ko 'music mil gaya' nahi mana jayega."""
-    try:
-        if os.path.getsize(path) < 50_000:
-            return False
-        return probe_duration(path) >= 15
-    except Exception:
-        return False
-
-
-def _decode_bundle(b64_path, dest):
-    """Repo me rakhi base64 track ko asal audio file me badlo.
-    (GitHub par binary seedha nahi ja sakta tha, isliye bundle .b64
-    hai — checkout ke saath aata hai, koi download nahi chahiye.)"""
-    import base64
-    with open(b64_path, encoding="utf-8") as f:
-        raw = base64.b64decode(f.read())
-    with open(dest, "wb") as f:
-        f.write(raw)
-    return dest
-
-
-def _download(url, dest):
-    """Aakhiri raasta: URL se download, 429 par Retry-After ke saath
-    3 koshish. Fail ho to exception — caller agla track try karega."""
-    import time
-    last = None
-    for _ in range(3):
-        try:
-            r = requests.get(url, headers=UA, timeout=120)
-            if r.status_code == 429:
-                wait = min(int(r.headers.get("Retry-After", 10)), 20)
-                print(f"music download: 429, {wait}s ruk kar retry")
-                time.sleep(wait)
-                continue
-            r.raise_for_status()
-            with open(dest, "wb") as f:
-                f.write(r.content)
-            return dest
-        except Exception as e:
-            last = e
-            time.sleep(3)
-    raise RuntimeError(f"download failed: {last}")
-
-
 def fetch_music(topic, workdir):
-    """Slot ke hisaab se background track — pakka raasta pehle:
-    (1) repo me BUNDLED track (koi download nahi, 429 ka khatra
-    khatm), (2) pool ke baaki tracks ek-ek karke, (3) sabse aakhir me
-    URL download. Har track _music_ok se jaancha jata hai. Kuch na
-    mile to None — video fir bhi banti hai (post kabhi nahi rukti),
-    par log me zor se chetaavni chhapti hai aur build() ke result me
-    music=None dikhta hai — chhupa hua fail nahi hoga."""
+    """Pick a background track for the topic's slot from the manifest
+    (rotated daily) and download it. Music is garnish, never a gate:
+    returns None on any problem and the video is built without it."""
     try:
         tracks = json.load(open(MUSIC_MANIFEST, encoding="utf-8"))["tracks"]
     except Exception:
@@ -393,55 +292,19 @@ def fetch_music(topic, workdir):
     if not pool:
         return None
     import datetime as dt
-    start = dt.datetime.now().timetuple().tm_yday % len(pool)
-    ordered = pool[start:] + pool[:start]  # aaj ka rotation pehle
-    for pick in ordered:
-        rel = pick.get("file")
-        if rel:
-            bundle = os.path.join(ROOT, "assets", rel)
-            if os.path.exists(bundle):
-                ext = os.path.splitext(rel)[0]  # .b64 hata kar asal ext
-                ext = os.path.splitext(ext)[1] or ".ogg"
-                dest = os.path.join(workdir, "music" + ext)
-                try:
-                    _decode_bundle(bundle, dest)
-                    if _music_ok(dest):
-                        print("music (bundled):", pick["name"],
-                              "—", pick["credit"])
-                        return {"path": dest, "credit": pick["credit"]}
-                    print("music: bundled track kharab nikla:", pick["name"])
-                except Exception as e:
-                    print("music: bundle decode fail:", pick["name"], e)
-    for pick in ordered:
-        if not pick.get("url"):
-            continue
-        ext = os.path.splitext(pick["url"].split("?")[0])[1] or ".ogg"
-        dest = os.path.join(workdir, "music" + ext)
-        try:
-            _download(pick["url"], dest)
-            if _music_ok(dest):
-                print("music (download):", pick["name"],
-                      "—", pick["credit"])
-                return {"path": dest, "credit": pick["credit"]}
-        except Exception as e:
-            print("music: download fail:", pick["name"], e)
-    print("⚠️ MUSIC UNAVAILABLE: saare tracks fail — "
-          "video BINA music banegi")
-    return None
-
-
-def _mix_filter(vf, duration):
-    """Voice + music ka filter. amix me normalize=0 LAZMI hai —
-    default normalize=1 har input ko aadha kar deta hai (yahi purani
-    'music sunai nahi deta' ki asal wajah thi). Aakhir me limiter
-    hai taaki dono ke judne par awaaz phate nahi."""
-    fade_out = max(0.0, duration - 4)
-    return (f"[0:v]{vf}[v];"
-            f"[2:a]volume={MUSIC_VOLUME},afade=t=in:st=0:d=2,"
-            f"afade=t=out:st={fade_out:.1f}:d=4[mus];"
-            "[1:a][mus]amix=inputs=2:duration=first:"
-            "dropout_transition=0:normalize=0[mixed];"
-            "[mixed]alimiter=limit=0.95[a]")
+    pick = pool[dt.datetime.now().timetuple().tm_yday % len(pool)]
+    ext = os.path.splitext(pick["url"].split("?")[0])[1] or ".ogg"
+    dest = os.path.join(workdir, "music" + ext)
+    try:
+        r = requests.get(pick["url"], headers=UA, timeout=120)
+        r.raise_for_status()
+        with open(dest, "wb") as f:
+            f.write(r.content)
+        print("music:", pick["name"], "—", pick["credit"])
+        return {"path": dest, "credit": pick["credit"]}
+    except Exception as e:
+        print("music unavailable:", e)
+        return None
 
 
 def split_sentences(text):
@@ -497,57 +360,6 @@ def _silence_mp3(path, dur):
         "-c:a", "libmp3lame", "-q:a", "4", path])
 
 
-
-def _mean_volume_db(path):
-    """ffmpeg volumedetect se mean volume (dB). Naap na sake to None."""
-    try:
-        r = subprocess.run(
-            ["ffmpeg", "-v", "info", "-i", path, "-af", "volumedetect",
-             "-f", "null", "-"],
-            capture_output=True, text=True, timeout=30)
-        m = re.search(r"mean_volume:\s*(-?[\d.]+) dB", r.stderr or "")
-        return float(m.group(1)) if m else None
-    except Exception:
-        return None
-
-
-def _trim_sentence_audio(path):
-    """✂️ Auto-Editor trim (2026-11-20): jumle ki TTS file ke aage-peeche ki
-    mrit khamoshi aur andar ke lambe pause --margin 0.35s tak sikodta hai —
-    har video se kuch second bekaar khamoshi kam, kahani ki gati tez.
-    FAIL-SAFE: AUTOEDITOR_TRIM=off ho, tool na mile, file lagbhag khamosh
-    ho (nakli/test audio), trim file ko 30% se zyada sikod de, ya koi bhi
-    error aaye — har haal me ASLI file hi aage jati hai. Trim hamesha
-    probe_duration se PEHLE hota hai, isliye jumla-timings aur captions
-    kabhi drift nahi hote (2026-11-20 ko whisper se verify bhi kiya)."""
-    if os.environ.get("AUTOEDITOR_TRIM", "on").strip().lower() == "off":
-        return path
-    exe = shutil.which("auto-editor")
-    if not exe:
-        return path
-    vol = _mean_volume_db(path)
-    if vol is not None and vol < -45:
-        return path  # lagbhag khamosh file — ise chhuna hi mat
-    out = path.replace(".mp3", "_trim.mp3")
-    try:
-        r = subprocess.run([exe, path, "--margin", "0.35s", "--output", out],
-                           capture_output=True, timeout=180)
-        if r.returncode != 0 or not os.path.exists(out) \
-                or os.path.getsize(out) < 1000:
-            return path
-        d0, d1 = probe_duration(path), probe_duration(out)
-        if d0 <= 0 or d1 < 0.7 * d0 or d1 > d0 + 0.05:
-            try:
-                os.remove(out)
-            except OSError:
-                pass
-            return path
-        print(f"trim: {os.path.basename(path)} {d0:.2f}s -> {d1:.2f}s")
-        return out
-    except Exception as e:
-        print("auto-editor trim fail, asli audio chalega:", e)
-        return path
-
 def synthesize_sentences(script, out_mp3, workdir):
     """Phase 1: jumla-dar-jumla TTS — har jumla EXISTING provider chain
     (tts()) se alag banta hai, beech me ~80ms khamoshi, phir sab jud kar
@@ -559,9 +371,6 @@ def synthesize_sentences(script, out_mp3, workdir):
     if len(sentences) < 2:
         # ek hi jumla: alag-alag banane se koi fayda nahi
         tts(script, out_mp3)
-        trimmed = _trim_sentence_audio(out_mp3)
-        if trimmed != out_mp3:
-            os.replace(trimmed, out_mp3)
         return probe_duration(out_mp3), None
     gap = os.path.join(workdir, "gap.mp3")
     _silence_mp3(gap, SENTENCE_GAP)
@@ -572,7 +381,6 @@ def synthesize_sentences(script, out_mp3, workdir):
             t += SENTENCE_GAP
         p = os.path.join(workdir, f"sent{i}.mp3")
         tts(s, p)
-        p = _trim_sentence_audio(p)  # timings iske BAAD naapi jati hain
         d = probe_duration(p)
         parts.append(p)
         timings.append((s, t, t + d))
@@ -812,7 +620,12 @@ def build(topic, workdir):
     vf = sub + hook_filter(topic, workdir)
     music = fetch_music(topic, workdir)
     if music:
-        fc = _mix_filter(vf, duration)
+        fade_out = max(0.0, duration - 4)
+        fc = (f"[0:v]{vf}[v];"
+              f"[2:a]volume={MUSIC_VOLUME},afade=t=in:st=0:d=2,"
+              f"afade=t=out:st={fade_out:.1f}:d=4[mus];"
+              "[1:a][mus]amix=inputs=2:duration=first:"
+              "dropout_transition=0[a]")
         sh(["ffmpeg", "-y", "-v", "error", "-i", silent, "-i", voice_mp3,
             "-stream_loop", "-1", "-i", music["path"],
             "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
