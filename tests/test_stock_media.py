@@ -114,5 +114,68 @@ class TestAiImages(unittest.TestCase):
         self.assertEqual(stock_media.fetch_ai_images("", "/tmp"), [])
 
 
+class _AgnesResp:
+    """Fake Agnes POST response (OpenAI-style data[0].url)."""
+
+    def __init__(self, url="https://x/img.png", fail=False):
+        self._url = url
+        self._fail = fail
+
+    def raise_for_status(self):
+        if self._fail:
+            raise RuntimeError("http 500")
+
+    def json(self):
+        return {"data": [{"url": self._url}]} if self._url else {"data": []}
+
+
+class TestAgnesImages(unittest.TestCase):
+    def test_agnes_preferred_when_key_set(self):
+        with tempfile.TemporaryDirectory() as d:
+            env = dict(os.environ, AGNES_API_KEY="test-key")
+            with mock.patch.dict(os.environ, env, clear=True):
+                with mock.patch("requests.post",
+                                return_value=_AgnesResp()) as post, \
+                     mock.patch("requests.get", return_value=_Resp()):
+                    got = stock_media.fetch_ai_images("temple mist", d, want=1)
+            self.assertEqual(len(got), 1)
+            self.assertTrue(got[0].endswith(".png"))
+            self.assertTrue(os.path.exists(got[0]))
+            body = post.call_args.kwargs["json"]
+            self.assertEqual(body["model"], stock_media.AGNES_MODEL)
+
+    def test_agnes_failure_falls_back_to_pollinations(self):
+        with tempfile.TemporaryDirectory() as d:
+            env = dict(os.environ, AGNES_API_KEY="test-key")
+            with mock.patch.dict(os.environ, env, clear=True):
+                with mock.patch("requests.post",
+                                return_value=_AgnesResp(fail=True)), \
+                     mock.patch("requests.get", return_value=_Resp()):
+                    got = stock_media.fetch_ai_images("fort rain", d, want=1)
+            self.assertEqual(len(got), 1)
+            self.assertTrue(got[0].endswith(".jpg"))
+
+    def test_agnes_no_url_falls_back(self):
+        with tempfile.TemporaryDirectory() as d:
+            env = dict(os.environ, AGNES_API_KEY="test-key")
+            with mock.patch.dict(os.environ, env, clear=True):
+                with mock.patch("requests.post",
+                                return_value=_AgnesResp(url=None)), \
+                     mock.patch("requests.get", return_value=_Resp()):
+                    got = stock_media.fetch_ai_images("cave dark", d, want=1)
+            self.assertEqual(len(got), 1)
+
+    def test_no_key_skips_agnes(self):
+        with tempfile.TemporaryDirectory() as d:
+            env = {k: v for k, v in os.environ.items()
+                   if k != "AGNES_API_KEY"}
+            with mock.patch.dict(os.environ, env, clear=True):
+                with mock.patch("requests.post") as post, \
+                     mock.patch("requests.get", return_value=_Resp()):
+                    got = stock_media.fetch_ai_images("river dawn", d, want=1)
+            self.assertEqual(len(got), 1)
+            post.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()
