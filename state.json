@@ -1351,6 +1351,40 @@
     "ok": true,
     "problems": []
    }
+  },
+  "dholavira": {
+   "at": "2026-12-06T06:42:19+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "2226698218274115",
+    "instagram": "18156835096556313",
+    "youtube": "4ke4zBGxNp8",
+    "threads": "18125554390955074"
+   },
+   "failures": [],
+   "fingerprint": "54dce4ce57cc2f2c",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#DholaviraHarappan",
+    "#धोलावीरा",
+    "#Kutch",
+    "#शहर",
+    "#पानी",
+    "#सबसे",
+    "#बड़ा"
+   ],
+   "main_keyword": "धोलावीरा",
+   "meta_source": "extractive",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
