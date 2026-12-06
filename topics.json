@@ -1063,6 +1063,56 @@
    "slot": "evening",
    "stock_query": "giant balancing rock hillside",
    "title": "कृष्णा बटर बॉल — 250 टन का विशाल पत्थर जो ढलान पर जादू से अटका है | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "महाराष्ट्र के औरंगाबाद जिले में 6वीं–10वीं सदी की 34 गुफाएँ, यूनेस्को विश्व धरोहर स्थल",
+   "hook": null,
+   "id": "ellora-caves",
+   "image_query": "Ellora Caves",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "ancient rock-cut caves",
+   "title": "एलोरा की 34 गुफाएँ — पत्थर में समाई कला का रहस्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "गुजरात के मेहसाणा जिले में 1026 ई. में बना सूर्य मंदिर, अपनी सौर वास्तुकला के लिए प्रसिद्ध",
+   "hook": null,
+   "id": "modhera-sun-temple",
+   "image_query": "Modhera Sun Temple",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "sunlit sandstone temple",
+   "title": "मोढेरा सूर्य मंदिर — 11वीं सदी का सौर चमत्कार | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "राजस्थान के राजसमंद जिले में स्थित 15वीं सदी का किला जिसकी 36 किमी लंबी दीवार विश्व की दूसरी सबसे लंबी दीवार है।",
+   "hook": null,
+   "id": "kumbhalgarh-wall",
+   "image_query": "Kumbhalgarh Fort wall",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "ancient fortress walls",
+   "title": "कुंभलगढ़ का 36 किलोमीटर लंबा दीवार — दुनिया की दूसरी सबसे बड़ी दीवार | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मेघालय के पूर्वी खासी पहाड़ियों में स्थित 800 साल पुराना पवित्र वन जो स्थानीय खासी जनजाति की आस्था और जैव विविधता का केंद्र है।",
+   "hook": null,
+   "id": "mawphlang-sacred-grove",
+   "image_query": "Mawphlang Sacred Grove",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "misty sacred forest",
+   "title": "मावफलांग का पवित्र वन — जहां पेड़ देवताओं की रक्षा करते हैं | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मेघालय के जयंतिया पहाड़ियों में स्थित 30 किलोमीटर से अधिक लंबी चूना-पत्थर की गुफा जिसका पूरा मानचित्र अभी तक नहीं बना है।",
+   "hook": null,
+   "id": "krem-liat-prah",
+   "image_query": "Krem Liat Prah cave",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "dark underground passages",
+   "title": "क्रेम लियात प्राह — भारत की सबसे लंबी गुफा जिसका अंत अब तक अज्ञात | Rahasya Bharat"
   }
  ]
 }
