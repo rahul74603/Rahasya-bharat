@@ -1453,6 +1453,74 @@
     "ok": true,
     "problems": []
    }
+  },
+  "dumas-beach": {
+   "at": "2026-12-08T01:30:07+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1171488488803727",
+    "instagram": "18116404550139630",
+    "youtube": "mQzrEifKVJ0",
+    "threads": "18083825012392223"
+   },
+   "failures": [],
+   "fingerprint": "f45d0456e8f6ab31",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#DumasBeach",
+    "#दुमासबीच",
+    "#sand",
+    "#रेत",
+    "#काली",
+    "#रात",
+    "#सूरत"
+   ],
+   "main_keyword": "दुमास बीच",
+   "meta_source": "extractive",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "mattur-sanskrit-village": {
+   "at": "2026-12-08T01:35:53+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1514075190788858",
+    "instagram": "17917205106489558",
+    "youtube": "-d8zoqpZ3UU",
+    "threads": "18227662042337677"
+   },
+   "failures": [],
+   "fingerprint": "6bf85a02326da4ba",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#MatturVillage",
+    "#मत्तूर",
+    "#Sanskrit",
+    "#गाँव",
+    "#संस्कृत",
+    "#जहाँ",
+    "#वेद"
+   ],
+   "main_keyword": "मत्तूर",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
