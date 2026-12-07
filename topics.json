@@ -1096,6 +1096,66 @@
    "slot": "evening",
    "stock_query": "ancient maze corridors dim light",
    "title": "लखनऊ का भूलभुलैया — 1000 रास्तों वाला महल जहाँ बीम नहीं, फिर भी छत टिकी है | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "राजस्थान के रणकपुर में 15वीं सदी का जैन मंदिर, संगमरमर के 1444 नक्काशीदार खंभों और अद्वितीय वास्तुकला के लिए प्रसिद्ध।",
+   "hook": null,
+   "id": "ranakpur-jain-temple",
+   "image_query": "Ranakpur Jain Temple",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "marble pillars intricate",
+   "title": "1444 खंभों वाला मंदिर जहां कोई दो खंभे एक जैसे नहीं | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "दिल्ली में यमुना किनारे 1648 में बना शाहजहां का लाल बलुआ पत्थर का किला, मुग़ल राजधानी और स्वतंत्रता दिवस का प्रतीक।",
+   "hook": null,
+   "id": "red-fort-delhi",
+   "image_query": "Red Fort Delhi",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "red sandstone ramparts",
+   "title": "लाल किला — जहां से हर साल गूंजता है आज़ादी का उद्घोष | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "कर्नाटक के हलेबिडु में 12वीं सदी का होयसलेश्वर मंदिर, सोपस्टोन पर बारीक नक्काशी और द्विकूट वास्तुकला के लिए विख्यात।",
+   "hook": null,
+   "id": "hoysaleswara-temple-halebidu",
+   "image_query": "Hoysaleswara Temple Halebidu",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "soapstone carvings twin",
+   "title": "साबुन पत्थर पर उकेरी गईं 24000 मूर्तियों वाला हलेबिडु मंदिर | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "उत्तराखंड के चमोली जिले में 5,029 मीटर ऊँचाई पर स्थित हिमनदीय झील जहाँ सैकड़ों प्राचीन मानव कंकाल दिखाई देते हैं।",
+   "hook": null,
+   "id": "roopkund-skeleton-lake",
+   "image_query": "Roopkund Lake skeletons",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "misty high altitude glacial lake",
+   "title": "कंकालों की झील रूपकुंड — 500 नरकंकालों का रहस्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "अंडमान सागर में स्थित बाररेन द्वीप पर दक्षिण एशिया का इकलौता सक्रिय ज्वालामुखी जो 2017 से लगातार सक्रिय है।",
+   "hook": null,
+   "id": "barren-island-volcano",
+   "image_query": "Barren Island volcano eruption",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "volcanic island smoke ocean",
+   "title": "भारत का एकमात्र सक्रिय ज्वालामुखी — बंजर द्वीप का रहस्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "त्रिपुरा के उनाकोटी में 7वीं-9वीं सदी की विशाल चट्टानी मूर्तियाँ और शिल्पकला जो घने जंगल में छिपी रही।",
+   "hook": null,
+   "id": "unakoti-rock-carvings",
+   "image_query": "Unakoti rock carvings Tripura",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "ancient rock sculptures jungle",
+   "title": "उनाकोटी — एक करोड़ से एक कम देवताओं की नगरी | Rahasya Bharat"
   }
  ]
 }
