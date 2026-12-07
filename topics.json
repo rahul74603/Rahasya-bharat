@@ -1113,6 +1113,36 @@
    "slot": "evening",
    "stock_query": "dark underground passages",
    "title": "क्रेम लियात प्राह — भारत की सबसे लंबी गुफा जिसका अंत अब तक अज्ञात | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "आंध्र प्रदेश का 16वीं सदी का वीरभद्र मंदिर, विजयनगर स्थापत्य का अद्भुत नमूना — 70 स्तंभों में एक हवा में झूलता है, विशाल मोनोलिथिक नंदी और दीवारों पर रामायण-महाभारत के भित्तिचित्र।",
+   "hook": null,
+   "id": "lepakshi-temple",
+   "image_query": "Lepakshi Temple hanging pillar Veerabhadra",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "ancient stone temple pillars carvings",
+   "title": "लेपाक्षी मंदिर — हवा में लटका वह स्तंभ जिसे कोई छू नहीं पाया | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "1784 में नवाब आसफ़उद्दौला ने बनवाया, मध्य हॉल 50×16 मीटर बिना किसी बीम/स्तंभ के, 1000+ गलियारों वाला संसार का सबसे बड़ा मेहराबदार हॉल।",
+   "hook": null,
+   "id": "bara-imambara-bhulbhulaiya",
+   "image_query": "Bara Imambara Lucknow Bhulbhulaiya interior",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "ancient maze corridors dim light",
+   "title": "लखनऊ का भूलभुलैया — 1000 रास्तों वाला महल जहाँ बीम नहीं, फिर भी छत टिकी है | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "15वीं सदी का विजयनगर कालीन विट्ठल मंदिर, 56 ग्रेनाइट स्तंभ जिनसे 7 स्वरों की ध्वनि निकलती है, यूनेस्को विश्व धरोहर स्थल।",
+   "hook": null,
+   "id": "vittala-temple-musical-pillars",
+   "image_query": "Vittala Temple Hampi musical pillars",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "ancient stone pillars sunlight mystical",
+   "title": "हम्पी के संगीतमय स्तंभ — पत्थर के खंभे जो थपथपाने पर सा-रे-गा-मा बजाते हैं | Rahasya Bharat"
   }
  ]
 }
