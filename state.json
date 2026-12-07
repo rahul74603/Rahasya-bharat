@@ -1385,6 +1385,74 @@
     "ok": true,
     "problems": []
    }
+  },
+  "haldighati-pratap": {
+   "at": "2026-12-07T14:13:34+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1111917705204766",
+    "instagram": "18131270446879660",
+    "youtube": "hdyYTvEVDbc",
+    "threads": "17959365237340776"
+   },
+   "failures": [],
+   "fingerprint": "71e9df727becf90a",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#HaldighatiBattlefield",
+    "#हल्दीघाटी",
+    "#Pratap",
+    "#प्रताप",
+    "#चेतक",
+    "#घाटी",
+    "#घोड़े"
+   ],
+   "main_keyword": "हल्दीघाटी",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "somnath-temple": {
+   "at": "2026-12-07T14:19:23+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1471331255174258",
+    "instagram": "18120993770012920",
+    "youtube": "WUaYjeytfII",
+    "threads": "18137468695665559"
+   },
+   "failures": [],
+   "fingerprint": "1114e9e048c132f4",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#SomnathTemple",
+    "#सोमनाथ",
+    "#खड़ा",
+    "#मंदिर",
+    "#समुद्र",
+    "#ध्वस्त",
+    "#किया"
+   ],
+   "main_keyword": "सोमनाथ",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
