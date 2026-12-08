@@ -1554,6 +1554,40 @@
     "ok": true,
     "problems": []
    }
+  },
+  "rani-chennamma": {
+   "at": "2026-12-08T12:08:35+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "40514586634855142",
+    "instagram": "18660144652019691",
+    "youtube": "atarHfApnZ4",
+    "threads": "17877936222649743"
+   },
+   "failures": [],
+   "fingerprint": "23e3f45197c493c5",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#KitturFort",
+    "#रानीचेनम्मा",
+    "#Chennamma",
+    "#अंग्रेज़ों",
+    "#दिया",
+    "#कित्तूर",
+    "#सेना"
+   ],
+   "main_keyword": "रानी चेनम्मा",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
