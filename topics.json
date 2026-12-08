@@ -1156,6 +1156,36 @@
    "slot": "evening",
    "stock_query": "ancient rock sculptures jungle",
    "title": "उनाकोटी — एक करोड़ से एक कम देवताओं की नगरी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "कांगड़ा, हिमाचल प्रदेश में कटोच वंश द्वारा 4वीं शताब्दी ईसा पूर्व निर्मित, भारत के सबसे पुराने और अभेद्य किलों में से एक।",
+   "hook": null,
+   "id": "kangra-fort",
+   "image_query": "Kangra Fort",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "ancient mountain fortress",
+   "title": "कांगड़ा किला — हिमालय की गोद में 2,500 साल पुराना अभेद्य दुर्ग | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "जैसलमेर, राजस्थान में 1156 ईस्वी में रावल जैसल द्वारा निर्मित, यूनेस्को विश्व धरोहर सूची में शामिल जीवित किला।",
+   "hook": null,
+   "id": "jaisalmer-fort",
+   "image_query": "Jaisalmer Fort",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "golden desert citadel",
+   "title": "जैसलमेर किला — सोने सा चमकता जीवित किला जो आज भी बसा है | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "गुजरात के कावी-कम्बोई तट पर स्थित मंदिर जो दिन में दो बार उच्च ज्वार में जलमग्न हो जाता है और भाटा में फिर प्रकट होता है।",
+   "hook": null,
+   "id": "stambheshwar-mahadev",
+   "image_query": "Stambheshwar Mahadev Temple Gujarat submerged",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "sea temple waves high tide",
+   "title": "समंदर में डूबता-उभरता शिव मंदिर — स्तम्भेश्वर महादेव का ज्वारीय रहस्य | Rahasya Bharat"
   }
  ]
 }
