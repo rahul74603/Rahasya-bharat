@@ -1186,6 +1186,56 @@
    "slot": "evening",
    "stock_query": "sea temple waves high tide",
    "title": "समंदर में डूबता-उभरता शिव मंदिर — स्तम्भेश्वर महादेव का ज्वारीय रहस्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "बिहार में 5वीं सदी में बनी दुनिया की पहली आवासीय यूनिवर्सिटी जहां 10,000 छात्र पढ़ते थे और बख्तियार खिलजी ने 1193 में इसे जलाया।",
+   "hook": null,
+   "id": "nalanda-university",
+   "image_query": "Nalanda University ruins Bihar",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "ancient brick ruins misty morning",
+   "title": "नालंदा — वह यूनिवर्सिटी जिसे जलने में महीनों लगे | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "कर्नाटक में 14वीं सदी की विजयनगर राजधानी जहां विरुपाक्ष और विट्ठल मंदिर के संगीतमय खंभे और पत्थर का रथ आज भी खड़े हैं।",
+   "hook": null,
+   "id": "hampi-vijayanagara",
+   "image_query": "Hampi Vittala Temple stone chariot",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "boulder landscape ancient temple sunrise",
+   "title": "हम्पी — पत्थर का रथ और संगीतमय खंभों वाला खोया साम्राज्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "राजस्थान के बाड़मेर जिले में स्थित 17वीं सदी का भंगरह किला रात में प्रवेश प्रतिबंधित है और कई भूत-प्रेत की कथाओं का केंद्र है।",
+   "hook": null,
+   "id": "bhangarh-fort",
+   "image_query": "Bhangarh Fort",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "desert ruins",
+   "title": "भयानक भंगरह किला: भारत का सबसे प्रेतवाधित महल | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "उत्तराखंड के अल्मोर्डी में स्थित रोपकुंड झील में 1942 में 900 साल पुराने 500 से अधिक मानव कंकाल मिले, जिनकी मौतों का कारण अभी भी अनसुलझा है।",
+   "hook": null,
+   "id": "roopkund-lake",
+   "image_query": "Roopkund Lake",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "high altitude lake",
+   "title": "रोपकुंड झील: 900 साल पुराने कंकालों की रहस्यमयी झील | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मध्य प्रदेश के रीवा जिले में स्थित भींबेतका गुफाएँ 100,000 साल पुरानी पाषाण चित्रों के साथ यूनेस्को विश्व धरोहर स्थल हैं, जो प्रारम्भिक मानव सभ्यता के संकेत देती हैं।",
+   "hook": null,
+   "id": "bhimbetka-caves",
+   "image_query": "Bhimbetka Rock Shelters",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "rocky forest",
+   "title": "भींबेतका पथरीले गुफा: प्रागैतिहासिक चित्रों की रहस्यमयी गाथा | Rahasya Bharat"
   }
  ]
 }
