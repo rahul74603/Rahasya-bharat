@@ -1521,6 +1521,39 @@
     "ok": true,
     "problems": []
    }
+  },
+  "shaniwarwada-pune": {
+   "at": "2026-12-08T08:03:34+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1025274906645963",
+    "instagram": "18008081397010226",
+    "youtube": "M9gXqVc_mXo",
+    "threads": "18157106560533358"
+   },
+   "failures": [],
+   "fingerprint": "b851cc50f26d31ee",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#शनिवारवाड़ा",
+    "#पुणे",
+    "#भूतकीकहानी",
+    "#मराठासाम्राज्य",
+    "#पूर्णिमाचीक",
+    "#इतिहासकीगूँज"
+   ],
+   "main_keyword": "शनिवारवाड़ा किला पुणे",
+   "meta_source": "ai",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
