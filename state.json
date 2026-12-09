@@ -1622,6 +1622,40 @@
     "ok": true,
     "problems": []
    }
+  },
+  "ramoji-film-city": {
+   "at": "2026-12-10T03:04:29+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1151444561144769",
+    "instagram": "17904483273609763",
+    "youtube": "e4J8E3EPXaA",
+    "threads": "18141828575509776"
+   },
+   "failures": [],
+   "fingerprint": "6c19602507bc381e",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#RamojiFilm",
+    "#रामोजीफ़िल्मसिटी",
+    "#Hyderabad",
+    "#दुनिया",
+    "#नगरी",
+    "#सबसे",
+    "#बड़ी"
+   ],
+   "main_keyword": "रामोजी फ़िल्म सिटी",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
