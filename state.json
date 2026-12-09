@@ -1588,6 +1588,40 @@
     "ok": true,
     "problems": []
    }
+  },
+  "rani-abbakka": {
+   "at": "2026-12-09T23:41:29+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1180895151545174",
+    "instagram": "17880349866581846",
+    "youtube": "vrQ6ZefCi1U",
+    "threads": "18379180486209049"
+   },
+   "failures": [],
+   "fingerprint": "d7a38beaec182305",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#UllalBeach",
+    "#रानीअब्बक्का",
+    "#Abbakka",
+    "#पुर्तगाली",
+    "#उल्लाल",
+    "#दिया",
+    "#सेना"
+   ],
+   "main_keyword": "रानी अब्बक्का",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
