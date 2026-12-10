@@ -1249,6 +1249,76 @@
    "slot": "evening",
    "stock_query": "sacred mountain aura",
    "title": "कैलाश पर्वत — अदृश्य शिखर और चुम्बकीय विचलन | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "कर्नाटक के बल्लारी ज़िले में 14वीं–16वीं सदी का विजयनगर साम्राज्य की राजधानी, विशाल मंदिरों, बाज़ारों और शिल्पकला के लिए विश्वविख्यात।",
+   "hook": null,
+   "id": "hampi",
+   "image_query": "Hampi",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "ancient ruins sunrise",
+   "title": "हंपी — विजयनगर का खोया साम्राज्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "कर्नाटक के बागलकोट ज़िले में 7वीं–8वीं सदी के चालुक्य मंदिर समूह, यूनेस्को विश्व धरोहर स्थल, वास्तुकला की अनूठी मिश्रण शैली के लिए प्रसिद्ध।",
+   "hook": null,
+   "id": "pattadakal",
+   "image_query": "Pattadakal",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "temple complex mist",
+   "title": "पट्टदकल — चालुक्य काल के तीन मंदिरों का संगम | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "महाराष्ट्र के मुंबई तट पर स्थित 5वीं–8वीं सदी की गुफा मंदिर श्रृंखला, विशाल शिव मूर्तियों और शिल्पकला के लिए विश्व प्रसिद्ध।",
+   "hook": null,
+   "id": "elephanta-caves",
+   "image_query": "Elephanta Caves",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "cave sculptures twilight",
+   "title": "एलिफेंटा गुफाएँ — समुद्र किनारे शिव की मूर्तियों का रहस्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "राजस्थान के आभानेरी में 8वीं-9वीं सदी की बावड़ी जिसमें 3,500 संकरी सीढ़ियाँ उल्टे पिरामिड सी उतरती हैं।",
+   "hook": null,
+   "id": "chand-baori-abhaneri",
+   "image_query": "Chand Baori Abhaneri stepwell",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "ancient geometric stepwell depth",
+   "title": "चाँद बावड़ी — 13 मंज़िल गहरी सीढ़ियों का ज्यामितीय चमत्कार | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "तमिलनाडु के तंजावुर में 1010 ईस्वी का चोल मंदिर जिसका 66 मीटर ऊँचा विमान दोपहर में ज़मीन पर छाया नहीं छोड़ता।",
+   "hook": null,
+   "id": "brihadeeswara-shadow-mystery",
+   "image_query": "Brihadeeswara Temple Thanjavur vimana",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "ancient stone temple tower sunlight",
+   "title": "बृहदीश्वर मंदिर — जहाँ दोपहर को शिखर की परछाई नहीं पड़ती | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "ओडिशा का 13वीं सदी का मंदिर जहाँ किंवदंती है कि लोहे की बीम और चुम्बक से मुख्य मूर्ति हवा में तैरती थी।",
+   "hook": null,
+   "id": "konark-sun-temple-magnet",
+   "image_query": "Konark Sun Temple Odisha ruins",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "ancient stone temple ruins mystery",
+   "title": "कोणार्क सूर्य मंदिर — चुम्बकीय शक्ति से हवा में लटका मुख्य विग्रह | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मेघालय के खासी हिल्स में 2017 में खोजी गई 24.5 किमी लंबी बलुआ पत्थर की गुफा जिसमें डायनासोर के जीवाश्म मिले हैं।",
+   "hook": null,
+   "id": "krem-puri-sandstone-cave",
+   "image_query": "Krem Puri cave Meghalaya sandstone",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "dark vast cave passages",
+   "title": "क्रेम पुरी — बलुआ पत्थर की दुनिया की सबसे लंबी गुफा जहाँ डायनासोर मिले | Rahasya Bharat"
   }
  ]
 }
