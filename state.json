@@ -1690,6 +1690,73 @@
     "ok": true,
     "problems": []
    }
+  },
+  "talakadu": {
+   "at": "2026-12-10T10:24:05+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1789968428747035",
+    "instagram": "18037752308889611",
+    "youtube": "98dpNnxAEGw",
+    "threads": "18118405247588641"
+   },
+   "failures": [],
+   "fingerprint": "60970129a3e94de2",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#TalakaduTemples",
+    "#तालकाडु",
+    "#Karnataka",
+    "#रेत",
+    "#शाप",
+    "#मंदिरों",
+    "#तलकाडु"
+   ],
+   "main_keyword": "तालकाडु",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "patal-bhuvaneshwar": {
+   "at": "2026-12-10T10:31:08+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1726597055485022",
+    "instagram": "17903356434610258",
+    "youtube": "I_kz4Xi_8CE",
+    "threads": "18034901336861745"
+   },
+   "failures": [],
+   "fingerprint": "b61a4eb4ded2860d",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#पातालभुवनेश्वर",
+    "#गुफारहस्य",
+    "#देवताओंकीगुफा",
+    "#उत्तराखंड",
+    "#गुफा",
+    "#शिव"
+   ],
+   "main_keyword": "पाताल भुवनेश्वर",
+   "meta_source": "ai",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
