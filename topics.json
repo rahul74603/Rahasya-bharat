@@ -1319,6 +1319,46 @@
    "slot": "evening",
    "stock_query": "dark vast cave passages",
    "title": "क्रेम पुरी — बलुआ पत्थर की दुनिया की सबसे लंबी गुफा जहाँ डायनासोर मिले | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "आंध्र प्रदेश में स्थित, यह स्थल अपने बौद्ध अवशेषों और प्राचीन सभ्यता के लिए प्रसिद्ध है",
+   "hook": null,
+   "id": "nagarjunakonda",
+   "image_query": "Nagarjunakonda",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "ancient ruins",
+   "title": "नागार्जुनकोंडा — बौद्ध धर्म का एक प्राचीन केंद्र | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "कर्नाटक में स्थित, यह मंदिर अपनी वास्तुकला और मूर्तियों के लिए प्रसिद्ध है",
+   "hook": null,
+   "id": "belur-temple",
+   "image_query": "Belur Temple",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "hindu temple",
+   "title": "बेलूर मंदिर — होयसाल वंश का एक अद्भुत नमूना | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "उत्तराखंड के आदि कैलाश क्षेत्र में 5,590 मीटर ऊँची चोटी पर बर्फ से स्वतः बनने वाला 'ॐ' चिह्न जो सालों भर दिखता है।",
+   "hook": null,
+   "id": "om-parvat",
+   "image_query": "Om Parvat Uttarakhand",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "snowy mountain sacred symbol",
+   "title": "पहाड़ पर प्राकृतिक 'ॐ' — आदि कैलाश का दिव्य चमत्कार | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "तमिलनाडु के रामेश्वरम द्वीप का छोर जहाँ 1964 के चक्रवात ने पूरे शहर को डुबो दिया, आज केवल खंडहर और राम सेतु का छोर बचा है।",
+   "hook": null,
+   "id": "dhanushkodi-ghost-town",
+   "image_query": "Dhanushkodi ghost town ruins",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "abandoned coastal ruins cyclone",
+   "title": "सुनसान धनुषकोडी — चक्रवात ने जिस गाँव को मिटा दिया | Rahasya Bharat"
   }
  ]
 }
