@@ -1656,6 +1656,40 @@
     "ok": true,
     "problems": []
    }
+  },
+  "rudrama-devi": {
+   "at": "2026-12-10T09:52:09+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "2050782872254901",
+    "instagram": "17929867794444002",
+    "youtube": "jZrs_j-Lv7E",
+    "threads": "17927696001448789"
+   },
+   "failures": [],
+   "fingerprint": "e9800bfd1175a32d",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#WarangalFort",
+    "#रानीरुद्रमादेवी",
+    "#Kakatiya",
+    "#राजा",
+    "#नाम",
+    "#पुरुष",
+    "#उनकी"
+   ],
+   "main_keyword": "रानी रुद्रमा देवी",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
