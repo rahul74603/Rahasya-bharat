@@ -1757,6 +1757,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "aleya-lights": {
+   "at": "2026-12-11T04:52:31+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1576288007867930",
+    "instagram": "17932823031186333",
+    "youtube": "D1f33hOjbYc",
+    "threads": "18474948376136614"
+   },
+   "failures": [],
+   "fingerprint": "4cb0ea9d22d7358c",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#आलेया",
+    "#सुंदरबन",
+    "#भूतिया_रोशनी",
+    "#मीथेन",
+    "#मछुआरे"
+   ],
+   "main_keyword": "आलेया रोशनी",
+   "meta_source": "ai",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
