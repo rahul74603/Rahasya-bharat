@@ -1789,6 +1789,40 @@
     "ok": true,
     "problems": []
    }
+  },
+  "amber-fort": {
+   "at": "2026-12-11T15:25:27+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "982942817999584",
+    "instagram": "18110299244321368",
+    "youtube": "vbl-cLklIGo",
+    "threads": "18151362670602614"
+   },
+   "failures": [],
+   "fingerprint": "0442f7141a74f08c",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#AmberFort",
+    "#आमेरकिला",
+    "#Mahal",
+    "#महल",
+    "#दीया",
+    "#जलते",
+    "#शीश"
+   ],
+   "main_keyword": "आमेर किला",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
