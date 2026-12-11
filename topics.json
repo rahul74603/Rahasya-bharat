@@ -1359,6 +1359,36 @@
    "slot": "evening",
    "stock_query": "abandoned coastal ruins cyclone",
    "title": "सुनसान धनुषकोडी — चक्रवात ने जिस गाँव को मिटा दिया | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "तमिलनाडु के तंजावुर में 11वीं सदी का चोल सम्राट राजराजा प्रथम द्वारा निर्मित 66 मीटर ऊंचा विमान वाला यूनेस्को विश्व धरोहर मंदिर।",
+   "hook": null,
+   "id": "brihadeeswarar-temple",
+   "image_query": "Brihadeeswarar Temple Thanjavur",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "grand dravidian temple",
+   "title": "बृहदीश्वर मंदिर — चोलों का वह शिवालय जिसकी छाया ज़मीन पर नहीं पड़ती | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "आंध्र प्रदेश के लेपाक्षी मंदिर में 16वीं सदी का एक स्तंभ छत से जुड़ा है पर ज़मीन को नहीं छूता।",
+   "hook": null,
+   "id": "lepakshi-hanging-pillar",
+   "image_query": "Lepakshi Hanging Pillar",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "ancient temple architecture mystery",
+   "title": "लेपाक्षी का लटकता स्तंभ — बिना सहारे खड़ा 70 फीट का पत्थर | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मध्य प्रदेश के छतरपुर में स्थित इस कुंड की गहराई आज तक अज्ञात है और पानी नीला-हरा बदलता है।",
+   "hook": null,
+   "id": "bhimkund-mystery",
+   "image_query": "Bhimkund Madhya Pradesh",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "mysterious deep blue water pool",
+   "title": "भीमकुंड — गहराई नापने में असफल गोताखोर और रंग बदलता पानी | Rahasya Bharat"
   }
  ]
 }
