@@ -1389,6 +1389,56 @@
    "slot": "evening",
    "stock_query": "mysterious deep blue water pool",
    "title": "भीमकुंड — गहराई नापने में असफल गोताखोर और रंग बदलता पानी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "राजस्थान के जैसलमेर में 12वीं सदी का पीले बलुआ पत्थर का किला, जो आज भी आबाद है और यूनेस्को विश्व धरोहर है।",
+   "hook": null,
+   "id": "jaisalmer-fort",
+   "image_query": "Jaisalmer Fort",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "golden desert fortress",
+   "title": "सोने सा चमकता जैसलमेर किला — जीवित दुर्ग की अनकही कहानी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "उत्तर प्रदेश के आगरा में 16वीं सदी का लाल बलुआ पत्थर का किला, जहाँ शाहजहाँ ने ताजमहल बनवाया और यूनेस्को स्थल है।",
+   "hook": null,
+   "id": "agra-fort",
+   "image_query": "Agra Fort",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "red sandstone citadel",
+   "title": "लाल बलुआ पत्थर का आगरा किला — मुग़ल शान की गवाही | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "असम के गुवाहाटी में नीलाचल पहाड़ी पर स्थित प्राचीन शक्तिपीठ, जहाँ प्रतिवर्ष अम्बुबाची मेला लगता है।",
+   "hook": null,
+   "id": "kamakhya-temple",
+   "image_query": "Kamakhya Temple",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "mystic hill shrine",
+   "title": "कामाख्या मंदिर — असम की शक्ति पीठ जहाँ देवी का रहस्य छिपा है | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "असम के दीमा हसाओ जिले में स्थित जातिंगा गाँव में हर साल सितंबर-अक्टूबर की अंधेरी रातों में सैकड़ों प्रवासी पक्षी अचानक रोशनी की ओर गिरकर मर जाते हैं।",
+   "hook": null,
+   "id": "jatinga-bird-suicide",
+   "image_query": "Jatinga village Assam bird suicide",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "misty night forest",
+   "title": "जातिंगा — वह गाँव जहाँ पक्षी रात को आत्महत्या करते हैं | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "लेह से 30 किमी दूर NH-1 पर स्थित मैग्नेटिक हिल पर खड़े वाहन बिना इंजन के गुरुत्वाकर्षण के विपरीत ऊपर की ओर लुढ़कते हुए दिखते हैं।",
+   "hook": null,
+   "id": "magnetic-hill-ladakh",
+   "image_query": "Magnetic Hill Ladakh gravity hill",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "mountain road illusion",
+   "title": "मैग्नेटिक हिल — लद्दाख की वह ढलान जहाँ गाड़ियाँ अपने आप चढ़ जाती हैं | Rahasya Bharat"
   }
  ]
 }
