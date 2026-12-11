@@ -1823,6 +1823,40 @@
     "ok": true,
     "problems": []
    }
+  },
+  "kongka-la": {
+   "at": "2026-12-12T05:26:12+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "4001331343341870",
+    "instagram": "18028337234712521",
+    "youtube": "7lJd6Cx1jf0",
+    "threads": "18118977680185893"
+   },
+   "failures": [],
+   "fingerprint": "1eb4ed4ed4fbd68e",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#KongkaLa",
+    "#कोंगकाला",
+    "#mountains",
+    "#रोशनी",
+    "#दर्रा",
+    "#लद्दाख",
+    "#जहाँ"
+   ],
+   "main_keyword": "कोंगका ला",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
