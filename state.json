@@ -1857,6 +1857,40 @@
     "ok": true,
     "problems": []
    }
+  },
+  "sindhudurg-fort": {
+   "at": "2026-12-12T15:50:22+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1683750420062802",
+    "instagram": "18137689406501692",
+    "youtube": "FuiZDnYZQ9E",
+    "threads": "18142003708654140"
+   },
+   "failures": [],
+   "fingerprint": "6c2ba266f96609ec",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#SindhudurgSea",
+    "#सिंधुदुर्ग",
+    "#Maharashtra",
+    "#किला",
+    "#शिवाजी",
+    "#बनवाया",
+    "#समंदर"
+   ],
+   "main_keyword": "सिंधुदुर्ग",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
