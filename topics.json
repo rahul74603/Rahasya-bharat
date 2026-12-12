@@ -1449,6 +1449,46 @@
    "slot": "evening",
    "stock_query": "misty village twins",
    "title": "कोडिन्ही — जहां हर घर में जुड़वां बच्चे पैदा होते हैं | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मध्य प्रदेश के रायसेन जिले में स्थित 3वीं सदी ईसा पूर्व का महास्तूप, जिसे सम्राट अशोक ने बुद्ध के अवशेषों पर बनवाया था; इसके चार तोरण द्वार बौद्ध कला के सर्वश्रेष्ठ नमूने हैं।",
+   "hook": null,
+   "id": "sanchi-stupa",
+   "image_query": "Sanchi Stupa Great Stupa torana gateway",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "ancient Buddhist monument stone carvings sunrise",
+   "title": "साँची स्तूप — अशोक का बनाया भारत का सबसे पुराना पत्थर स्मारक | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "उत्तराखंड के चमोली जिले में 5,029 मीटर ऊँचाई पर स्थित रूपकुंड में 9वीं सदी के मानव कंकालों का रहस्य आज भी अनसुलझा है।",
+   "hook": null,
+   "id": "roopkund-skeleton-lake",
+   "image_query": "Roopkund skeleton lake",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "misty high altitude lake",
+   "title": "रूपकुंड — हिमालय की वह झील जहाँ सैकड़ों नरकंकाल मिले | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "महाराष्ट्र के बुलढाणा ज़िले में 52 हज़ार वर्ष पहले गिरे उल्कापिंड से बनी लोनार झील अपनी खारे पानी और भूगर्भीय संरचना के लिए प्रसिद्ध है।",
+   "hook": null,
+   "id": "lonar-crater-lake",
+   "image_query": "Lonar crater lake",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "circular saltwater lake",
+   "title": "लोनार झील — उल्कापिंड से बनी दुनिया की अनोखी खारे पानी की झील | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "राजस्थान के राजसमंद ज़िले में स्थित कुंभलगढ़ किला की 36 किमी लंबी दीवार दुनिया की दूसरी सबसे बड़ी दीवार है और इसके नीचे गुप्त सुरंगों की किंवदंतियाँ प्रचलित हैं।",
+   "hook": null,
+   "id": "kumbhalgarh-secret-wall",
+   "image_query": "Kumbhalgarh fort wall",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "massive stone fortification",
+   "title": "कुंभलगढ़ — 36 किमी लंबी दीवार के पीछे छिपे गुप्त मार्ग और रहस्य | Rahasya Bharat"
   }
  ]
 }
