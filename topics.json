@@ -1429,6 +1429,26 @@
    "slot": "evening",
    "stock_query": "mountain road illusion",
    "title": "मैग्नेटिक हिल — लद्दाख की वह ढलान जहाँ गाड़ियाँ अपने आप चढ़ जाती हैं | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "राजस्थान के राजसमंद जिले में 15वीं सदी में महाराणा कुंभा द्वारा निर्मित, 36 किमी लंबी दीवार के लिए प्रसिद्ध।",
+   "hook": null,
+   "id": "kumbhalgarh-fort",
+   "image_query": "Kumbhalgarh Fort",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "misty hill fortress",
+   "title": "कुंभलगढ़ किला — दुनिया की दूसरी सबसे लंबी दीवार वाला दुर्ग | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "केरल के मलप्पुरम जिले का कोडिन्ही गांव, जहां विश्व में सबसे अधिक जुड़वां जन्म दर दर्ज है।",
+   "hook": null,
+   "id": "kodinhi-twin-village",
+   "image_query": "Kodinhi village Kerala",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "misty village twins",
+   "title": "कोडिन्ही — जहां हर घर में जुड़वां बच्चे पैदा होते हैं | Rahasya Bharat"
   }
  ]
 }
