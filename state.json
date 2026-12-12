@@ -1891,6 +1891,40 @@
     "ok": true,
     "problems": []
    }
+  },
+  "gyanganj": {
+   "at": "2026-12-13T04:09:41+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1706044594868338",
+    "instagram": "18141138568735996",
+    "youtube": "JpUbUMD6WJo",
+    "threads": "17915061297309077"
+   },
+   "failures": [],
+   "fingerprint": "dc568a50a655e26a",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#HimalayaMountains",
+    "#ज्ञानगंज",
+    "#peaks",
+    "#छिपा",
+    "#कोई",
+    "#कहा",
+    "#जाता"
+   ],
+   "main_keyword": "ज्ञानगंज",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
