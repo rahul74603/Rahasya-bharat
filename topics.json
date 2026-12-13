@@ -1489,6 +1489,26 @@
    "slot": "evening",
    "stock_query": "massive stone fortification",
    "title": "कुंभलगढ़ — 36 किमी लंबी दीवार के पीछे छिपे गुप्त मार्ग और रहस्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "कर्नाटक के मैसूर में 1912 में बना भव्य इंडो‑सरसेनिक महल, वाडियार राजवंश का शाही निवास",
+   "hook": null,
+   "id": "mysore-palace",
+   "image_query": "Mysore Palace",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "royal palace night",
+   "title": "मैसूर पैलेस — वाडियार राजवंश का भव्य शाही महल | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "राजस्थान के अलवर जिले में 17वीं सदी का किला, जहाँ पुरातत्व विभाग ने सूर्यास्त के बाद प्रवेश पर प्रतिबंध लगाया है, और स्थानीय कथाओं में एक तांत्रिक के शाप से रात को भूतिया गतिविधियाँ बताई जाती हैं।",
+   "hook": null,
+   "id": "bhangarh-fort",
+   "image_query": "Bhangarh Fort Rajasthan",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "haunted fort ruins twilight",
+   "title": "भानगढ़ किला — सूर्यास्त के बाद प्रवेश वर्जित, शापित किले का रहस्य | Rahasya Bharat"
   }
  ]
 }
