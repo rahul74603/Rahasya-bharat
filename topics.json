@@ -1509,6 +1509,26 @@
    "slot": "evening",
    "stock_query": "haunted fort ruins twilight",
    "title": "भानगढ़ किला — सूर्यास्त के बाद प्रवेश वर्जित, शापित किले का रहस्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "राजस्थान के सवाई माधोपुर में 10वीं सदी में बना रणथंभौर किला, विशाल दीवारों और बाघ अभयारण्य के लिए प्रसिद्ध।",
+   "hook": null,
+   "id": "ranthambore-fort",
+   "image_query": "Ranthambore Fort",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "majestic hill fortress",
+   "title": "रणथंभौर किला — राजस्थान का 10वीं सदी का अभेद्य दुर्ग जहाँ बाघ घूमते हैं | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "उत्तर प्रदेश के वाराणसी में स्थित काशी विश्वनाथ मंदिर, प्राचीन शिव तीर्थ जिसका वर्तमान स्वरूप 1780 में अहिल्याबाई होलकर ने बनवाया।",
+   "hook": null,
+   "id": "kashi-vishwanath-temple",
+   "image_query": "Kashi Vishwanath Temple",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "spiritual riverfront shrine",
+   "title": "काशी विश्वनाथ मंदिर — वाराणसी का प्राचीन शिवालय जिसका पुनर्निर्माण 1780 में हुआ | Rahasya Bharat"
   }
  ]
 }
