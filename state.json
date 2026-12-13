@@ -1925,6 +1925,40 @@
     "ok": true,
     "problems": []
    }
+  },
+  "gangaikonda-cholapuram": {
+   "at": "2026-12-13T13:39:15+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "3872117896973756",
+    "instagram": "18065848385800212",
+    "youtube": "7B3RzIfT_NE",
+    "threads": "17969373540235061"
+   },
+   "failures": [],
+   "fingerprint": "de69ac6dd360421d",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#GangaikondaCholapuram",
+    "#गंगईकोंडाचोलपुरम",
+    "#Nadu",
+    "#गंगा",
+    "#पानी",
+    "#चोल",
+    "#विजय"
+   ],
+   "main_keyword": "गंगईकोंडा चोलपुरम",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
