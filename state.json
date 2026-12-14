@@ -1959,6 +1959,40 @@
     "ok": true,
     "problems": []
    }
+  },
+  "jwala-ji-temple-kangra": {
+   "at": "2026-12-14T09:32:16+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "30046351285053804",
+    "instagram": "18075221033500924",
+    "youtube": "BFhY0lNSxqI",
+    "threads": "18158763031528994"
+   },
+   "failures": [],
+   "fingerprint": "cc4a36c7f5c5d4b0",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#JwalaJi",
+    "#ज्वालादेवीमंदिर",
+    "#flames",
+    "#ज्योतियाँ",
+    "#तेल",
+    "#बाती",
+    "#निकलती"
+   ],
+   "main_keyword": "ज्वाला देवी मंदिर",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
