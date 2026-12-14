@@ -1529,6 +1529,56 @@
    "slot": "morning",
    "stock_query": "spiritual riverfront shrine",
    "title": "काशी विश्वनाथ मंदिर — वाराणसी का प्राचीन शिवालय जिसका पुनर्निर्माण 1780 में हुआ | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "तमिलनाडु के चेंगलपट्टु जिले में 7वीं-8वीं शताब्दी के पल्लव राजाओं द्वारा निर्मित तटीय मंदिर समूह जिसमें शोर मंदिर और अर्जुन तपस्या शामिल हैं।",
+   "hook": null,
+   "id": "mahabalipuram-shore-temple",
+   "image_query": "Mahabalipuram Shore Temple Tamil Nadu",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "shore temple waves monoliths",
+   "title": "महाबलीपुरम — समंदर किनारे पल्लवों का पत्थर में सपना | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "राजस्थान के देशनोक में 15वीं सदी का मंदिर जहाँ काले चूहों को काबा मानकर पूजा जाता है और सफेद चूहा दिखना शुभ माना जाता है।",
+   "hook": null,
+   "id": "karni-mata-rat-temple",
+   "image_query": "Karni Mata Temple Deshnok",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "temple rats dim light",
+   "title": "करणी माता मंदिर — 25 हज़ार चूहों की देवी और अद्भुत आस्था | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "महाराष्ट्र के एलोरा में 8वीं सदी का राष्ट्रकूट कालीन मंदिर जो ऊपर से नीचे एक ही शिला को काटकर बनाया गया है।",
+   "hook": null,
+   "id": "kailasa-temple-ellora",
+   "image_query": "Kailasa Temple Ellora",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "rock cut architecture sunlight",
+   "title": "कैलासा मंदिर एलोरा — एक ही चट्टान से तराशा गया दुनिया का सबसे बड़ा मंदिर | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मेघालय के खासी-जयंतिया पहाड़ियों में रबर के पेड़ों की जड़ों को गाइड करके बनाए गए पुल जो वक्त के साथ मजबूत होते हैं।",
+   "hook": null,
+   "id": "living-root-bridges-meghalaya",
+   "image_query": "Living Root Bridges Meghalaya",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "jungle bridge roots mist",
+   "title": "मेघालय के जीवित जड़ों वाले पुल — प्रकृति और इंसान का 500 साल पुराना करार | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "कर्नाटक के विजयापुरा में 17वीं सदी का मकबरा जिसका गुंबद दुनिया का दूसरा सबसे बड़ा है और फुसफुसाती आवाज दीवार से टकराकर गूंजती है।",
+   "hook": null,
+   "id": "gol-gumbaz-whispering-gallery",
+   "image_query": "Gol Gumbaz Bijapur",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "massive dome acoustic silence",
+   "title": "गोल गुंबद बीजापुर — जहां फुसफुसाहट भी 40 मीटर दूर सुनाई देती है | Rahasya Bharat"
   }
  ]
 }
