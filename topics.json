@@ -1579,6 +1579,26 @@
    "slot": "evening",
    "stock_query": "massive dome acoustic silence",
    "title": "गोल गुंबद बीजापुर — जहां फुसफुसाहट भी 40 मीटर दूर सुनाई देती है | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मध्य प्रदेश के उज्जैन में स्थित यह मंदिर 5वीं सदी से निरंतर पूजित है और बारह ज्योतिर्लिंगों में एकमात्र दक्षिणमुखी शिवलिंग के लिए जाना जाता है।",
+   "hook": null,
+   "id": "mahakaleshwar-temple-ujjain",
+   "image_query": "Mahakaleshwar Temple Ujjain",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "sacred temple atmosphere",
+   "title": "महाकालेश्वर मंदिर उज्जैन — बारह ज्योतिर्लिंगों में सर्वोच्च शिव का दिव्य धाम | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "हंगुल घाटी कश्मीर में स्थित एक प्रमुख घाटी है, जो अपने बर्फीले तूफानों के लिए जानी जाती है",
+   "hook": null,
+   "id": "hangul-avalanche",
+   "image_query": "Hangul Valley",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "snowy mountain",
+   "title": "हंगुल घाटी में बर्फीला तूफान: एक अनोखी प्राकृतिक आपदा | Rahasya Bharat"
   }
  ]
 }
