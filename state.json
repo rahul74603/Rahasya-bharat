@@ -1993,6 +1993,39 @@
     "ok": true,
     "problems": []
    }
+  },
+  "lucknow-residency-1857": {
+   "at": "2026-12-14T14:17:01+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1867982291068878",
+    "instagram": "18254114605312986",
+    "youtube": "bGRH7ztUs_8",
+    "threads": "18140117086864054"
+   },
+   "failures": [],
+   "fingerprint": "cb702260e5ea8fcd",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#लखनऊरेज़िडेंसी",
+    "#1857घेराबंदी",
+    "#इतिहासकीकहानी",
+    "#सुरंगें",
+    "#लखनऊइतिहास",
+    "#जुलाई1857"
+   ],
+   "main_keyword": "लखनऊ रेज़िडेंसी",
+   "meta_source": "ai",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
