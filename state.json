@@ -2026,6 +2026,39 @@
     "ok": true,
     "problems": []
    }
+  },
+  "krishnas-butter-ball": {
+   "at": "2026-12-15T07:58:30+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1645161363410315",
+    "instagram": "17988712229904221",
+    "youtube": "MZOjO9iIx2U",
+    "threads": "18083377373746038"
+   },
+   "failures": [],
+   "fingerprint": "dfccc5f244aa0fb6",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#कृष्णाबटरबॉल",
+    "#Mahabalipuram",
+    "#पत्थर",
+    "#ढलान",
+    "#सदियों",
+    "#गुरुत्वाकर्षण"
+   ],
+   "main_keyword": "कृष्णा बटर बॉल",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
