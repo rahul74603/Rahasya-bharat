@@ -2059,6 +2059,40 @@
     "ok": true,
     "problems": []
    }
+  },
+  "ramappa-temple": {
+   "at": "2026-12-15T20:22:33+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1491520989615981",
+    "instagram": "18109247753378244",
+    "youtube": "YnqLBuoSSEw",
+    "threads": "18651281761013245"
+   },
+   "failures": [],
+   "fingerprint": "d0f60958349bc5af",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#RamappaTemple",
+    "#रामप्पामंदिर",
+    "#Telangana",
+    "#पानी",
+    "#ईंटें",
+    "#डूबती",
+    "#तैरती"
+   ],
+   "main_keyword": "रामप्पा मंदिर",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
