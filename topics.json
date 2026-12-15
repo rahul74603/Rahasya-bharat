@@ -1599,6 +1599,16 @@
    "slot": "evening",
    "stock_query": "snowy mountain",
    "title": "हंगुल घाटी में बर्फीला तूफान: एक अनोखी प्राकृतिक आपदा | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "राजस्थान के जैसलमेर के पास 19वीं सदी में एक रात में पूरा गाँव खाली हो गया, जिसे ब्राह्मणों का शाप माना जाता है।",
+   "hook": null,
+   "id": "kuldhara-village",
+   "image_query": "Kuldhara village Rajasthan",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "desert ruins twilight",
+   "title": "कुलधरा — रातों-रात उजड़ा शापित गाँव | Rahasya Bharat"
   }
  ]
 }
