@@ -1669,6 +1669,26 @@
    "slot": "evening",
    "stock_query": "ruined gothic church water reflection",
    "title": "शेट्टीहल्ली का डूबता चर्च — मानसून में पानी में तैरता गोथिक गिरजाघर | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "महाराष्ट्र के रत्नागिरि जिले में 2018 में खोजे गए 52 स्थलों पर 1000 से अधिक शैलचित्र, जिनकी आयु 10,000–40,000 साल अनुमानित है और जिनमें गैंडे-हिप्पो जैसे गैर-देशी जानवर चित्रित हैं।",
+   "hook": null,
+   "id": "ratnagiri-petroglyphs",
+   "image_query": "Ratnagiri petroglyphs Maharashtra rock art",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "ancient mysterious rock carvings",
+   "title": "रत्नागिरि के रहस्यमय शैलचित्र: 10,000 साल पुरानी अनजान सभ्यता के निशान | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मणिपुर की लोकटक झील में वनस्पति-मिट्टी के बने तैरते द्वीप (फुम्दी) हैं, जिन पर विश्व का एकमात्र तैरता राष्ट्रीय उद्यान कीबुल लामजाओ स्थित है जहां लुप्तप्राय संगाई हिरण पाया जाता है।",
+   "hook": null,
+   "id": "loktak-floating-islands",
+   "image_query": "Loktak Lake phumdis floating islands Keibul Lamjao",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "misty floating islands sunrise",
+   "title": "लोकटक झील के तैरते द्वीप: दुनिया का एकमात्र तैरता राष्ट्रीय उद्यान | Rahasya Bharat"
   }
  ]
 }
