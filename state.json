@@ -2127,6 +2127,40 @@
     "ok": true,
     "problems": []
    }
+  },
+  "baijnath-temple": {
+   "at": "2026-12-16T14:34:25+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1644810113477847",
+    "instagram": "18113428253264511",
+    "youtube": "RavMqlr3iG0",
+    "threads": "18340755451302635"
+   },
+   "failures": [],
+   "fingerprint": "89c1e5e8b9936cf8",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#बैजनाथमंदिर",
+    "#वैद्यनाथ",
+    "#हिमाचलप्रदेश",
+    "#रावणकियकथा",
+    "#बिनवानदी",
+    "#नागरशैली",
+    "#13वींसदी"
+   ],
+   "main_keyword": "बैजनाथ मंदिर",
+   "meta_source": "ai",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
