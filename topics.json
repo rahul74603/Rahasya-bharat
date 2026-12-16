@@ -1689,6 +1689,16 @@
    "slot": "evening",
    "stock_query": "misty floating islands sunrise",
    "title": "लोकटक झील के तैरते द्वीप: दुनिया का एकमात्र तैरता राष्ट्रीय उद्यान | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "हंपि, कर्नाटक में यूनेस्को विश्व धरोहर स्थल, जहाँ बड़े पत्थरों पर अजीब ध्वनि प्रभाव और जटिल नक्काशी देखी जाती हैं।",
+   "hook": null,
+   "id": "hampi-musical-rocks",
+   "image_query": "Hampi",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "rocky ancient ruins",
+   "title": "हंपि के रहस्यमयी पत्थर की ध्वनि | Rahasya Bharat"
   }
  ]
 }
