@@ -2093,6 +2093,40 @@
     "ok": true,
     "problems": []
    }
+  },
+  "kumbhalgarh-wall": {
+   "at": "2026-12-16T08:07:14+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1688755289319457",
+    "instagram": "18086232374440554",
+    "youtube": "u8GruZlwKk4",
+    "threads": "18427060585081599"
+   },
+   "failures": [],
+   "fingerprint": "74f01f82acabf602",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#KumbhalgarhFort",
+    "#राजस्थान",
+    "#wall",
+    "#दीवार",
+    "#लंबी",
+    "#सबसे",
+    "#दूसरी"
+   ],
+   "main_keyword": "राजस्थान",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
