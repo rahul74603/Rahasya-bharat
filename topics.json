@@ -1609,6 +1609,66 @@
    "slot": "evening",
    "stock_query": "desert ruins twilight",
    "title": "कुलधरा — रातों-रात उजड़ा शापित गाँव | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "हिमाचल प्रदेश के कांगड़ा में 4वीं सदी में बना किला, कांगड़ा चित्रकला का प्रमुख केंद्र।",
+   "hook": null,
+   "id": "kangra-fort",
+   "image_query": "Kangra Fort",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "mountain fortress ruins",
+   "title": "कांगड़ा किला — हिमाचल का 4वीं सदी का दुर्ग और कांगड़ा चित्रकला का केंद्र | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "बिहार के भागलपुर में 8वीं सदी में स्थापित बौद्ध विश्वविद्यालय, नालंदा का प्रतिद्वंद्वी।",
+   "hook": null,
+   "id": "vikramshila-university",
+   "image_query": "Vikramshila University",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "ancient scholarly ruins",
+   "title": "विक्रमशिला विश्वविद्यालय — 8वीं सदी का बौद्ध शिक्षा केंद्र जो नालंदा से प्रतिस्पर्धा करता था | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "आंध्र प्रदेश के अनंतपुर में 16वीं सदी का विजयनगर कालीन मंदिर, लटकते स्तंभ और भित्तिचित्रों के लिए प्रसिद्ध।",
+   "hook": null,
+   "id": "lepakshi-temple",
+   "image_query": "Lepakshi Temple",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "temple hanging pillar",
+   "title": "लेपाक्षी मंदिर — आंध्र प्रदेश का 16वीं सदी का लटकता स्तंभ और विजयनगर स्थापत्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "अंडमान में स्थित यह द्वीप सेंटिनलीज़ जनजाति का घर है जो 60,000 साल से बाहरी दुनिया से कटे हैं और हर घुसपैठिए पर तीर चलाते हैं।",
+   "hook": null,
+   "id": "north-sentinel-island",
+   "image_query": "North Sentinel Island",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "dense tropical island aerial",
+   "title": "नॉर्थ सेंटिनल द्वीप — जहाँ बाहरी इंसान का जाना मौत है | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "असम के मोरीगाँव जिले का यह गाँव सदियों से तंत्र-मंत्र, जादू-टोना और गायब होने की किंवदंतियों के लिए कुख्यात है।",
+   "hook": null,
+   "id": "mayong-black-magic-village",
+   "image_query": "Mayong village Assam",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "misty rural village ancient trees",
+   "title": "मायोंग — भारत की काला जादू की राजधानी जहाँ लोग गायब होते हैं | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "कर्नाटक के हासन ज़िले में 1860 में बना यह गोथिक चर्च हर बरसात में हेमावती नदी के बैकवाटर में डूब जाता है और सूखे में फिर उभरता है।",
+   "hook": null,
+   "id": "shettihalli-submerged-church",
+   "image_query": "Shettihalli Rosary Church",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "ruined gothic church water reflection",
+   "title": "शेट्टीहल्ली का डूबता चर्च — मानसून में पानी में तैरता गोथिक गिरजाघर | Rahasya Bharat"
   }
  ]
 }
