@@ -715,18 +715,28 @@ def wrap_lines(s, width=15):
 
 def hook_filter(topic, workdir):
     """Big hook text over the first ~3 seconds — the scroll-stopper.
-    Returns an extra ffmpeg filter fragment ('' when unavailable)."""
+    Returns an extra ffmpeg filter fragment ('' when unavailable).
+
+    Har line ALAG drawtext se render hoti hai (2026-12-17 fix):
+    ek hi textfile me newline jodne par GitHub runner ka ffmpeg
+    newline ko □ box bana kar dikha raha tha (har line ke ant me).
+    Alag-alag line = textfile me newline hi nahi = □ nahi aayega.
+    Samay (0-3.2s) aur font size pehle jaisa hi hai."""
     hook = (topic.get("hook") or "").strip()
     if not hook or not os.path.exists(FONT):
         return ""
-    path = os.path.join(workdir, "hook.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write("\n".join(wrap_lines(hook)))
-    return (f",drawtext=fontfile={FONT}:textfile={path}:"
+    parts = []
+    for i, line in enumerate(wrap_lines(hook)):
+        path = os.path.join(workdir, f"hook{i}.txt")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(line)
+        parts.append(
+            f"drawtext=fontfile={FONT}:textfile={path}:"
             "fontcolor=white:fontsize=84:borderw=3:bordercolor=black:"
-            "box=1:boxcolor=black@0.45:boxborderw=26:"
-            "x=(w-text_w)/2:y=h*0.26:line_spacing=16:"
+            "box=1:boxcolor=black@0.45:boxborderw=18:"
+            f"x=(w-text_w)/2:y=h*0.26+{i * 118}:"
             "enable='between(t\\,0\\,3.2)'")
+    return "," + ",".join(parts)
 
 
 def seg_from_clip(clip, dur, out):

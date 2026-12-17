@@ -148,10 +148,10 @@ NIYAM (lazmi):
 - keywords: 6-10 — main keyword + usse jude related keywords + audience ke asal search terms. Sirf is kahani se jude hon; akele generic shabd (jaise sirf "history" ya "facts") mat do.
 - yt_title: main_keyword se shuru karo, phir kahani ki sabse dilchasp baat. Devanagari Hindi me, 90 characters se kam, script ke sach par based — jo baat script me nahi hai woh title me daalna MANA hai, jhootha clickbait MANA hai. Ant me "| Rahasya Bharat" jodo.
 - tags: 15-20 search phrases — is kahani ke sthan, naam, prashn par. Upar diye asal search shabdon ko pehle prathmikta do. Devanagari Hindi + Hinglish + English ka mix.
-- hashtags: 5-8, pehla #RahasyaBharat ho, baaki sab is kahani ke apne shabdon se bane hon — generic ya doosri videos wale hashtags mat do.
-- caption: Instagram ke liye. Pehli line main_keyword, dusri line hook wali, phir 2-3 chhoti lines, ant me ye line bilkul aisi: "{topics['outro_line']}" aur phir hashtags.
-- fb_caption: Facebook ke liye ALAG se likho — caption ki copy bilkul nahi. main_keyword se shuru, kahani ka saar 2-3 lines me, phir ek sawal jo comment ke liye uksaye, ant me 4-5 hashtags.
-- description: YouTube ke liye. Pehli line main_keyword se shuru ho — 3-5 lines, kahani ka saar aur ek sawal jo comment ke liye uksaye, ant me hashtags.
+- hashtags: 5-8, pehla #RahasyaBharat ho, baaki sab is kahani ke sthan/vishay ke English-Hinglish naam se bane hon (jaise #RamappaTemple #Telangana) — akele Hindi shabd wale hashtags (#पानी #ईंटें type) bilkul mat do, generic ya doosri videos wale hashtags bhi mat do.
+- caption: Instagram ke liye. Pehli line main_keyword, dusri line hook wali, phir 2-3 chhoti lines, ant me ye line bilkul aisi: "{_follow_line(topics.get('outro_line'))}" aur phir hashtags. Instagram par "subscribe" shabd bilkul mat likho, "follow" hi chalega.
+- fb_caption: Facebook ke liye ALAG se likho — caption ki copy bilkul nahi. main_keyword se shuru, kahani ka saar 2-3 lines me, phir ek sawal jo comment ke liye uksaye, phir ye line: "{_follow_line(topics.get('outro_line'))}", ant me 4-5 hashtags. Facebook par bhi "subscribe" mat likho.
+- description: YouTube ke liye. Pehli line main_keyword se shuru ho — 3-5 lines, kahani ka saar aur ek sawal jo comment ke liye uksaye, ant me ye line: "{topics['outro_line']}" aur phir hashtags.
 - question: ek chhota sawal (1 line) jo is video par pehle comment ke roop me lagega aur logon ko jawab dene par uksayega — is kahani se juda ho, "?" par khatm ho."""
 
 
@@ -167,15 +167,79 @@ def _clean_tags(raw):
     return tags
 
 
+def _follow_line(outro):
+    """Instagram/Facebook/Threads ke liye outro — wahan 'subscribe'
+    nahi, 'follow' chalta hai (2026-12-17 fix). YouTube description
+    me asal outro_line (subscribe wali) hi rehti hai."""
+    line = str(outro or "").strip()
+    line = line.replace("सब्सक्राइब कीजिए", "फॉलो कीजिए")
+    line = line.replace("सब्सक्राइब करें", "फॉलो करें")
+    line = line.replace("सब्सक्राइब", "फॉलो")
+    line = re.sub(r"(?i)\bsubscribe\b", "follow", line)
+    return line
+
+
+def _is_broken_hashtag(tag):
+    """Toota hashtag: akele Hindi shabd wala (#पानी #ईंटें #डूबती).
+    Jude hue lambe sthan-naam (#रामप्पामंदिर) aur English-Hinglish
+    naam theek hain. Kasauti: shudh Devanagari aur chhota (< 9
+    akshar) = akela shabd, hatao."""
+    body = str(tag or "").lstrip("#")
+    return bool(re.fullmatch(r"[\u0900-\u097F]+", body)) and len(body) < 9
+
+
 def _clean_hashtags(raw):
     tags, seen = [], set()
     for t in raw or []:
         t = "#" + str(t).strip().lstrip("#").replace(" ", "")
+        if _is_broken_hashtag(t):
+            continue
         if re.fullmatch(r"#[\w\u0900-\u097F]+", t, flags=re.UNICODE) and t.lower() not in seen:
             seen.add(t.lower())
             tags.append(t)
     if "#RahasyaBharat" not in tags:
         tags.insert(0, "#RahasyaBharat")
+    return tags[:8]
+
+
+def _strip_hashtags(text):
+    """Caption/description ke andar ghuse hashtags hatao — ant me
+    sirf _clean_hashtags wali saaf list lagegi, taaki AI ke toote
+    hashtags text ke beech me chhup kar na reh jayein."""
+    text = re.sub(r"#[\w\u0900-\u097F]+", "", str(text or ""))
+    text = re.sub(r"[ \t]+\n", "\n", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip()
+
+
+def _supplement_hashtags(hashtags, topic, mk):
+    """Saaf list 5 se kam reh jaye to topic ke apne English naam
+    (image_query) se jagah/vishay wale hashtags jodo — koi bahari
+    ya generic shabd nahi, isliye SEO check bhi pass rahega."""
+    tags = list(hashtags or [])
+    have = {t.lower() for t in tags}
+    candidates = []
+    mk_en = derive_main_keyword_en(topic)
+    if mk_en:
+        candidates.append("#" + mk_en.replace(" ", ""))
+    iq = [w for w in str(topic.get("image_query") or "").split()
+          if len(w) >= 4]
+    if len(iq) >= 2:
+        candidates.append("#" + "".join(w.capitalize() for w in iq[:2]))
+    for w in iq:
+        candidates.append("#" + w.capitalize())
+    sq = [w for w in str(topic.get("stock_query") or "").split()
+          if len(w) >= 4]
+    for w in sq[:2]:
+        candidates.append("#" + w.capitalize())
+    if mk and not _is_broken_hashtag("#" + mk.replace(" ", "")):
+        candidates.append("#" + mk.replace(" ", ""))
+    for c in candidates:
+        if len(tags) >= 6:
+            break
+        if c.lower() not in have and not _is_broken_hashtag(c):
+            have.add(c.lower())
+            tags.append(c)
     return tags[:8]
 
 
@@ -362,7 +426,8 @@ def _fb_text(topics, topic, mk, hashtags, question=None):
     q = question or (f"आपको {lead} की ये कहानी कैसी लगी? "
                      "Comment में अपनी राय बताइए 👇")
     parts = [f"{lead} — {desc_extra}" if desc_extra else lead,
-             hook, q, " ".join(hashtags[:5])]
+             hook, q, _follow_line(topics.get("outro_line")),
+             " ".join(hashtags[:5])]
     return "\n\n".join(p for p in parts if p)
 
 
@@ -417,33 +482,39 @@ def _validate(raw, topics, topic, keywords=None):
     tags = _clean_tags(raw.get("tags"))
     if len(tags) < 5:
         return None
-    hashtags = _clean_hashtags(raw.get("hashtags"))
+    hashtags = _supplement_hashtags(
+        _clean_hashtags(raw.get("hashtags")), topic, mk)
     if len(hashtags) < 3:
         return None
     caption = str(raw.get("caption") or "").strip()
     description = str(raw.get("description") or "").strip()
     if len(caption) < 40 or len(description) < 40:
         return None
+    # Platform line pakki karo (2026-12-17): Instagram caption me
+    # subscribe ki jagah follow; YouTube description jaisi hai waisi.
+    # Caption/description ke andar ke hashtags hata kar ant me sirf
+    # saaf list lagao — toote Hindi hashtags kahin na bachein.
+    caption = _follow_line(_strip_hashtags(caption))
+    description = _strip_hashtags(description)
     # Description/caption bhi main keyword se shuru (spec point 5) —
     # na ho to aage jodkar repair; shabdon ka content AI ka hi hai.
     if mk and not _starts_with_mk(description, mk):
         description = f"{mk} — {description}"
     if mk and not _starts_with_mk(caption, mk):
         caption = f"{mk}\n{caption}"
-    if "#RahasyaBharat" not in caption:
-        caption += "\n" + " ".join(hashtags)
-    if "#RahasyaBharat" not in description:
-        description += "\n" + " ".join(hashtags)
+    caption += "\n" + " ".join(hashtags)
+    description += "\n" + " ".join(hashtags)
     q = str(raw.get("question") or "").strip()
     question = q if 10 <= len(q) <= 160 else None
     # Facebook variant (spec point 6): AI de to wohi (keyword-start
     # repair ke saath), na de to topic ke shabdon se derived.
-    fb_caption = str(raw.get("fb_caption") or "").strip()
+    fb_caption = _follow_line(
+        _strip_hashtags(str(raw.get("fb_caption") or "").strip()))
     if len(fb_caption) < 40:
         fb_caption = _fb_text(topics, topic, mk, hashtags, question)
-    elif mk and not _starts_with_mk(fb_caption, mk):
-        fb_caption = f"{mk} — {fb_caption}"
-    if "#RahasyaBharat" not in fb_caption:
+    else:
+        if mk and not _starts_with_mk(fb_caption, mk):
+            fb_caption = f"{mk} — {fb_caption}"
         fb_caption += "\n" + " ".join(hashtags[:5])
     # Keywords (spec point 2): AI ke + asal search phrases — sirf
     # wahi jo topic se jude hon; main keyword sabse pehle.
@@ -577,7 +648,8 @@ def fallback_meta(topics, topic):
         if t in _GENERIC_DEV or t in mk_words:
             continue
         raw_tags.append("#" + t)
-    hashtags = _clean_hashtags(raw_tags)
+    hashtags = _supplement_hashtags(_clean_hashtags(raw_tags),
+                                    topic, mk)
 
     # YouTube tags — keyword phrases, _clean_tags ke 480 budget me.
     tags = []
@@ -623,8 +695,10 @@ def fallback_meta(topics, topic):
                    f"{outro}\nचैनल: {handle} (YouTube / Instagram / Facebook)\n"
                    f"{' '.join(hashtags)}")
     # Instagram caption — pehli line main keyword, phir hook.
+    # Yahan subscribe nahi, follow wali line (YouTube description
+    # me upar subscribe wali outro hi gayi hai).
     caption = (f"{lead}\n{hook}\n\n{desc_extra}\n\n"
-               f"{outro}\n{' '.join(hashtags)}")
+               f"{_follow_line(outro)}\n{' '.join(hashtags)}")
     # Facebook variant — alag banawat (spec point 6).
     fb_caption = _fb_text(topics, topic, mk, hashtags, question)
     return {"main_keyword": mk, "keywords": keywords[:12],
@@ -659,8 +733,16 @@ def check_meta(meta, topics, topic, prev_hashtags=None):
             problems.append("description main keyword se shuru nahi hoti")
         known = _corpus_tokens(topic, (meta or {}).get("keywords") or [])
         for h in (meta or {}).get("hashtags") or []:
-            if not _term_traceable(h, known):
+            if _is_broken_hashtag(h):
+                problems.append(f"toota akela-Hindi hashtag: {h}")
+            elif not _term_traceable(h, known):
                 problems.append(f"unrelated hashtag: {h}")
+        for field in ("caption", "fb_caption"):
+            text = str((meta or {}).get(field) or "")
+            if "सब्सक्राइब" in text or re.search(
+                    r"(?i)\bsubscribe\b", text):
+                problems.append(
+                    f"{field} me subscribe hai — follow hona chahiye")
         for t in (meta or {}).get("yt_tags") or []:
             if not _term_traceable(t, known):
                 problems.append(f"unrelated tag: {t}")
