@@ -2161,6 +2161,40 @@
     "ok": true,
     "problems": []
    }
+  },
+  "junagarh-fort-bikaner": {
+   "at": "2026-12-17T06:36:56+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1650071296428202",
+    "instagram": "17982407415156166",
+    "youtube": "4WSMzjmrQww",
+    "threads": "17878520634680087"
+   },
+   "failures": [],
+   "fingerprint": "c167e222a5b336af",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#JunagarhFort",
+    "#जूनागढ़किला",
+    "#Bikaner",
+    "#कभी",
+    "#झंडा",
+    "#महल",
+    "#ऐसा"
+   ],
+   "main_keyword": "जूनागढ़ किला",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
