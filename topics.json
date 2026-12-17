@@ -1699,6 +1699,46 @@
    "slot": "evening",
    "stock_query": "rocky ancient ruins",
    "title": "हंपि के रहस्यमयी पत्थर की ध्वनि | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "तमिलनाडु में 6ठी सदी का मूल, 16-17वीं सदी में नायक वंश द्वारा पुनर्निर्मित, 33,000 मूर्तियों और 45 एकड़ में फैला सक्रिय तीर्थस्थल।",
+   "hook": null,
+   "id": "meenakshi-temple-madurai",
+   "image_query": "Meenakshi Amman Temple Madurai",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "colorful towering gopurams",
+   "title": "मीनाक्षी अम्मन मंदिर मदुरै — 14 रंगीन गोपुरमों वाला जीवित द्रविड़ स्थापत्य का चमत्कार | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "महाराष्ट्र के खंडाला में स्थित यह झरना गुरुत्वाकर्षण के विपरीत बहने के लिए प्रसिद्ध है।",
+   "hook": null,
+   "id": "khandala-mystery",
+   "image_query": "Khandala waterfall",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "misty forest waterfall",
+   "title": "खंडाला का रहस्यमयी झरना — जहां पानी ऊपर की ओर बहता है | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "झारखंड के रामगढ़ जिले में एक प्राचीन गुफा मंदिर जहां शिवलिंग स्वयं प्रकाशित होता है।",
+   "hook": null,
+   "id": "ramgarh-cave-temple",
+   "image_query": "Ramgarh cave temple",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "dark cave illuminated",
+   "title": "रामगढ़ का गुप्त गुफा मंदिर — अंधेरे में चमकते शिवलिंग का रहस्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "पश्चिम बंगाल के सुंदरबन दलदल में रात को अचानक दिखाई देने वाली नीली रोशनी का वैज्ञानिक कारण अज्ञात है।",
+   "hook": null,
+   "id": "sundarban-floating-lights",
+   "image_query": "Sundarbans bioluminescence",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "glowing swamp night",
+   "title": "सुंदरबन की तैरती रोशनी — रात में जलते दीयों का अनसुलझा राज | Rahasya Bharat"
   }
  ]
 }
