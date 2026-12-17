@@ -2195,6 +2195,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "mawphlang-sacred-grove": {
+   "at": "2026-12-17T19:12:01+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "2171227546820016",
+    "instagram": "18385598713209995",
+    "youtube": "yJMfVfUjnJc",
+    "threads": "18381267655214811"
+   },
+   "failures": [],
+   "fingerprint": "042efc954736a1da",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#MawphlangSacred",
+    "#मावफलांगकापवित्रवन",
+    "#Grove",
+    "#Mawphlang",
+    "#Sacred"
+   ],
+   "main_keyword": "मावफलांग का पवित्र वन",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
