@@ -2227,6 +2227,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "srirangam-temple": {
+   "at": "2026-12-18T04:33:02+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1830836931462399",
+    "instagram": "17967190541996944",
+    "youtube": "dxHy3pyvBV4",
+    "threads": "18033904478920942"
+   },
+   "failures": [],
+   "fingerprint": "f67620a7363112a8",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#SrirangamTemple",
+    "#श्रीरंगममंदिर",
+    "#Srirangam",
+    "#Temple",
+    "#Corridor,"
+   ],
+   "main_keyword": "श्रीरंगम मंदिर",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
