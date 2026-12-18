@@ -2259,6 +2259,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "krem-liat-prah": {
+   "at": "2026-12-18T18:45:20+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1729117142128646",
+    "instagram": "18118560194332828",
+    "youtube": "HbM-m-pUW1U",
+    "threads": "17972606033973862"
+   },
+   "failures": [],
+   "fingerprint": "16a9686ba0d1fe47",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#KremLiat",
+    "#क्रेमलियातप्राह",
+    "#cave",
+    "#Krem",
+    "#Liat"
+   ],
+   "main_keyword": "क्रेम लियात प्राह",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
