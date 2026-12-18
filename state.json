@@ -2291,6 +2291,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "rani-avantibai": {
+   "at": "2026-12-19T04:33:06+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "2350545209066705",
+    "instagram": "18135736652488603",
+    "youtube": "Jswb3BwA7PY",
+    "threads": "18097851158704743"
+   },
+   "failures": [],
+   "fingerprint": "0225add83dd36e69",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#RaniAvantibai",
+    "#रानीअवंतिबाई",
+    "#अंग्रेजों",
+    "#Rani",
+    "#Avantibai"
+   ],
+   "main_keyword": "रानी अवंतिबाई",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
