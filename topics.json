@@ -1749,6 +1749,16 @@
    "slot": "evening",
    "stock_query": "mysterious ancient ocean bridge",
    "title": "राम सेतु — पौराणिक पुल या प्राकृतिक चमत्कार, NASA भी हैरान | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "केरल के वायनाड जिले में स्थित एडक्कल गुफाएँ 6000 ईसा पूर्व के शैलचित्रों के लिए प्रसिद्ध हैं।",
+   "hook": null,
+   "id": "edakkal-caves",
+   "image_query": "Edakkal Caves Kerala",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "ancient mysterious caverns",
+   "title": "एडक्कल गुफाएँ — 6000 साल पुराने रहस्यमय शैलचित्र | Rahasya Bharat"
   }
  ]
 }
