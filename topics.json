@@ -1759,6 +1759,26 @@
    "slot": "evening",
    "stock_query": "ancient mysterious caverns",
    "title": "एडक्कल गुफाएँ — 6000 साल पुराने रहस्यमय शैलचित्र | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "बिहार के सासाराम में 1545 में बना लाल बलुआ पत्थर का मकबरा, शेरशाह सूरी की सैन्य और प्रशासनिक विरासत का प्रतीक।",
+   "hook": null,
+   "id": "sher-shah-suri-tomb",
+   "image_query": "Sher Shah Suri Tomb",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "grand domed mausoleum dusk",
+   "title": "शेरशाह सूरी का मकबरा — अफ़ग़ान शासक का भव्य गुंबद | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "गुजरात के कच्छ ज़िले के रण में बरसों से दिखने वाली अनजानी चमक, स्थानीय लोग इसे 'चिर बत्ती' कहते हैं।",
+   "hook": null,
+   "id": "chir-batti",
+   "image_query": "Chir Batti Kutch",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "desert night lights",
+   "title": "चिर बत्ती — कच्छ के रण में रात को जलती रहस्यमयी रोशनी | Rahasya Bharat"
   }
  ]
 }
