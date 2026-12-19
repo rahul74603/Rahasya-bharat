@@ -2323,6 +2323,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "bara-imambara-bhulbhulaiya": {
+   "at": "2026-12-19T18:13:17+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1944194330328007",
+    "instagram": "18007669121797002",
+    "youtube": "tcbpu5QrXnY",
+    "threads": "18118204724601731"
+   },
+   "failures": [],
+   "fingerprint": "bc7d00888539e174",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#BaraImambara",
+    "#लखनऊकाभूलभुलैया",
+    "#interior",
+    "#Bara",
+    "#Imambara"
+   ],
+   "main_keyword": "लखनऊ का भूलभुलैया",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
