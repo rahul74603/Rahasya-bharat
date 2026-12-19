@@ -1779,6 +1779,46 @@
    "slot": "evening",
    "stock_query": "desert night lights",
    "title": "चिर बत्ती — कच्छ के रण में रात को जलती रहस्यमयी रोशनी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "तिरुवनंतपुरम, केरल में स्थित इस 16वीं सदी के मंदिर के छह तहखानों में से तहखाना 'बी' सुप्रीम कोर्ट के आदेश के बावजूद आज तक नहीं खुला, जिसके पीछे नाग बंधन और शाप की मान्यता है।",
+   "hook": null,
+   "id": "padmanabhaswamy-vault-b",
+   "image_query": "Padmanabhaswamy Temple Vault B",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "ancient temple vault, gold treasure, mysterious door",
+   "title": "पद्मनाभस्वामी मंदिर का तहखाना 'बी' — अरबों का खजाना और खुल न सका द्वार | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "कासरगोड, केरल का यह एकमात्र झील मंदिर अपने पवित्र तालाब में रहने वाले 'बबिया' नामक मगरमच्छ के लिए प्रसिद्ध है, जो केवल मंदिर का प्रसाद खाता है और श्रद्धालुओं को छूता तक नहीं।",
+   "hook": null,
+   "id": "ananthapura-lake-temple-crocodile",
+   "image_query": "Ananthapura Lake Temple vegetarian crocodile Babia",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "temple pond crocodile, serene water, mystical guardian",
+   "title": "अनंतपुरा झील मंदिर — जहां 70 साल से एक शाकाहारी मगरमच्छ करता है रखवाली | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मुरैना, मध्य प्रदेश का 10वीं सदी का यह गोलाकार मंदिर 64 योगिनियों को समर्पित है, जिसका भूकंपरोधी डिज़ाइन और तांत्रिक साधना का इतिहास आज भी वैज्ञानिकों को चकित करता है।",
+   "hook": null,
+   "id": "mitawali-chausath-yogini-temple",
+   "image_query": "Mitawali Chausath Yogini Temple Morena",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "circular ancient temple, stone pillars, tantric architecture",
+   "title": "मितावली चौसठ योगिनी मंदिर — गोलाकार रहस्य जिसने संसद भवन को प्रेरित किया | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "पोर्ट ब्लेयर से 100 किमी दूर बाराटांग द्वीप पर भारत के एकमात्र सक्रिय कीचड़ ज्वालामुखी हैं, जहां जमीन से लगातार गैस और कीचड़ निकलता है, और जारवा जनजाति का संरक्षित क्षेत्र भी यहीं से गुजरता है।",
+   "hook": null,
+   "id": "baratang-mud-volcanoes-andaman",
+   "image_query": "Baratang Island mud volcanoes Andaman",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "bubbling mud volcano, tropical forest, geological wonder",
+   "title": "बाराटांग के कीचड़ ज्वालामुखी — अंडमान का वह द्वीप जहां धरती उगलती है कीचड़ | Rahasya Bharat"
   }
  ]
 }
