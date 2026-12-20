@@ -2419,6 +2419,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "bhimbetka-rock-shelters": {
+   "at": "2026-12-21T04:14:06+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "4765331853751067",
+    "instagram": "17902092744412301",
+    "youtube": "oGBYwitnMp8",
+    "threads": "18102230825129114"
+   },
+   "failures": [],
+   "fingerprint": "5d0351ee652644d5",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#BhimbetkaRock",
+    "#shelters",
+    "#Bhimbetka",
+    "#Rock",
+    "#Cave"
+   ],
+   "main_keyword": "भीमबेटका",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
