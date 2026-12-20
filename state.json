@@ -2387,6 +2387,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "barren-island-volcano": {
+   "at": "2026-12-20T18:20:05+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1875731013744992",
+    "instagram": "17894768820622819",
+    "youtube": "MjH0gFTh1RU",
+    "threads": "18198391555405515"
+   },
+   "failures": [],
+   "fingerprint": "bc11f9672425e900",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#BarrenIsland",
+    "#अंडमानसागर",
+    "#eruption",
+    "#Barren",
+    "#Island"
+   ],
+   "main_keyword": "अंडमान सागर",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
