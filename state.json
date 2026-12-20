@@ -2355,6 +2355,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "taj-mahal": {
+   "at": "2026-12-20T12:34:42+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1148043674737575",
+    "instagram": "18128541019934938",
+    "youtube": "BGhBquBQwjo",
+    "threads": "17907156285377113"
+   },
+   "failures": [],
+   "fingerprint": "c03ee6ac26cf970f",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#TajMahal",
+    "#Agra",
+    "#MahalAgra",
+    "#Mahal",
+    "#White"
+   ],
+   "main_keyword": "ताजमहल",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
