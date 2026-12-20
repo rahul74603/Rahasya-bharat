@@ -1819,6 +1819,36 @@
    "slot": "evening",
    "stock_query": "bubbling mud volcano, tropical forest, geological wonder",
    "title": "बाराटांग के कीचड़ ज्वालामुखी — अंडमान का वह द्वीप जहां धरती उगलती है कीचड़ | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "हरियाणा में स्थित यह प्रमुख हड़प्पा स्थल 5,000 वर्ष पुरानी शहर की परतें और जीवाश्म उजागर करता है।",
+   "hook": null,
+   "id": "rakhigarhi",
+   "image_query": "Rakhigarhi",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "ancient settlement ruins",
+   "title": "हड़प्पा सभ्यता का छिपा खजाना: राखीगढ़ की 5,000 साल पुरानी कहानी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "जोधपुर, राजस्थान में स्थित, चांद बाओरी 8 मंज़िलों की बँजर सीढ़ी है, जो 9वीं सदी की है।",
+   "hook": null,
+   "id": "chand-baori-stepwell",
+   "image_query": "Chand Baori",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "sandstone stepwell",
+   "title": "जादुई चांद बाओरी — दुनिया की सबसे बड़ी बंजर सीढ़ी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मेघालय के मावसिनराम गांव में वार्षिक औसत वर्षा 11,872 mm है, जिससे यह दुनिया का सबसे बरसात वाला स्थान बनता है।",
+   "hook": null,
+   "id": "mawsynram-village",
+   "image_query": "Mawsynram village",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "rainy hills",
+   "title": "बाढ़ का अभिशाप — विश्व की सबसे अधिक वर्षा वाला गांव | Rahasya Bharat"
   }
  ]
 }
