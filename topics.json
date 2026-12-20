@@ -1849,6 +1849,16 @@
    "slot": "evening",
    "stock_query": "rainy hills",
    "title": "बाढ़ का अभिशाप — विश्व की सबसे अधिक वर्षा वाला गांव | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "पाकिस्तान के सिंध में 2500 ईसा पूर्व की हड़प्पा सभ्यता का प्रमुख शहर, उन्नत शहरी योजना के साथ।",
+   "hook": null,
+   "id": "mohenjo-daro",
+   "image_query": "Mohenjo-daro",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "ancient urban ruins",
+   "title": "मोहनजोदड़ो: हड़प्पा की खोई हुई नगरी | Rahasya Bharat"
   }
  ]
 }
