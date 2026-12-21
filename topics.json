@@ -1859,6 +1859,56 @@
    "slot": "morning",
    "stock_query": "ancient urban ruins",
    "title": "मोहनजोदड़ो: हड़प्पा की खोई हुई नगरी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "बिहार में 5वीं सदी का महाबोधि स्तूप, जहाँ सिद्धार्थ ने बोधि प्राप्त किया, बौद्ध धर्म का प्रमुख स्थल",
+   "hook": null,
+   "id": "bodhgaya-mahabodhi",
+   "image_query": "Mahabodhi Temple Bodh Gaya",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "sacred Buddhist site",
+   "title": "बोधगया महाबोधि मंदिर: ज्ञान का पहला प्रकाश | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "1960 में हजार साल पुरानी मानव कंकालों की खोज हुई, जो हिमालयी झील के नीचे पाई गई।",
+   "hook": null,
+   "id": "roopkund-lake",
+   "image_query": "Roopkund Lake",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "mountain lake",
+   "title": "रूपकुंड की कंकाल झील: रहस्यमयी खोज | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "2500 ईसा पूर्व के नगर में जटिल नहरों और जल निकासी की योजना मिली, जो आज भी रहस्य बनी हुई है।",
+   "hook": null,
+   "id": "mohenjo-daro-water-system",
+   "image_query": "Mohenjo-daro",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "archaeological site",
+   "title": "मोहनजोदड़ो की अनसुलझी जल निकासी प्रणाली | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "१७वीं सदी का राजस्थानी किला, रात में प्रवेश वर्जित, कई दुर्घटनाओं की रिपोर्टें दर्ज।",
+   "hook": null,
+   "id": "bhangarh-fort-cursed",
+   "image_query": "Bhangarh Fort",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "ruined fort",
+   "title": "भंगाड़ का भूतिया किला: शापित दीवारें | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "हड़प्पा सभ्यता की 2500‑ईसा पूर्व की लिखावट, अभी तक किसी ने पूरी तरह पढ़ नहीं पाई।",
+   "hook": null,
+   "id": "harappan-script-mystery",
+   "image_query": "Harappan script",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "ancient writing",
+   "title": "हड़प्पा लिपि का अनसुलझा कोड | Rahasya Bharat"
   }
  ]
 }
