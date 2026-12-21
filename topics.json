@@ -1859,6 +1859,46 @@
    "slot": "morning",
    "stock_query": "ancient urban ruins",
    "title": "मोहनजोदड़ो: हड़प्पा की खोई हुई नगरी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मध्य प्रदेश में 950‑ईस्वी से 1150‑ईस्वी के बीच निर्मित, ये मंदिर अपनी नाज़ुक पत्थर की नक्काशी के लिए विश्व प्रसिद्ध हैं।",
+   "hook": null,
+   "id": "khajuraho-temple-group",
+   "image_query": "Khajuraho Temples",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "intricate stone carvings",
+   "title": "खजुराहो के नक्काशी रहस्य: बौद्ध से हिन्दू तक की कहानी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "ओडिशा के कोणार्क में 13वीं सदी का इस मंदिर का विशाल चक्राकार रचना सूर्य को समर्पित है, जिसे विश्व धरोहर में शामिल किया गया है।",
+   "hook": null,
+   "id": "konark-solar-temple",
+   "image_query": "Konark Sun Temple",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "massive stone chariot",
+   "title": "कोणार्क सूर्य मंदिर का रहस्यमयी चक्र: दैवी शक्ति का प्रतीक | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "उत्राखण्ड के स्नोवाली में 2000 मीटर ऊँचाई पर स्थित, रूपकुंड झील में 900 साल पुरानी हड्डियों के ढेर मिले हैं जो रहस्यमय मृतकों की कहानी बताते हैं।",
+   "hook": null,
+   "id": "roopkund-lake",
+   "image_query": "Roopkund Lake",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "high altitude lake",
+   "title": "हिमालय की खोपड़ी वाली झील: रूपकुंड झील | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "हिमाचल प्रदेश के कांगड़ा में स्थित यह मंदिर प्राकृतिक गैस से जलती अनंत ज्वाला के लिए विश्व प्रसिद्ध है, जो हजारों सालों से बुझती नहीं।",
+   "hook": null,
+   "id": "jwala-devi-temple",
+   "image_query": "Jwala Devi Temple",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "mountainous temple",
+   "title": "आत्मा को जलाने वाली ज्वाला: ज्वाला देवी मंदिर | Rahasya Bharat"
   }
  ]
 }
