@@ -2451,6 +2451,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "unakoti-rock-carvings": {
+   "at": "2026-12-21T21:29:28+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1731931035176109",
+    "instagram": "17896222902458883",
+    "youtube": "XUnZwP1yEEo",
+    "threads": "17913955686599538"
+   },
+   "failures": [],
+   "fingerprint": "4c57f0d6776c9085",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#UnakotiRock",
+    "#Tripura",
+    "#Unakoti",
+    "#Rock",
+    "#Carvings"
+   ],
+   "main_keyword": "उनाकोटी",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
