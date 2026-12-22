@@ -1929,6 +1929,46 @@
    "slot": "evening",
    "stock_query": "subterranean coal fire",
    "title": "Kolar Gold Fields की अनसुलझी भूमिगत आग | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "शनि शिंगणापुर, महाराष्ट्र में 400‑से‑अधिक घर बिना दरवाज़े के हैं, 2000‑सालों से चोरी नहीं हुई।",
+   "hook": null,
+   "id": "shani-shingnapur-doorless",
+   "image_query": "Shani Shingnapur",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "rural village doorless",
+   "title": "दरवाज़ा रहित शनि शिंगणापुर — अडिग विश्वास | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "बघ़ड़ किला, राजस्थान का 17वीं सदी का किला, रात में अजीब आवाज़ें और रोशनियां देखी जाती हैं, कई यात्रियों ने इन्हें दर्ज किया है।",
+   "hook": null,
+   "id": "bhangarh-fort-ghosts",
+   "image_query": "Bhangarh Fort",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "desert fort night",
+   "title": "भंगड़ किले की अनसुलझी अजीब आवाज़ें — रात का रहस्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मेघालय के माउसिनराम में 2015 में वार्षिक औसत 26,000 mm वर्षा दर्ज हुई, जो विश्व में सबसे अधिक है।",
+   "hook": null,
+   "id": "mawsynram-record-rainfall",
+   "image_query": "Mawsynram",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "heavy rainfall record",
+   "title": "माउसिनराम की बेमिसाल बारिश — दुनिया का रिकॉर्ड | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "सुदरलैंड, पश्चिम बंगाल में सड़ते जड़ें पानी पर तैरती हैं, जिससे बड़े “फ़्लोटिंग आइलैंड” बनते हैं, वैज्ञानिक अभी तक कारण नहीं बता पाए।",
+   "hook": null,
+   "id": "sundarbans-floating-islands",
+   "image_query": "Sundarbans floating islands",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "mangrove swamp islands",
+   "title": "संडरबन की तैरती जंगली जंगल — रहस्यमयी बायोफ्लोटेशन | Rahasya Bharat"
   }
  ]
 }
