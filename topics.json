@@ -1899,6 +1899,36 @@
    "slot": "evening",
    "stock_query": "mountainous temple",
    "title": "आत्मा को जलाने वाली ज्वाला: ज्वाला देवी मंदिर | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "उत्तर प्रदेश के झाँसी की रानी लक्ष्मीबाई ने 1857 के विद्रोह में अंग्रेज़ी सेना का सामना किया और वीरगति प्राप्त की।",
+   "hook": null,
+   "id": "rani-lakshmibai",
+   "image_query": "Rani Lakshmibai",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "heroic warrior sunrise",
+   "title": "रानी लक्ष्मीबाई — झाँसी की वीरांगना जिसने 1857 में अंग्रेज़ों को चुनौती दी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "दिल्ली के महरौली में 1192 से 1220 के बीच बनी 73 मीटर ऊँची क़ुतुब मीनार यूनेस्को विश्व धरोहर स्थल है।",
+   "hook": null,
+   "id": "qutb-minar",
+   "image_query": "Qutb Minar",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "towering monument dusk",
+   "title": "क़ुतुब मीनार — दिल्ली की 73 मीटर ऊँची विजय स्तंभ और प्रारंभिक इस्लामी स्थापत्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "कर्नाटक के कोलर में २०वीं सदी से चलती हुई कोयला‑गैस की अग्नि अभी भी जलती है, कारण अज्ञात है।",
+   "hook": null,
+   "id": "kolar-underground-fire",
+   "image_query": "Kolar Gold Fields underground fire",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "subterranean coal fire",
+   "title": "Kolar Gold Fields की अनसुलझी भूमिगत आग | Rahasya Bharat"
   }
  ]
 }
