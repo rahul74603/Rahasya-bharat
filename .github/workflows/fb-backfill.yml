@@ -1,0 +1,56 @@
+name: Rahasya Bharat — FB Purani Videos Backfill
+
+# Roz 5 purani videos, din bhar gap dekar (Eric ka faisla 22 Dec 2026:
+# 5 purani + 2 nayi = 7/day, spam se bachne ke liye).
+# IST 10:00, 12:30, 15:00, 17:30, 21:30 = UTC 04:30, 07:00, 09:30, 12:00, 16:00
+on:
+  schedule:
+    - cron: "30 4 * * *"
+    - cron: "0 7 * * *"
+    - cron: "30 9 * * *"
+    - cron: "0 12 * * *"
+    - cron: "0 16 * * *"
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Is run me kitni purani videos dalni hain"
+        type: string
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fb-backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps (ffmpeg + yt-dlp + requests)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q yt-dlp requests
+
+      - name: Ek purani video Facebook Reel bankar dalo
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python scripts/fb_backfill.py --count "${{ inputs.count || '1' }}"
+
+      - name: Backfill record save karo
+        if: always()
+        run: |
+          git config user.name "rahasya-bot"
+          git config user.email "actions@github.com"
+          git add backfill_state.json
+          git diff --cached --quiet || git commit -m "chore: fb backfill record [skip ci]"
+          git push
