@@ -2483,6 +2483,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "murud-janjira-fort": {
+   "at": "2026-12-22T07:18:02+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1878918466455887",
+    "instagram": "18136469005701352",
+    "youtube": "eLw_xH2pYmI",
+    "threads": "18119215775167594"
+   },
+   "failures": [],
+   "fingerprint": "f5c82256bcd476d9",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#MurudJanjira",
+    "#मुरुदजंजिरा",
+    "#fort",
+    "#Murud",
+    "#Janjira"
+   ],
+   "main_keyword": "मुरुद जंजिरा",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
