@@ -2515,6 +2515,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "stambheshwar-mahadev": {
+   "at": "2026-12-22T20:03:06+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1007247918754660",
+    "instagram": "17884078710635624",
+    "youtube": "x1dzmSXvPkI",
+    "threads": "18084744782403736"
+   },
+   "failures": [],
+   "fingerprint": "f9fc41d4d18c9deb",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#StambheshwarMahadev",
+    "#स्तंभेश्वरमहादेव",
+    "#Temple",
+    "#Stambheshwar",
+    "#Mahadev"
+   ],
+   "main_keyword": "स्तंभेश्वर महादेव",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
