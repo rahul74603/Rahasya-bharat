@@ -34,16 +34,21 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install deps (ffmpeg + yt-dlp + requests)
+      - name: Install deps (ffmpeg + fonts + python packages)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q yt-dlp requests
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
+          pip install -q -r requirements.txt
 
       - name: Ek purani video Facebook Reel bankar dalo
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
         run: python scripts/fb_backfill.py --count "${{ inputs.count || '1' }}"
 
       - name: Backfill record save karo
@@ -51,6 +56,6 @@ jobs:
         run: |
           git config user.name "rahasya-bot"
           git config user.email "actions@github.com"
-          git add backfill_state.json
+          git add backfill_state.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "chore: fb backfill record [skip ci]"
           git push
