@@ -49,7 +49,10 @@ def caption(topics, topic):
 def download_youtube(yt_id, dest):
     url = f"https://www.youtube.com/shorts/{yt_id}"
     subprocess.run(
-        [sys.executable, "-m", "yt_dlp", "-f", "best[ext=mp4]/best",
+        [sys.executable, "-m", "yt_dlp",
+         "-f", "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b",
+         "--extractor-args",
+         "youtube:player_client=android_vr,ios,web_safari,tv",
          "--merge-output-format", "mp4", "-o", dest, url],
         check=True, timeout=600)
     if not os.path.exists(dest) or os.path.getsize(dest) == 0:
