@@ -19,6 +19,7 @@ import tempfile
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import make_video
 import publish_fb
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,19 +45,6 @@ def caption(topics, topic):
     slot_tag = "#ItihaasKiKahani" if topic["slot"] == "morning" else "#Rahasya"
     tags = ["#RahasyaBharat", "#HindiFacts", slot_tag]
     return f"{topic['hook']}\n\n{topic['desc_extra']}\n\n{outro}\n{' '.join(tags)}"
-
-
-def download_youtube(yt_id, dest):
-    url = f"https://www.youtube.com/shorts/{yt_id}"
-    subprocess.run(
-        [sys.executable, "-m", "yt_dlp",
-         "-f", "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b",
-         "--extractor-args",
-         "youtube:player_client=android_vr,ios,web_safari,tv",
-         "--merge-output-format", "mp4", "-o", dest, url],
-        check=True, timeout=600)
-    if not os.path.exists(dest) or os.path.getsize(dest) == 0:
-        raise RuntimeError(f"download failed for {yt_id}")
 
 
 def duration_seconds(path):
@@ -95,10 +83,11 @@ def main():
         if done_now >= args.count:
             break
         topic = by_id[topic_id]
-        print(f"[{topic_id}] YouTube {yt_id} se le raha hu...")
+        print(f"[{topic_id}] wahi kahani ki video dobara bana raha hu "
+              f"(YouTube download bot-check par ruk gaya tha)...")
         with tempfile.TemporaryDirectory() as td:
-            video = os.path.join(td, f"{topic_id}.mp4")
-            download_youtube(yt_id, video)
+            built = make_video.build(topic, os.path.join(td, topic_id))
+            video = built["video"]
             dur = duration_seconds(video)
             print(f"[{topic_id}] duration {dur:.1f}s, size {os.path.getsize(video)}B")
             if dur > 90:
