@@ -2547,6 +2547,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "rani-velu-nachiyar": {
+   "at": "2026-12-23T05:31:46+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "3414967148894277",
+    "instagram": "17896260711456403",
+    "youtube": "jiCbEjp-SQA",
+    "threads": "18007581179797217"
+   },
+   "failures": [],
+   "fingerprint": "a64f72e44ac6e16f",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#RaniVelu",
+    "#रानीवेलुनाचियार",
+    "#Nachiyar",
+    "#अंग्रेज़ों",
+    "#Rani"
+   ],
+   "main_keyword": "रानी वेलु नाचियार",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
