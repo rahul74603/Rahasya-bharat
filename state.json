@@ -2579,6 +2579,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "chitrakoot-floating-rocks": {
+   "at": "2026-12-23T19:46:26+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1769095904870426",
+    "instagram": "18035200217880867",
+    "youtube": "r1emvBo8TvQ",
+    "threads": "18107228798414545"
+   },
+   "failures": [],
+   "fingerprint": "628221c6c255cd1d",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#ChitrakootFloating",
+    "#चित्रकूटकेतैरतेपत्थर",
+    "#rocks",
+    "#Chitrakoot",
+    "#Floating"
+   ],
+   "main_keyword": "चित्रकूट के तैरते पत्थर",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
