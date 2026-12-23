@@ -1969,6 +1969,36 @@
    "slot": "evening",
    "stock_query": "mangrove swamp islands",
    "title": "संडरबन की तैरती जंगली जंगल — रहस्यमयी बायोफ्लोटेशन | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मोहनजोदड़ो में 2600 ईसा पूर्व की उन्नत जल निकासी नेटवर्क मिली, जिसकी डिजाइन आज भी अनसुलझी है।",
+   "hook": null,
+   "id": "mohenjo-daro-drainage",
+   "image_query": "Mohenjo-daro water drainage system",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "ancient city ruins",
+   "title": "मोहनजोदड़ो की रहस्यमयी जल निकासी प्रणाली | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "हंपी के प्राचीन पत्थर को हल्की टक्कर पर स्पष्ट गूँज सुनाई देती है, वैज्ञानिक इसे भू-ध्वनि प्रभाव मानते हैं।",
+   "hook": null,
+   "id": "hampi-singing-stone",
+   "image_query": "Hampi singing stone",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "historic stone ruins",
+   "title": "हंपी का गूंजता रहस्य: ध्वनि वाला पत्थर | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "अभानेरी के चाँद बौड़ी में फुसफुसाहट से पूरे गड्ढे में आवाज़ गूँजती है, जो ध्वनिक विज्ञान का अद्भुत उदाहरण है।",
+   "hook": null,
+   "id": "abhaneri-chand-baori-acoustic",
+   "image_query": "Chand Baori stepwell acoustic",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "desert stepwell echo",
+   "title": "अभानेरी का अद्भुत ध्वनि चक्र: चाँद बौड़ी का रहस्य | Rahasya Bharat"
   }
  ]
 }
