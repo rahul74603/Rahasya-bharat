@@ -2611,6 +2611,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "ellora-caves": {
+   "at": "2026-12-24T05:25:17+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "4677669732504461",
+    "instagram": "18368847277222409",
+    "youtube": "mKcFbQrmko8",
+    "threads": "18119116079591145"
+   },
+   "failures": [],
+   "fingerprint": "0e49c69217558e50",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#ElloraCaves",
+    "#एलोराकीगुफाएँ",
+    "#Ellora",
+    "#Caves",
+    "#Ancient"
+   ],
+   "main_keyword": "एलोरा की गुफाएँ",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
