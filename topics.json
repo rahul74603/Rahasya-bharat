@@ -1999,6 +1999,36 @@
    "slot": "evening",
    "stock_query": "desert stepwell echo",
    "title": "अभानेरी का अद्भुत ध्वनि चक्र: चाँद बौड़ी का रहस्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "तमिलनाडु के कांचीपुरम में 7वीं सदी का पल्लव कालीन शिव मंदिर, द्रविड़ स्थापत्य का प्रारंभिक नमूना।",
+   "hook": null,
+   "id": "kanchipuram-kailasanathar-temple",
+   "image_query": "Kailasanathar Temple Kanchipuram",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "ancient stone sanctuary",
+   "title": "कांचीपुरम कैलासनाथर मंदिर — पल्लवों का पहला पत्थर शिवालय | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "कर्नाटक के बादामी में 6वीं-7वीं सदी की चार चट्टान-काट गुफाएँ, हिन्दू, जैन और बौद्ध मूर्तियों से सजी।",
+   "hook": null,
+   "id": "badami-caves",
+   "image_query": "Badami Caves",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "rock-cut cave serenity",
+   "title": "बादामी गुफाएँ — चालुक्य काल की चट्टानी कला का खजाना | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "उत्तराखंड के अल्मोड़ा स्थित यह मंदिर वैन एलन बेल्ट के जियोमैग्नेटिक एनॉमली पर बना है जहाँ विवेकानंद ने ध्यान किया, हिप्पियों का ठिकाना रहा और वैज्ञानिक आज भी चुम्बकीय असर ढूंढते हैं।",
+   "hook": null,
+   "id": "kasar-devi-almora",
+   "image_query": "Kasar Devi temple Almora",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "misty hilltop temple vibes",
+   "title": "कसार देवी — जहाँ पृथ्वी का चुम्बकीय क्षेत्र विचित्र व्यवहार करता है | Rahasya Bharat"
   }
  ]
 }
