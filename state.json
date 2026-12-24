@@ -2643,6 +2643,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "kollur-mookambika-temple": {
+   "at": "2026-12-24T19:49:21+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1508474204566465",
+    "instagram": "18118201918895844",
+    "youtube": "x3thiglCtkg",
+    "threads": "17966244027260565"
+   },
+   "failures": [],
+   "fingerprint": "970267293547aa3a",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#KollurMookambika",
+    "#कुल्लूरमूकाम्बिकामंदिर",
+    "#temple",
+    "#Kollur",
+    "#Mookambika"
+   ],
+   "main_keyword": "कुल्लूर मूकाम्बिका मंदिर",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
