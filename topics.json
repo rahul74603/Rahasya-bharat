@@ -2059,6 +2059,76 @@
    "slot": "evening",
    "stock_query": "open grassland, ancient site",
    "title": "कच्छ के रहस्यमयी पत्थर मंडल: प्राचीन सभ्यता के संकेत | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "पिचोला किला 15वीं सदी में झुंझुनू झील के किनारे बनाया गया राजस्थानी किला है, जो राजाओं की शक्ति का प्रतीक है।",
+   "hook": null,
+   "id": "pichola-fort",
+   "image_query": "Pichola Fort",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "lake palace",
+   "title": "जायपुर का पिचोला किला: राजस्थानी शौर्य की अनकही दास्तान | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "गेटवे ऑफ इंडिया 1924 में बनकर भारतीय उपमहाद्वीप में ब्रिटिश राज की समुद्री शक्ति को दर्शाता है।",
+   "hook": null,
+   "id": "gateway-of-india",
+   "image_query": "Gateway of India",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "coastal monument",
+   "title": "मुंबई का गेटवे ऑफ इंडिया: समुद्र तट पर ब्रिटिश शक्ति का प्रतीक | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "बाबर किला 1526 में बाबर ने दिल्ली के पास यमुना किनारे बनवाया, जो मुगल वास्तुकला का प्रारंभिक उदाहरण है।",
+   "hook": null,
+   "id": "babur-fort",
+   "image_query": "Babur's Fort Delhi",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "riverfront fort",
+   "title": "दिल्ली का बाबर किला: मुगल सिमेंट से बना पहला किला | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "सिल्वर थ्रीड मंदिर 12वीं सदी का कर्नाटक का हिल्स में स्थित जल मंदिर है, जहाँ जलधारा के साथ चांदी जैसी नक्काशियाँ दिखती हैं।",
+   "hook": null,
+   "id": "silver-thread-temple",
+   "image_query": "Silver Thread Temple Karnataka",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "mountain waterfall temple",
+   "title": "कर्नाटक का सिल्वर थ्रीड मंदिर: जलधारा में चमकता शिल्पकार्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मध्य प्रदेश में स्थित ये शैलचित्र 10,000 वर्ष पुरानी मानव सभ्यता के संकेत देते हैं।",
+   "hook": null,
+   "id": "bhimbetka-rock-paintings",
+   "image_query": "Bhimbetka Rock Shelters",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "rocky cave interiors",
+   "title": "भिम्बेतका के रहस्यमयी चित्र: प्राचीन मानव की अनकही कहानी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "गुज़रात के द्वारका के तट के नीचे मिली 1500 ईसा पूर्व की संरचनाएँ पौराणिक द्वारका की वास्तविकता पर प्रश्न उठाती हैं।",
+   "hook": null,
+   "id": "dwarka-underwater-city",
+   "image_query": "Dwaraka Underwater City",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "submerged coastal ruins",
+   "title": "डुबते द्वारका का रहस्य: समुंदर में छिपा प्राचीन शहर | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "गुज़रात के रान ऑफ कच्छ में बरसात के मौसम में सफेद रेत पर पत्थर स्वतः चलते हुए देखे जाते हैं।",
+   "hook": null,
+   "id": "kutch-moving-stones",
+   "image_query": "Rann of Kutch Moving Stones",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "white salt desert",
+   "title": "रान ऑफ कच्छ के चलते पत्थर: रहस्यमयी गति का विज्ञान | Rahasya Bharat"
   }
  ]
 }
