@@ -2029,6 +2029,36 @@
    "slot": "evening",
    "stock_query": "misty hilltop temple vibes",
    "title": "कसार देवी — जहाँ पृथ्वी का चुम्बकीय क्षेत्र विचित्र व्यवहार करता है | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "तिरुपति वैष्णव मंदिर आंध्र प्रदेश के तिरुपति में स्थित, 12वीं सदी से पुज्य वैष्णव देवता वैष्णवेश्वर को समर्पित प्रमुख तीर्थस्थल है।",
+   "hook": null,
+   "id": "tirupati-temple",
+   "image_query": "Tirupati Temple",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "pilgrimage hill temple",
+   "title": "तिरुपति के द्वार में छुपा अनंत धन का अद्भुत कथा | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "उदयपुर का सिटी पैलेस झील पिचोला के किनारे 16वीं शताब्दी में महाराणा प्रताप के वंशजों द्वारा बनाया गया राजसी महल समूह है।",
+   "hook": null,
+   "id": "udaipur-city-palace",
+   "image_query": "City Palace Udaipur",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "royal lakeside palace",
+   "title": "उदयपुर के सिटी पैलेस में बसी राजसी शान की कहानी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "कच्छ, गुजरात में 5000 वर्ष पुरानी पत्थर की वृत्ताकार संरचनाएँ मिलती हैं, जो प्राचीन सभ्यता के रहस्य को उजागर करती हैं।",
+   "hook": null,
+   "id": "kutch-stone-circles",
+   "image_query": "Kutch stone circles",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "open grassland, ancient site",
+   "title": "कच्छ के रहस्यमयी पत्थर मंडल: प्राचीन सभ्यता के संकेत | Rahasya Bharat"
   }
  ]
 }
