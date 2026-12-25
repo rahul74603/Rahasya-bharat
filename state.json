@@ -2739,6 +2739,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "ranakpur-jain-temple": {
+   "at": "2026-12-26T05:07:02+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "3512860008912167",
+    "instagram": "18011333930791815",
+    "youtube": "6KxLKn0krwA",
+    "threads": "17982421430932788"
+   },
+   "failures": [],
+   "fingerprint": "9a618e6e9d85db69",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#RanakpurJain",
+    "#Temple",
+    "#Ranakpur",
+    "#Jain",
+    "#Marble"
+   ],
+   "main_keyword": "राजस्थान",
+   "meta_source": "extractive",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
