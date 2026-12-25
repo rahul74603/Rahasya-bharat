@@ -2707,6 +2707,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "sundarbans-ghost-lights": {
+   "at": "2026-12-25T19:46:46+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1186341197634408",
+    "instagram": "17984945481154538",
+    "youtube": "r5IT12cYnjo",
+    "threads": "18362936845175705"
+   },
+   "failures": [],
+   "fingerprint": "5c19873a4cb7ef20",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#SundarbansAleya",
+    "#सुंदरबनकीभूतियारोशनी",
+    "#lights",
+    "#Sundarbans",
+    "#Aleya"
+   ],
+   "main_keyword": "सुंदरबन की भूतिया रोशनी",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
