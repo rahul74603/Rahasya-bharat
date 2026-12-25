@@ -2129,6 +2129,36 @@
    "slot": "evening",
    "stock_query": "white salt desert",
    "title": "रान ऑफ कच्छ के चलते पत्थर: रहस्यमयी गति का विज्ञान | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "हैदराबाद के गोलकोंडा में 1591 में मुहम्मद क्विल्ली द्वारा निर्मित चार मीनारों वाला पत्थर का स्मारक है।",
+   "hook": null,
+   "id": "charminar",
+   "image_query": "Charminar Hyderabad",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "historic monument",
+   "title": "चारमीनार – हैदराबाद की शान | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "कर्नाटक के कोट्यूर में 17वीं सदी में राजराजा राव रावानी द्वारा बनवाया गया विशाल किला, जो अपनी दीवारों और जलाशयों के लिए प्रसिद्ध है।",
+   "hook": null,
+   "id": "kottur-fort",
+   "image_query": "Kottur Fort Karnataka",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "ancient fort",
+   "title": "कोट्यूर किला – दक्षिण भारत का प्राचीन किला | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "लडाख के पंगोंग त्सो में गर्मियों में जल में लाल शैवाल के कारण पानी लाल हो जाता है, जो पर्यटकों को चकित करता है।",
+   "hook": null,
+   "id": "pangong-lake-red-water",
+   "image_query": "Pangong Tso",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "high-altitude lake",
+   "title": "पंगोंग त्सो का लाल पानी | Rahasya Bharat"
   }
  ]
 }
