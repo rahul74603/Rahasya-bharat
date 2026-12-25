@@ -2159,6 +2159,36 @@
    "slot": "evening",
    "stock_query": "high-altitude lake",
    "title": "पंगोंग त्सो का लाल पानी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "चंपानेर पावागढ़ गुजरात का एक प्राचीन शहर है, जो अपने ऐतिहासिक किलों और प्रागैतिहासिक स्थलों के लिए प्रसिद्ध है।",
+   "hook": null,
+   "id": "champaner-pavagadh",
+   "image_query": "Champaner Pavagadh",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "ancient city ruins",
+   "title": "चंपानेर पावागढ़ का इतिहास: गुजरात का प्राचीन शहर | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "राजस्थान के जोधपुर के निकट स्थित 9वीं शताब्दी के इस बवेरियों में 3,500 कदम हैं, जहाँ हाल ही में खोजे गए गुप्त कक्षों में प्राचीन शिलालेख पाए गए।",
+   "hook": null,
+   "id": "chand-baori-hidden-chamber",
+   "image_query": "Chand Baori, Rajasthan",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "desert stepwell",
+   "title": "छत्रपुर के चंद्र बाओरी का रहस्यमयी अंडरग्राउंड कक्ष | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "लडाख के त्सो मोरीरी झील में 4,500 मीटर ऊँचाई पर प्राकृतिक रूप से तैरते हुए जलीय द्वीप दिखाई देते हैं, जो पर्यटकों को आश्चर्यचकित करते हैं।",
+   "hook": null,
+   "id": "tsomo-ri-floating-island",
+   "image_query": "Tso Moriri, Ladakh",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "high altitude lake",
+   "title": "त्सो मोरीरी का रहस्यमयी तैरता द्वीप | Rahasya Bharat"
   }
  ]
 }
