@@ -2675,6 +2675,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "modhera-sun-temple": {
+   "at": "2026-12-25T05:31:52+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1954824849289751",
+    "instagram": "18041460194910958",
+    "youtube": "a96lecHEzI0",
+    "threads": "18411495067204026"
+   },
+   "failures": [],
+   "fingerprint": "4da225bac7352c08",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "failed"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#ModheraSun",
+    "#मोढेरासूर्यमंदिर",
+    "#Temple",
+    "#ModheraTemple",
+    "#Modhera"
+   ],
+   "main_keyword": "मोढेरा सूर्य मंदिर",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
