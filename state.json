@@ -2771,6 +2771,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "kailash-mountain-mystery": {
+   "at": "2026-12-26T19:08:55+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1475771098014537",
+    "instagram": "18136987438874212",
+    "youtube": "I0B9zjjOCxw",
+    "threads": "18084037127734350"
+   },
+   "failures": [],
+   "fingerprint": "d24ca4356c5321bc",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#MountKailash",
+    "#कैलाशपर्वत",
+    "#mystery",
+    "#Mount",
+    "#Kailash"
+   ],
+   "main_keyword": "कैलाश पर्वत",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
