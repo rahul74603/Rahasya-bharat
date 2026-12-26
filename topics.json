@@ -2229,6 +2229,36 @@
    "slot": "evening",
    "stock_query": "grassland birds",
    "title": "ताल छप्पर का प्रवासी पक्षी अभयारण्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "बौद्ध धर्म के संस्थापक सिद्धार्थ ने यहाँ 528 ईस्वी में बोधि वृक्ष के नीचे ज्ञान प्राप्त किया, यह बिहार में पवित्र स्थल है।",
+   "hook": null,
+   "id": "bodhgaya-bodhi-tree",
+   "image_query": "Bodh Gaya Bodhi Tree",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "sacred tree shrine",
+   "title": "बोधगया में बोधि वृक्ष का अद्भुत इतिहास | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "महाराष्ट्र के पश्चिमी घाट में स्थित, लगभग 2,000 साल पुराने पाषाण चित्रों से सजी गुफा",
+   "hook": null,
+   "id": "manalia-cave",
+   "image_query": "Manalia Cave Maharashtra",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "dense forest",
+   "title": "मैनालिया की गुप्त चित्रशाला: 2,000 साल का रहस्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "जम्मू कश्मीर के पहाड़ी इलाके में स्थित, प्रागैतिहासिक शिलालेखों वाला प्राचीन गुफा",
+   "hook": null,
+   "id": "hajari-cave",
+   "image_query": "Hajari Cave Jammu Kashmir",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "rocky cliffs",
+   "title": "हजारी गुफा के अनसुलझे शिलालेख: हिमालय की ध्वनि | Rahasya Bharat"
   }
  ]
 }
