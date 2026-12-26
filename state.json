@@ -2803,6 +2803,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "red-fort-delhi": {
+   "at": "2026-12-27T04:32:38+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "29814195631509602",
+    "instagram": "18133514522294098",
+    "youtube": "U2gCRMoGCIY",
+    "threads": "18658980973059278"
+   },
+   "failures": [],
+   "fingerprint": "e1993071872fd21b",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#RedFort",
+    "#Delhi",
+    "#FortDelhi",
+    "#Fort",
+    "#Sandstone"
+   ],
+   "main_keyword": "लाल किला",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
