@@ -2189,6 +2189,46 @@
    "slot": "evening",
    "stock_query": "high altitude lake",
    "title": "त्सो मोरीरी का रहस्यमयी तैरता द्वीप | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "गुजरात में स्थित धोलावीर, लगभग 2500 ईसा पूर्व की हड़प्पा सभ्यता का जल-प्रबंधन वाला शहर है।",
+   "hook": null,
+   "id": "dholavira-harappan-site",
+   "image_query": "Dholavira archaeological site",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "desert ruins landscape",
+   "title": "धोलावीर: जल-सम्पदा का प्राचीन रहस्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "गोवा के उत्तरी तट पर स्थित फोर्ट अगुआडा, 1615 में पुर्तगालियों ने बनाया था और समुद्री मार्गों की रक्षा करता था।",
+   "hook": null,
+   "id": "fort-aguada-goa",
+   "image_query": "Fort Aguada Goa",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "coastal fort architecture",
+   "title": "फोर्ट अगुआडा: गोवा की पुर्तगाली समुद्री दुरगंध | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "लद्दाख की नुब्रा घाटी में पाए जाने वाले दो कूबड़ वाले बैक्टेरियन कैमल एक अनोखा आकर्षण हैं",
+   "hook": null,
+   "id": "nubra-valley",
+   "image_query": "Nubra Valley Bactrian Camel",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "cold desert landscape",
+   "title": "नुब्रा घाटी का रहस्यमयी बैक्टेरियन कैमल | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "राजस्थान के चूरु जिले में स्थित ताल छप्पर एक महत्वपूर्ण प्रवासी पक्षी अभयारण्य है",
+   "hook": null,
+   "id": "tal-chappar",
+   "image_query": "Tal Chhapar Sanctuary",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "grassland birds",
+   "title": "ताल छप्पर का प्रवासी पक्षी अभयारण्य | Rahasya Bharat"
   }
  ]
 }
