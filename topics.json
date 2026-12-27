@@ -2299,6 +2299,16 @@
    "slot": "evening",
    "stock_query": "high altitude lake",
    "title": "गुरुदोंगरमार झील — दुनिया की तीसरी सबसे ऊंची झील | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "हिमाचल प्रदेश के धुंधा में स्थित गुफा, जहाँ आवाज़ें कई गुना तेज़ी से गूंजती हैं, वैज्ञानिक अभी तक कारण नहीं समझ पाए।",
+   "hook": null,
+   "id": "dhunda-cave",
+   "image_query": "Dhunda Cave Himachal Pradesh",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "echo cavern",
+   "title": "धुंधा की रहस्यमयी प्रतिध्वनि गुफा | Rahasya Bharat"
   }
  ]
 }
