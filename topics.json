@@ -2259,6 +2259,46 @@
    "slot": "evening",
    "stock_query": "rocky cliffs",
    "title": "हजारी गुफा के अनसुलझे शिलालेख: हिमालय की ध्वनि | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "अजमेर में 12वीं सदी का ख्वाजा मोइनुद्दीन चिश्ती का दरगाह और 16वीं सदी का अजमेर किला स्थित है, जो सूफ़ी इतिहास और मुगल वास्तुकला का प्रतीक है।",
+   "hook": null,
+   "id": "ajmer-dargah-fort",
+   "image_query": "Ajmer Sharif Dargah",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "historic religious complex",
+   "title": "अजमेर का रहस्यमयी दारगाह और किला | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "प्रयागराज में गंगा, यमुना और सरस्वती के मिलन से बनता त्रिवेणी संगम, प्राचीन धार्मिक महत्व का स्थल है जहाँ हर 12 वर्ष में कुंभ मेले आयोजित होते हैं।",
+   "hook": null,
+   "id": "prayagraj-triveni",
+   "image_query": "Triveni Sangam Prayagraj",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "sacred river confluence",
+   "title": "प्रयागराज का त्रिवेणी संगम | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "तमिलनाडु की यह झील अपने रंग बदलने की अद्भुत घटना के लिए प्रसिद्ध है",
+   "hook": null,
+   "id": "dharmapuri-lake",
+   "image_query": "Dharmapuri Lake",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "color changing lake",
+   "title": "धार्मपुरी झील — जहाँ पानी का रंग बदलता है | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "सिक्किम में स्थित यह झील अपनी ऊंचाई और प्राकृतिक सौंदर्य के लिए जानी जाती है",
+   "hook": null,
+   "id": "gurudongmar-lake",
+   "image_query": "Gurudongmar Lake",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "high altitude lake",
+   "title": "गुरुदोंगरमार झील — दुनिया की तीसरी सबसे ऊंची झील | Rahasya Bharat"
   }
  ]
 }
