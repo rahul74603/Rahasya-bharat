@@ -2835,6 +2835,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "chand-baori-abhaneri": {
+   "at": "2026-12-27T19:22:05+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1754699066214685",
+    "instagram": "18127055600076287",
+    "youtube": "fgdeHp2y5d4",
+    "threads": "17950796958364113"
+   },
+   "failures": [],
+   "fingerprint": "8eb1bb2deba0b030",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#ChandBaori",
+    "#चाँदबावड़ी",
+    "#stepwell",
+    "#Chand",
+    "#Baori"
+   ],
+   "main_keyword": "चाँद बावड़ी",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
