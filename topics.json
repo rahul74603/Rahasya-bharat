@@ -2349,6 +2349,26 @@
    "slot": "evening",
    "stock_query": "mountain echo historic temple",
    "title": "शंकराचार्य मंदिर का अद्भुत प्रतिध्वनि रहस्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "जम्मू और कश्मीर में स्थित वुलर झील, भारत की सबसे बड़ी झील, बिना स्पष्ट वर्षा के जल स्तर में अचानक वृद्धि या कमी देखी जाती है।",
+   "hook": null,
+   "id": "wular-lake-mystery",
+   "image_query": "Wular Lake",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "mountainous lake landscape",
+   "title": "वुलर झील का रहस्यमयी जल स्तर उतार‑चढ़ाव | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "ओडिशा के कोणार्क में स्थित सूर्य मंदिर, केवल वसंत और शरद विषुव पर सूर्य की किरणें मुख्य प्रवेश द्वार को प्रकाशित करती हैं, जो वास्तुशिल्पीय रहस्य है।",
+   "hook": null,
+   "id": "konark-solar-alignment",
+   "image_query": "Konark Sun Temple",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "temple stone architecture",
+   "title": "कोणार्क सूर्य मंदिर की दो बार साल में सूर्य किरणों की अद्भुत प्रकटता | Rahasya Bharat"
   }
  ]
 }
