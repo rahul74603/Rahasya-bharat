@@ -2899,6 +2899,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "brihadeeswara-shadow-mystery": {
+   "at": "2026-12-28T22:41:42+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1191815413352218",
+    "instagram": "17985808347136875",
+    "youtube": "siFKlwH0BT8",
+    "threads": "18102634445410159"
+   },
+   "failures": [],
+   "fingerprint": "687b4cefa151f595",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#BrihadeeswaraTemple",
+    "#बृहदीश्वरमंदिर",
+    "#vimana",
+    "#Brihadeeswara",
+    "#Temple"
+   ],
+   "main_keyword": "बृहदीश्वर मंदिर",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
