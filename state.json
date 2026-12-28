@@ -2931,6 +2931,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "konark-sun-temple-magnet": {
+   "at": "2026-12-29T04:30:18+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1877427513387882",
+    "instagram": "17869414023693497",
+    "youtube": "kPib28ub5us",
+    "threads": "18230927632338054"
+   },
+   "failures": [],
+   "fingerprint": "770c06ed402cdf85",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#KonarkSun",
+    "#कोणार्कसूर्यमंदिर",
+    "#ruins",
+    "#KonarkTemple",
+    "#Konark"
+   ],
+   "main_keyword": "कोणार्क सूर्य मंदिर",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
