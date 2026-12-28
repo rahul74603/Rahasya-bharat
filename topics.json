@@ -2309,6 +2309,46 @@
    "slot": "evening",
    "stock_query": "echo cavern",
    "title": "धुंधा की रहस्यमयी प्रतिध्वनि गुफा | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "छठी शताब्दी का जैन मंदिर, मध्य प्रदेश के बेतालपुर में स्थित, नक्काशी में अद्भुत।",
+   "hook": null,
+   "id": "betalpur-jain",
+   "image_query": "Betalpur Jain Temple",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "ancient stone carvings",
+   "title": "बेतालपुर का जैन मंदिर: शिल्प की शान | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "छठी शताब्दी में निर्मित, गुजरात के भुज में स्थित, द्वारकाधीश (विष्णु) को समर्पित प्रमुख मंदिर।",
+   "hook": null,
+   "id": "bhuj-dwarakadheesh",
+   "image_query": "Bhuj Dwarakadheesh Temple",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "ancient Hindu architecture",
+   "title": "भुज का द्वारकाधीश मंदिर: वास्तु का अद्भुत नमूना | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "महाराष्ट्र के शनि शिंगणापुर में सभी घरों में दरवाज़े नहीं होते, फिर भी चोरी‑चोरी नहीं होती।",
+   "hook": null,
+   "id": "shani-shinganpur",
+   "image_query": "Shani Shingnapur",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "rural village temple",
+   "title": "शनि शिंगणापुर — जहाँ घरों में नहीं होते दरवाज़े | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "कश्मीर के शंकराचार्य मंदिर में ध्वनि 10‑बार तक दोहराती है, जो उसकी पहाड़ी ध्वनिकी के कारण है।",
+   "hook": null,
+   "id": "shankaracharya-echo",
+   "image_query": "Shankaracharya Temple Srinagar",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "mountain echo historic temple",
+   "title": "शंकराचार्य मंदिर का अद्भुत प्रतिध्वनि रहस्य | Rahasya Bharat"
   }
  ]
 }
