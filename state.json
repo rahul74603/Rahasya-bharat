@@ -2963,6 +2963,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "nalanda-university": {
+   "at": "2026-12-29T08:10:56+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1502522485332013",
+    "instagram": "18093810146298567",
+    "youtube": "V-TXV_bPJOU",
+    "threads": "18105897140396190"
+   },
+   "failures": [],
+   "fingerprint": "162d75b3e256dead",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#NalandaUniversity",
+    "#नालंदाविश्वविद्यालय",
+    "#ruins",
+    "#विद्यार्थी",
+    "#Nalanda"
+   ],
+   "main_keyword": "नालंदा विश्वविद्यालय",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
