@@ -2389,6 +2389,66 @@
    "slot": "evening",
    "stock_query": "snowy mountain",
    "title": "नंदा देवी का रहस्यमय गायब अमेरिकी अभियान | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "हरियाणा में स्थित, 5,000 साल पुराना राखीगढ़ विश्व का सबसे बड़ा हड़प्पा नगर है।",
+   "hook": null,
+   "id": "rakhigarhi-harappa",
+   "image_query": "Rakhigarhi",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "ancient urban ruins",
+   "title": "राखीगढ़: हड़प्पा सभ्यता का सबसे बड़ा शहर | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मध्य प्रदेश के रायगढ़ में स्थित, 10वीं सदी का यह किला राजपूत शौर्य और विशाल दीवारों का प्रतीक है।",
+   "hook": null,
+   "id": "raigarh-fort",
+   "image_query": "Raigarh Fort",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "mountain fortress",
+   "title": "रायगढ़ किला: मध्य भारत का अभेद्य किला और शौर्य की दास्तान | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "गुजरात के द्वारका में स्थित, 5वीं शताब्दी का यह सूर्य मंदिर समुद्र के किनारे स्थित है और अद्वितीय रथाकार चक्र धारण करता है।",
+   "hook": null,
+   "id": "dwarka-sun-temple",
+   "image_query": "Dwarka Sun Temple",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "coastal temple",
+   "title": "द्वारका का सूर्य मंदिर: समुद्र तट पर खड़ा प्राचीन चक्र | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "रैन ऑफ कच्छ के नमकीन मरुस्थल में रात में चमकती अज्ञात रोशनी देखी गई हैं, वैज्ञानिक अभी तक कारण नहीं बता पाए।",
+   "hook": null,
+   "id": "kutch-mystery-lights",
+   "image_query": "Rann of Kutch mystery lights",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "salt marsh night",
+   "title": "रैन ऑफ कच्छ में रहस्यमयी रोशनी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "हड़प्पा सभ्यता के शहर में जटिल नालियों और जलाशयों का जाल मिला है, जो 2500 ईसा पूर्व में जल प्रबंधन के उन्नत स्तर को दर्शाता है।",
+   "hook": null,
+   "id": "harappa-drainage",
+   "image_query": "Harappa water drainage",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "ancient city ruins",
+   "title": "हड़प्पा की रहस्यमयी जल निकासी प्रणाली | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "गंगा के किनारे हर पूर्णिमा पर जलती हुई गेंदें उठती दिखती हैं, जिसे वैज्ञानिक अभी तक पूर्णतः समझ नहीं पाए हैं।",
+   "hook": null,
+   "id": "naga-fireballs-varanasi",
+   "image_query": "Naga fireballs Varanasi",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "river night sky",
+   "title": "वाराणसी में नगा फायरबॉल्स का रहस्यमयी जलती हुई गोले | Rahasya Bharat"
   }
  ]
 }
