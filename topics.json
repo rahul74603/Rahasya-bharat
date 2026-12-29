@@ -2369,6 +2369,26 @@
    "slot": "evening",
    "stock_query": "temple stone architecture",
    "title": "कोणार्क सूर्य मंदिर की दो बार साल में सूर्य किरणों की अद्भुत प्रकटता | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "उत्तर प्रदेश में 3rd millennium BCE की जल‑प्रबंधन वाली हड़प्पा सभ्यता का प्रमुख स्थल",
+   "hook": null,
+   "id": "dhohra-harappa",
+   "image_query": "Dhohra Harappan site",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "ancient city",
+   "title": "डोहरा की हड़प्पा नगरी: प्राचीन शहरी योजना का रहस्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "1934 में हिमाचल प्रदेश की नंदा देवी पर्वत श्रृंखला में अमेरिकी एक्सपीडिशन अकल्पनीय रूप से गायब हो गया।",
+   "hook": null,
+   "id": "nanda-devi-expedition",
+   "image_query": "Nanda Devi",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "snowy mountain",
+   "title": "नंदा देवी का रहस्यमय गायब अमेरिकी अभियान | Rahasya Bharat"
   }
  ]
 }
