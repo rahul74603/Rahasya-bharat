@@ -3027,6 +3027,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "krem-puri-sandstone-cave": {
+   "at": "2026-12-30T20:22:16+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1124555107264386",
+    "instagram": "17923040553480203",
+    "youtube": "bPMl0rEr9N4",
+    "threads": "18093935132543496"
+   },
+   "failures": [],
+   "fingerprint": "7fb81adb2639dff2",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#KremPuri",
+    "#क्रेमपुरी",
+    "#sandstone",
+    "#Krem",
+    "#Puri"
+   ],
+   "main_keyword": "क्रेम पुरी",
+   "meta_source": "extractive",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
