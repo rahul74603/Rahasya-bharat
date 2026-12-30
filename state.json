@@ -2995,6 +2995,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "iron-pillar-delhi": {
+   "at": "2026-12-30T06:31:28+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1468487308603798",
+    "instagram": "17933355909450634",
+    "youtube": "-DpoDBydKDk",
+    "threads": "18119605166155774"
+   },
+   "failures": [],
+   "fingerprint": "eb6d32baec538174",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#IronPillar",
+    "#दिल्लीकालौहस्तंभ",
+    "#Delhi",
+    "#Iron",
+    "#Pillar"
+   ],
+   "main_keyword": "दिल्ली का लौह स्तंभ",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
