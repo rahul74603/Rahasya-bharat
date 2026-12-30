@@ -2449,6 +2449,16 @@
    "slot": "evening",
    "stock_query": "river night sky",
    "title": "वाराणसी में नगा फायरबॉल्स का रहस्यमयी जलती हुई गोले | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "असम के दीमा हसाओ जिले में स्थित जातिंगा गांव में मानसून की अंधेरी रातों को सैकड़ों प्रवासी पक्षी रहस्यमय ढंग से जमीन पर गिरकर मर जाते हैं।",
+   "hook": null,
+   "id": "jatinga-bird-mystery",
+   "image_query": "Jatinga bird mystery Assam",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "misty valley night",
+   "title": "जातिंगा — असम का वह गांव जहां पक्षी आत्महत्या करते हैं | Rahasya Bharat"
   }
  ]
 }
