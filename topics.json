@@ -2459,6 +2459,26 @@
    "slot": "evening",
    "stock_query": "misty valley night",
    "title": "जातिंगा — असम का वह गांव जहां पक्षी आत्महत्या करते हैं | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "महाराष्ट्र के बुलढाणा ज़िले में 52 हज़ार वर्ष पुराना उल्कापिंड प्रभाव से बना विश्व का अनूठा क्षारीय झील।",
+   "hook": null,
+   "id": "lonar-lake",
+   "image_query": "Lonar Lake",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "mysterious crater lake",
+   "title": "लोनार झील — उल्कापिंड का प्रहार जिसने बनाया अद्भुत क्षारीय सरोवर | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मेघालय के खासी पर्वतों में 24.5 किमी लंबी बलुआ पत्थर की गुफा, 2016 में खोजी गई।",
+   "hook": null,
+   "id": "krem-puri-cave",
+   "image_query": "Krem Puri Cave Meghalaya",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "endless sandstone cavern",
+   "title": "क्रेम पुरी गुफा मेघालय — दुनिया की सबसे लंबी बलुआ पत्थर गुफा | Rahasya Bharat"
   }
  ]
 }
