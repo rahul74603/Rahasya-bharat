@@ -2479,6 +2479,56 @@
    "slot": "evening",
    "stock_query": "endless sandstone cavern",
    "title": "क्रेम पुरी गुफा मेघालय — दुनिया की सबसे लंबी बलुआ पत्थर गुफा | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "दिल्ली, 1565‑1572, मुग़ल बादशाह हुमायूँ का पहला गुंबददार मकबरा जो ताजमहल की प्रेरणा बना।",
+   "hook": null,
+   "id": "humayun-tomb",
+   "image_query": "Humayun's Tomb",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "majestic marble dawn",
+   "title": "हुमायूँ का मकबरा — मुग़ल वास्तुकला का पहला गुंबद | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "केरल के मलप्पुरम जिले का कोडिन्ही गांव, जहां विश्व में सबसे अधिक जुड़वां जन्म दर दर्ज है।",
+   "hook": null,
+   "id": "kodinhi-twins",
+   "image_query": "Kodinhi village Kerala",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "mystical village atmosphere",
+   "title": "कोडिन्ही — जहां हर घर में जुड़वां बच्चे पैदा होते हैं | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "लद्दाख के लेह‑कार्गिल राजमार्ग पर स्थित मैग्नेटिक हिल, जहां खड़ी गाड़ियाँ बिना इंजन के ऊपर की ओर लुढ़कती प्रतीत होती हैं।",
+   "hook": null,
+   "id": "magnetic-hill-leh",
+   "image_query": "Magnetic Hill Leh Ladakh",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "surreal desert landscape",
+   "title": "मैग्नेटिक हिल लेह — गुरुत्वाकर्षण को धोखा देने वाली ढलान | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "राजस्थान के राजसमंद जिले में 15वीं सदी का कुम्भलगढ़ किला, जिसकी 36 किलोमीटर लंबी दीवार अजेय मानी जाती है।",
+   "hook": null,
+   "id": "kumbhalgarh-great-wall",
+   "image_query": "Kumbhalgarh Fort wall Rajasthan",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "ancient fortress silhouette",
+   "title": "कुंभलगढ़ का महान दीवार — चीन के बाद दुनिया की दूसरी सबसे लंबी दीवार | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मेघालय के पूर्वी खासी हिल्स में स्थित मॉवलिननॉन्ग, जिसे 2003 में एशिया का सबसे स्वच्छ गांव घोषित किया गया था।",
+   "hook": null,
+   "id": "mawlynnong-clean-village",
+   "image_query": "Mawlynnong village Meghalaya",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "pristine green village",
+   "title": "मॉवलिननॉन्ग — एशिया का सबसे स्वच्छ गांव और जीवित जड़ों का रहस्य | Rahasya Bharat"
   }
  ]
 }
