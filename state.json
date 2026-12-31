@@ -3059,6 +3059,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "jagannath-temple-puri": {
+   "at": "2026-12-31T06:10:51+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1910937123248949",
+    "instagram": "17881180881638300",
+    "youtube": "QIuOk7Q_kxA",
+    "threads": "18409058872207199"
+   },
+   "failures": [],
+   "fingerprint": "f9309533cded70a0",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#JagannathTemple",
+    "#पुरीकाजगन्नाथमंदिर",
+    "#Puri",
+    "#Jagannath",
+    "#Temple"
+   ],
+   "main_keyword": "पुरी का जगन्नाथ मंदिर",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
