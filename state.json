@@ -3091,6 +3091,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "om-parvat": {
+   "at": "2026-12-31T20:30:08+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "2025729165443450",
+    "instagram": "17939706360146603",
+    "youtube": "4A0E6Pmvl8M",
+    "threads": "18097341659232821"
+   },
+   "failures": [],
+   "fingerprint": "483ffe6c3bf0600f",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#OmParvat",
+    "#पहाड़परप्राकृतिक",
+    "#Uttarakhand",
+    "#ParvatUttarakhand",
+    "#Parvat"
+   ],
+   "main_keyword": "पहाड़ पर प्राकृतिक",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
