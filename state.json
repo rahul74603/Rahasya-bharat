@@ -3123,6 +3123,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "golden-temple-amritsar": {
+   "at": "2027-01-01T06:28:32+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1604466738130260",
+    "instagram": "18175870804477378",
+    "youtube": "HZ0B1U5pJKw",
+    "threads": "17923696557549264"
+   },
+   "failures": [],
+   "fingerprint": "5ed62ef31541ea77",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#GoldenTemple",
+    "#अमृतसरकास्वर्णमंदिर",
+    "#Amritsar",
+    "#Golden",
+    "#Temple"
+   ],
+   "main_keyword": "अमृतसर का स्वर्ण मंदिर",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
