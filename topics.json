@@ -2559,6 +2559,36 @@
    "slot": "evening",
    "stock_query": "high altitude mummy monastery",
    "title": "ग्यू का प्राकृतिक ममी — 500 साल पुराना बैठा हुआ साधु | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "उत्तर प्रदेश के वाराणसी के निकट 5वीं सदी ईसा पूर्व का स्थल, जहाँ गौतम बुद्ध ने धर्मचक्र प्रवर्तन किया।",
+   "hook": null,
+   "id": "sarnath-buddhist-site",
+   "image_query": "Sarnath",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "peaceful stupa ruins",
+   "title": "सारनाथ — बुद्ध के प्रथम उपदेश का पवित्र स्थल | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "पाकिस्तान के पंजाब में 5वीं सदी ईसा पूर्व से 5वीं सदी ईस्वी तक चला विश्वविद्यालय, जहाँ चाणक्य और पाणिनि ने अध्ययन किया।",
+   "hook": null,
+   "id": "takshashila-university",
+   "image_query": "Taxila",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "scholarly ruins atmosphere",
+   "title": "तक्षशिला — प्राचीन विश्वविद्यालय जहाँ ज्ञान की धारा बही | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "महाराष्ट्र के सोलापुर जिले का गांव जहां प्रत्येक घर में कोबरा के लिए पूजाघर जैसा स्थान है, 300+ वर्षों से बिना काटे सहअस्तित्व।",
+   "hook": null,
+   "id": "shetpal-village",
+   "image_query": "Shetpal village Maharashtra snake worship",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "rural courtyard cobra shrine",
+   "title": "शेतफल — जहां हर घर में बसते हैं नाग, इंसान-सांप का अनोखा बंधन | Rahasya Bharat"
   }
  ]
 }
