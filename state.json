@@ -3155,6 +3155,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "dhanushkodi-ghost-town": {
+   "at": "2027-01-01T20:50:01+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1176042058558428",
+    "instagram": "18122451944078488",
+    "youtube": "vWLz3DUf_pw",
+    "threads": "18206652400380945"
+   },
+   "failures": [],
+   "fingerprint": "82e546904e537bad",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#DhanushkodiGhost",
+    "#सुनसानधनुषकोडी",
+    "#ruins",
+    "#Dhanushkodi",
+    "#Ghost"
+   ],
+   "main_keyword": "सुनसान धनुषकोडी",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
