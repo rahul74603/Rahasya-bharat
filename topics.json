@@ -2529,6 +2529,36 @@
    "slot": "evening",
    "stock_query": "pristine green village",
    "title": "मॉवलिननॉन्ग — एशिया का सबसे स्वच्छ गांव और जीवित जड़ों का रहस्य | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "मेवाड़ के 16वीं सदी के शासक महाराणा प्रताप (1540‑1597) जिन्होंने हल्दीघाटी युद्ध में मुग़ल सेना का सामना किया।",
+   "hook": null,
+   "id": "maharana-pratap",
+   "image_query": "Maharana Pratap",
+   "script": null,
+   "slot": "morning",
+   "stock_query": "heroic warrior silhouette",
+   "title": "महाराणा प्रताप — मेवाड़ का वीर योद्धा जिसने मुग़लों को चुनौती दी | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "तमिलनाडु के महाबलीपुरम में 250 टन का ग्रेनाइट बोल्डर 45 डिग्री ढलान पर 1200+ वर्षों से बिना लुढ़के टिका है, पल्लव राजाओं ने हिलाने की कोशिश की पर असफल रहे।",
+   "hook": null,
+   "id": "krishnas-butterball",
+   "image_query": "Krishna's Butterball Mahabalipuram",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "ancient stone mystery gravity",
+   "title": "कृष्णा बटरबॉल — 1200 साल से ढलान पर अटका विशाल शिला | Rahasya Bharat"
+  },
+  {
+   "desc_extra": "हिमाचल के स्पीति घाटी में ग्यू गांव में 1975 के भूकंप के बाद मिला बौद्ध भिक्षु सांघा तेनजिन का 500 वर्ष पुराना प्राकृतिक ममी, आज भी बैठी मुद्रा में बाल-नाखून सहित सुरक्षित।",
+   "hook": null,
+   "id": "gue-mummy-spiti",
+   "image_query": "Gue Mummy Spiti Sangha Tenzin",
+   "script": null,
+   "slot": "evening",
+   "stock_query": "high altitude mummy monastery",
+   "title": "ग्यू का प्राकृतिक ममी — 500 साल पुराना बैठा हुआ साधु | Rahasya Bharat"
   }
  ]
 }
