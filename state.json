@@ -3187,6 +3187,36 @@
     "ok": true,
     "problems": []
    }
+  },
+  "hampi": {
+   "at": "2027-01-02T06:29:08+05:30",
+   "slot": "morning",
+   "results": {
+    "facebook": "1003434355954889",
+    "instagram": "18124953832778257",
+    "youtube": "_z2hHTsCSBY",
+    "threads": "18106497707453665"
+   },
+   "failures": [],
+   "fingerprint": "f41b47c18622bf5e",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#Hampi",
+    "#Ancient",
+    "#Ruins"
+   ],
+   "main_keyword": "हंपी",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
