@@ -3217,6 +3217,38 @@
     "ok": true,
     "problems": []
    }
+  },
+  "lepakshi-hanging-pillar": {
+   "at": "2027-01-02T19:34:33+05:30",
+   "slot": "evening",
+   "results": {
+    "facebook": "1170887448995502",
+    "instagram": "18117610253631430",
+    "youtube": "nEMkFWWw-JA",
+    "threads": "17883818151566640"
+   },
+   "failures": [],
+   "fingerprint": "d99686290cd104c2",
+   "comments": {
+    "facebook": "failed",
+    "instagram": "failed",
+    "youtube": "failed",
+    "telegram": "done"
+   },
+   "hashtags": [
+    "#RahasyaBharat",
+    "#LepakshiHanging",
+    "#लेपाक्षीकालटकतास्तंभ",
+    "#Pillar",
+    "#Lepakshi",
+    "#Hanging"
+   ],
+   "main_keyword": "लेपाक्षी का लटकता स्तंभ",
+   "meta_source": "extractive-repair",
+   "seo_check": {
+    "ok": true,
+    "problems": []
+   }
   }
  }
 }
